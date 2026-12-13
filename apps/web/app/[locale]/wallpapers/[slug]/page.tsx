@@ -27,6 +27,8 @@ import WallpaperImage from "@/components/WallpaperImage";
 import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
 import { formatAspectRatio } from "@/lib/media";
+import { wallpaperSeo } from "@/lib/wallpaper-seo";
+import { collectionsForWallpaper } from "@/lib/collections";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
 
 /**
@@ -80,17 +82,18 @@ export async function generateMetadata({
       ? tWallpapers(altKey)
       : wallpaper.alt;
   const pending = !wallpaper.canPubliclyDisplay;
+  const editorial = wallpaperSeo(locale, wallpaper);
   // Localized per-locale title suffix (meta.detailTitleSuffix) — the suffix
   // used to be hardcoded English, producing mixed-language <title> tags on
   // the six non-English locales.
   const seoTitle = pending
     ? `${title} — Wallpaper · License Review`
-    : `${title} — ${tMeta("detailTitleSuffix")}`;
+    : editorial?.title ?? `${title} — ${tMeta("detailTitleSuffix")}`;
   // Meta description carries the file's real, verifiable specs (pixel
   // dimensions + download status) — never fabricated numbers.
   const metaDescription = pending
     ? description
-    : `${description} · ${wallpaper.width}×${wallpaper.height}px · ${tMeta("detailDownloadSuffix")}`;
+    : editorial?.description ?? `${description} · ${wallpaper.width}×${wallpaper.height}px · ${tMeta("detailDownloadSuffix")}`;
 
   const path = `/wallpapers/${wallpaper.id}`;
   const image = wallpaper.image;
@@ -112,13 +115,13 @@ export async function generateMetadata({
       siteName: "WallHaze",
       title: seoTitle,
       description: metaDescription,
-      ...(image ? { images: [{ url: image, alt: description }] } : {}),
+      ...(image ? { images: [{ url: image, alt: description, width: wallpaper.width, height: wallpaper.height }] } : {}),
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
       title: seoTitle,
       description: metaDescription,
-      ...(image ? { images: [{ url: image, alt: description }] } : {}),
+      ...(image ? { images: [{ url: image, alt: description, width: wallpaper.width, height: wallpaper.height }] } : {}),
     },
   };
 }
@@ -158,6 +161,9 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
   const ratioLabel = formatAspectRatio(wallpaper.width, wallpaper.height);
   const portrait = wallpaper.height > wallpaper.width;
 
+  const editorial = wallpaperSeo(locale, wallpaper);
+  const tCollections = await getTranslations("collections");
+  const collections = collectionsForWallpaper(wallpaper);
   const related = getRelatedWallpapers(wallpaper.id, 8);
   const licenseLabel =
     wallpaper.license === "self-authored"
@@ -379,8 +385,22 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
               {categoryLabel}
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-              {title}
+              {editorial?.title ?? title}
             </h1>
+            {editorial && <p className="mt-2 text-lg text-zinc-400">{title}</p>}
+            {collections.length > 0 && (
+              <nav className="mt-4 flex flex-wrap gap-3 text-sm" aria-label={tCollections("browseLabel")}>
+                {collections.map((collection) => (
+                  <Link
+                    key={collection.slug}
+                    href={`/wallpapers/collections/${collection.slug}`}
+                    className="text-violet-300 underline-offset-4 hover:underline"
+                  >
+                    {tCollections(`${collection.slug}.title`)}
+                  </Link>
+                ))}
+              </nav>
+            )}
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex gap-2">
                 <dt className="shrink-0 font-medium text-zinc-500">
@@ -507,6 +527,8 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
               {wallpaper.canOfferDownload && wallpaper.image ? (
                 <WallpaperDownloadButton
                   wallpaperId={wallpaper.id}
+                  dimensions={`${wallpaper.width} × ${wallpaper.height}`}
+                  device={wallpaper.nativeDevices[0]}
                   title={title}
                   image={wallpaper.image}
                 />
@@ -515,16 +537,18 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                   {t("downloadRestricted")}
                 </p>
               )}
-              {faithfulHref ? (
+              {wallpaper.canOfferDownload && wallpaper.image && (
                 <Link
-                  href={faithfulHref}
+                  href={faithfulHref ?? `/studio?style=${wallpaper.styleId}`}
+                  data-create-mode={faithfulHref ? "similar" : "style"}
+                  prefetch={false}
                   className="rounded-full border border-white/20 bg-white/5 px-5 py-2 text-sm font-medium text-zinc-100 backdrop-blur transition hover:border-white/35 hover:bg-white/10"
                 >
-                  {t("createSimilar")}
+                  {t(faithfulHref ? "similarWithCredits" : "styleWithCredits")}
                 </Link>
-              ) : null}
+              )}
             </div>
-            {variants && variants.length > 1 && wallpaper.image ? (
+            {wallpaper.canOfferDownload && variants && variants.length > 1 && wallpaper.image ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">
                   {t("createSimilarVariants")}
@@ -534,6 +558,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                   return href ? (
                     <Link
                       key={variant.id}
+                      data-create-mode="similar"
                       href={href}
                       className="rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
                     >

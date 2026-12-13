@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
+import { collectionsForWallpaper } from "@/lib/collections";
+import { pixelQuery } from "@/lib/gallery-filters";
 import { useTranslations } from "next-intl";
 import {
   PUBLIC_WALLPAPERS,
@@ -88,9 +91,13 @@ const pushToast = (
  */
 export default function WallpaperBrowser({
   deviceFilter,
+  initialStyle = null,
+  initialQuery = "",
   onDeviceReset,
 }: {
   deviceFilter: "all" | DeviceCategory;
+  initialStyle?: StyleId | null;
+  initialQuery?: string;
   onDeviceReset?: () => void;
 }) {
   const t = useTranslations("gallery");
@@ -101,10 +108,11 @@ export default function WallpaperBrowser({
   const tStyles = useTranslations("styleLabels");
   const tGroups = useTranslations("groupLabels");
   const tDevices = useTranslations("devices");
+  const tCollections = useTranslations("collections");
 
   // Two-tier filter: category first, optional style refinement inside it.
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
-  const [activeStyle, setActiveStyle] = useState<StyleId | null>(null);
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>(initialStyle ? styleCategoryOf(initialStyle) ?? "all" : "all");
+  const [activeStyle, setActiveStyle] = useState<StyleId | null>(initialStyle);
   const [preferredDevice, setPreferredDevice] = useState<DeviceCategory | null>(null);
   // Use the same viewport classification as the Studio; this only changes
   // ordering when "All devices" is selected, never hides other work.
@@ -116,7 +124,7 @@ export default function WallpaperBrowser({
   }, []);
   // Local search across title, style name and description. Purely client
   // side over the static preset list — no backend, no AI.
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   // Presets carry no reliable creation-time field, so only the data order
   // and the alphabetical order are offered — no fake "newest" sort.
   const [sort, setSort] = useState<SortId>("default");
@@ -155,38 +163,50 @@ export default function WallpaperBrowser({
     [activeCategory]
   );
 
-  const visibleWallpapers = useMemo(() => {
+  // Category totals follow the current device, search and exact pixel filter.
+  const matches = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
-    let list = PUBLIC_WALLPAPERS.filter((wallpaper) => {
-      if (
-        activeCategory !== "all" &&
-        styleCategoryOf(wallpaper.styleId) !== activeCategory
-      ) {
-        return false;
-      }
-      if (activeStyle && wallpaper.styleId !== activeStyle) {
-        return false;
-      }
+    const pixels = pixelQuery(trimmed);
+    const words = trimmed.split(/\s+/);
+    return PUBLIC_WALLPAPERS.filter((wallpaper) => {
       if (
         deviceFilter !== "all" &&
         !wallpaper.nativeDevices.includes(deviceFilter)
       ) {
         return false;
       }
+      if (pixels) return `${wallpaper.width}x${wallpaper.height}` === pixels;
       if (trimmed) {
         const haystack = [
           localizedTitle(wallpaper),
           localizedAlt(wallpaper),
           tStyles(wallpaper.styleId),
+          wallpaper.styleId,
+          wallpaper.title,
+          ...wallpaper.nativeDevices.flatMap((device) => [
+            device, tDevices(device), tCollections(`headings.${device}`),
+          ]),
+          ...collectionsForWallpaper(wallpaper).flatMap(({ slug }) => [
+            slug, tCollections(`${slug}.title`),
+          ]),
+          wallpaper.canOfferDownload ? "free wallpapers" : "",
         ]
           .join(" ")
           .toLowerCase();
-        if (!haystack.includes(trimmed)) return false;
+        if (!words.every((word) => haystack.includes(word))) return false;
       }
       return true;
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- localized* close over stable translation functions
+  }, [query, deviceFilter, tWallpapers, tStyles, tDevices, tCollections]);
+
+  const visibleWallpapers = useMemo(() => {
+    let list = matches.filter((wallpaper) =>
+      (activeCategory === "all" || styleCategoryOf(wallpaper.styleId) === activeCategory) &&
+      (!activeStyle || wallpaper.styleId === activeStyle)
+    );
     if (sort === "name") {
-      list = [...list].sort((a, b) =>
+      list.sort((a, b) =>
         localizedTitle(a).localeCompare(localizedTitle(b))
       );
     } else if (deviceFilter === "all" && preferredDevice) {
@@ -194,7 +214,7 @@ export default function WallpaperBrowser({
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- localized* close over stable translation functions
-  }, [activeCategory, activeStyle, query, sort, deviceFilter, preferredDevice, tWallpapers, tStyles]);
+  }, [activeCategory, activeStyle, matches, sort, deviceFilter, preferredDevice, tWallpapers]);
 
   const shownWallpapers = visibleWallpapers.slice(0, visibleCount);
   // Device sections use the file's primary native class. Groups are ordered so
@@ -264,7 +284,10 @@ export default function WallpaperBrowser({
   // the generator, favorites or navigation. The file name uses the preset's
   // internal id (URL-safe, stable), never the remote URL or its query string.
   const handleDownloadGalleryWallpaper = async (wallpaper: PresetWallpaper) => {
-    if (!wallpaper.image || downloadingIds.has(wallpaper.id)) return;
+    if (!wallpaper.canOfferDownload || !wallpaper.image || downloadingIds.has(wallpaper.id)) return;
+    trackGalleryEvent("download_click", {
+      wallpaper_id: wallpaper.id, device: wallpaper.nativeDevices[0], surface: "gallery",
+    });
     setDownloadingIds((current) => markDownloading(current, wallpaper.id));
     try {
       const outcome = await downloadImage({
@@ -304,9 +327,10 @@ export default function WallpaperBrowser({
   return (
     <div>
       {/* Search + sort */}
-      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="mb-3 flex flex-wrap items-center gap-2 md:gap-4">
         <Input
           type="text"
+          maxLength={80}
           aria-label={t("searchAria")}
           value={query}
           onChange={(event) => {
@@ -338,7 +362,18 @@ export default function WallpaperBrowser({
             ) : null
           }
         />
-        <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          className="shrink-0 rounded-full border border-white/15 px-3 py-2 text-xs text-violet-200 hover:bg-white/10 aria-pressed:bg-violet-500/25"
+          aria-pressed={pixelQuery(query) === "1920x1080"}
+          onClick={() => {
+            resetFilters();
+            if (pixelQuery(query) !== "1920x1080") setQuery("1920 × 1080");
+          }}
+        >
+          1920 × 1080
+        </button>
+        <div className="ml-auto flex items-center gap-2">
           <label
             htmlFor="wallpaper-sort"
             className="text-xs font-medium uppercase tracking-wide text-zinc-500"
@@ -357,7 +392,7 @@ export default function WallpaperBrowser({
               { value: "default", label: t("sortDefault") },
               { value: "name", label: t("sortName") },
             ]}
-            className="w-40"
+            className="w-32 md:w-40"
           />
         </div>
       </div>
@@ -366,14 +401,14 @@ export default function WallpaperBrowser({
       <div
         role="group"
         aria-label={t("categoryGroupAria")}
-        className="mb-4 flex flex-wrap gap-2"
+        className="mb-3 flex gap-2 overflow-x-auto py-1.5 pl-0.5 [scrollbar-width:thin] md:flex-wrap"
       >
         {CATEGORY_IDS.map((id) => {
           const active = activeCategory === id;
           const count =
             id === "all"
-              ? PUBLIC_WALLPAPERS.length
-              : PUBLIC_WALLPAPERS.filter(
+              ? matches.length
+              : matches.filter(
                   (wallpaper) => styleCategoryOf(wallpaper.styleId) === id
                 ).length;
           return (
@@ -382,7 +417,7 @@ export default function WallpaperBrowser({
               type="button"
               aria-pressed={active}
               onClick={() => handleCategorySelect(id)}
-              className={`rounded-full border px-4 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
+              className={`shrink-0 rounded-full border px-3 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
                 active
                   ? "border-violet-400/70 bg-violet-500/20 text-white shadow-[0_0_18px_rgba(139,92,246,0.35)]"
                   : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/25 hover:text-zinc-100"
@@ -402,7 +437,7 @@ export default function WallpaperBrowser({
           aria-label={t("styleGroupAria", {
             category: tGroups(activeCategory),
           })}
-          className="mb-8 flex flex-wrap gap-2 md:mb-10"
+          className="mb-6 flex flex-wrap gap-2"
         >
           <button
             type="button"
@@ -442,7 +477,6 @@ export default function WallpaperBrowser({
           })}
         </div>
       )}
-      {!activeStyleOptions.length && <div className="mb-8 md:mb-10" />}
 
       <ToastStack
         toasts={toasts}

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "homeTitle": "WallHaze — Kostenlose Ästhetische Wallpaper & KI-Studio",
-    "homeDescription": "Entdecke kostenlose Wallpaper für Handy, Tablet und PC – Anime, Cyberpunk, Dreamcore und mehr. Oder erstelle eigene KI-Hintergrundbilder im Studio.",
-    "studioTitle": "KI Wallpaper Generator — Eigene Wallpaper erstellen",
+    "homeTitle": "Kostenlose Hintergrundbilder für Handy und Desktop | WallHaze",
+    "homeDescription": "Entdecke Anime-, Dreamcore- und Sci-Fi-Motive. Prüfe die Vorschau für Handy, Tablet oder Desktop und lade das Original kostenlos herunter.",
+    "studioTitle": "KI-Hintergrundbilder erstellen mit eigenem Motiv",
     "studioDescription": "Beschreibe, was du sehen willst, wähle Stil und Format und generiere statische und Live-Wallpaper mit KI. Auch ähnliche Wallpaper möglich. Credits-basiert.",
-    "wallpapersTitle": "Kostenlose Wallpaper für Handy, Tablet & PC",
-    "wallpapersDescription": "Kostenlose Anime-, Cyberpunk-, Dreamcore- und Natur-Wallpaper für Handy, Tablet und PC. Geprüfte Werke sind kostenlos herunterladbar – oder im KI-Studio erstellen.",
+    "wallpapersTitle": "Hintergrundbilder nach Gerät und Stil",
+    "wallpapersDescription": "Suche nach Motiv, Stil oder Auflösung. Sieh dir die Vorschau für Handy, Tablet und Desktop an und lade das Original kostenlos herunter.",
     "loginTitle": "Anmelden",
     "loginDescription": "Melde dich bei WallHaze an, um dein Konto, deine Credits und deine Kreationen zu verwalten.",
     "signupTitle": "Konto erstellen",
@@ -69,13 +69,14 @@
     "pricing": "Preise"
   },
   "hero": {
-    "eyebrow": "Wallpaper & AI Studio",
-    "titleLine1": "Dein Bildschirm.",
-    "titleLine2": "Deine Welt.",
-    "subtitle": "Entdecke kostenlose Wallpaper für jeden Bildschirm — oder erstelle deine eigenen im AI Studio.",
+    "eyebrow": "Dein Bildschirm. Deine Welt.",
+    "titleLine1": "Kostenlose Hintergrundbilder",
+    "titleLine2": "für Handy und Desktop",
+    "subtitle": "Entdecke Anime-, Dreamcore- und Sci-Fi-Motive. Prüfe die Vorschau für Handy, Tablet oder Desktop und lade das Original kostenlos herunter.",
     "ctaCreate": "Studio ansehen",
-    "ctaExplore": "Hintergrundbilder entdecken",
-    "footnote": "Kostenlose Galerie · Downloads freigegebener Werke · KI-Erstellung im Studio"
+    "ctaExplore": "Kostenlose Bilder ansehen",
+    "footnote": "Verfügbare Bilder kostenlos und ohne Anmeldung herunterladen.",
+    "ctaCollections": "Sammlungen entdecken"
   },
   "featured": {
     "eyebrow": "Empfohlen",
@@ -83,7 +84,7 @@
     "subtitle": "Eine Auswahl aus der Galerie — öffne ein Werk für Lizenzstatus und Download-Verfügbarkeit.",
     "viewAll": "Alle Hintergrundbilder ansehen",
     "cardAria": "{title} ansehen",
-    "licenseNote": "Einige Werke werden noch lizenzrechtlich geprüft; bis zum Abschluss sind sie nur ansehbar und nicht herunterladbar."
+    "licenseNote": "Verfügbare Bilder kostenlos und ohne Anmeldung herunterladen."
   },
   "howItWorks": {
     "eyebrow": "So funktioniert es",
@@ -103,8 +104,8 @@
   },
   "gallery": {
     "eyebrow": "Hintergrundbild-Galerie",
-    "title": "Fertige Hintergrundbilder entdecken",
-    "pageSubtitle": "Kostenlos ansehen. Nur Werke mit geprüfter Lizenz sind herunterladbar.",
+    "title": "Hintergrundbilder nach Gerät und Stil",
+    "pageSubtitle": "Suche nach Motiv, Stil oder Auflösung. Sieh dir die Vorschau für Handy, Tablet und Desktop an und lade das Original kostenlos herunter.",
     "searchAria": "Hintergrundbilder durchsuchen",
     "searchPlaceholder": "Nach Name, Stil oder Stimmung suchen…",
     "clearSearchAria": "Suche löschen",
@@ -241,7 +242,10 @@
     "downloadRestricted": "Download nicht verfügbar, solange die Lizenz dieses Artworks geprüft wird.",
     "imageRestricted": "Dieses Werk wird während der Rechteprüfung nicht öffentlich angezeigt.",
     "imageRestrictedShort": "Rechteprüfung",
-    "createSimilarVariants": "Weitere Stilrichtungen:"
+    "createSimilarVariants": "Weitere Stilrichtungen:",
+    "original": "Original herunterladen",
+    "similarWithCredits": "Ähnliches Bild erstellen · Credits nötig",
+    "styleWithCredits": "Diesen Stil verwenden · Credits nötig"
   },
   "generator": {
     "homeEyebrow": "KI-Generator",
@@ -463,10 +467,10 @@
     "signInAction": "Anmelden"
   },
   "studio": {
-    "brand": "WallHaze",
-    "accent": "Studio",
+    "brand": "KI-Hintergrundbilder",
+    "accent": "erstellen",
     "eyebrow": "KI-Arbeitsbereich",
-    "subtitle": "Gestalte, generiere und sammle Wallpaper – Prompt schreiben, Stil wählen, Format einstellen und Lieblingsstücke speichern.",
+    "subtitle": "Beschreibe eine Szene und wähle Stil und Seitenverhältnis. Für die Erstellung benötigst du Credits.",
     "backHome": "← Zurück zur Startseite",
     "browseGallery": "Galerie durchstöbern",
     "viewPricing": "Preise ansehen",
@@ -475,12 +479,13 @@
     "comingTitle": "Die KI-Erstellung ist derzeit nicht verfügbar",
     "comingBody": "Wir konnten nicht bestätigen, dass die KI-Erstellung derzeit geöffnet ist. Das Durchsuchen und Herunterladen der Galerie funktioniert weiterhin — bitte versuche es später erneut.",
     "comingCta": "Erstellung derzeit nicht verfügbar",
-    "comingEyebrow": "KI-Erstellung"
+    "comingEyebrow": "KI-Erstellung",
+    "checking": "Verfügbarkeit wird geprüft…"
   },
   "popular": {
     "eyebrow": "Stile",
-    "title": "Nach Stil stöbern",
-    "subtitle": "Sechs markante Stile als Ausgangspunkt — öffne einen im Studio und sieh ihn dir an.",
+    "title": "Mit KI gestalten",
+    "subtitle": "Wähle einen Stil für die Vorschau im Studio. Für die Erstellung benötigst du Credits.",
     "tryInStudio": "Im Studio öffnen",
     "sampleAlt": "Beispiel-Hintergrundbild im Stil {style}"
   },
@@ -2001,22 +2006,42 @@
   "collections": {
     "browseLabel": "Kuratierte Sammlungen",
     "dreamcore": {
-      "metaTitle": "Dreamcore Wallpaper — Surreale Hintergrundbilder",
+      "metaTitle": "Dreamcore Wallpaper · Smartphone · Desktop",
       "title": "Dreamcore Wallpaper",
-      "intro": "Ätherische Pastellhimmel, unmögliche Zimmer und leuchtende Felder – eine kuratierte Sammlung kostenloser Dreamcore-Wallpaper für Handy, Tablet und PC. Lade die Originale herunter oder öffne eines im KI-Studio und erstelle eine ähnliche Szene.",
-      "metaDescription": "Kostenlose Dreamcore-Wallpaper: surreale Pastellhimmel, schwebende Zimmer und leuchtende Felder. Gratis downloaden oder ähnliche Szenen im KI-Studio erstellen."
+      "intro": "Zimmer über den Wolken, Felder voller Türen und leuchtende Wälder. Wähle ein Hochformat fürs Handy oder ein Querformat für den Desktop.",
+      "metaDescription": "Zimmer über den Wolken, Felder voller Türen und leuchtende Wälder. Wähle ein Hochformat fürs Handy oder ein Querformat für den Desktop.",
+      "counts": "Hier findest du {phone} Dreamcore-Motive fürs Handy und {desktop} für den Desktop."
     },
     "anime": {
-      "metaTitle": "Anime Wallpaper — Kostenlose Hintergrundbilder",
+      "metaTitle": "Anime Wallpaper · Smartphone · Tablet · Desktop",
       "title": "Anime Wallpaper",
-      "intro": "Gemütliche Szenen, Mechas, Ukiyo-e-Fusionen und Skizzenbuch-Charaktere – eine kuratierte Sammlung kostenloser Anime-Wallpaper für Handy, Tablet und PC. Lade die Originale herunter oder erstelle einen ähnlichen Stil im KI-Studio.",
-      "metaDescription": "Kostenlose Anime-Wallpaper: gemütliche Szenen, Mechas, Ukiyo-e-Fusionen und Skizzenbuch-Charaktere. Gratis downloaden oder ähnliche Styles im KI-Studio erstellen."
+      "intro": "Von der schlafenden Katze am verregneten Fenster bis zum Samurai im Bambuswald findest du hier Anime-Motive für Handy, Tablet und Desktop.",
+      "metaDescription": "Von der schlafenden Katze am verregneten Fenster bis zum Samurai im Bambuswald findest du hier Anime-Motive für Handy, Tablet und Desktop.",
+      "headings": {
+        "phone": "Anime fürs Handy",
+        "tablet": "Anime fürs Tablet",
+        "desktop": "Anime für den Desktop"
+      }
     },
     "sci-fi": {
-      "metaTitle": "Sci-Fi Wallpaper — Kostenlose Hintergrundbilder",
+      "metaTitle": "Sci-Fi Wallpaper · Smartphone · Desktop",
       "title": "Sci-Fi Wallpaper",
-      "intro": "Interstellare Tore, Ringstationen und Neon-Raumschiffe – eine kuratierte Sammlung kostenloser Sci-Fi-Wallpaper für Handy, Tablet und PC. Lade die Originale herunter oder erstelle eine ähnliche Szene im KI-Studio.",
-      "metaDescription": "Kostenlose Sci-Fi-Wallpaper: futuristische Städte, Weltraum und Alienlandschaften für Handy, Tablet und PC. Gratis downloaden oder im KI-Studio neu erstellen."
+      "intro": "Entdecke Raumstationen, ferne Planeten und Neonstädte für Handy und Desktop. Prüfe vor dem Download die Originalgröße.",
+      "metaDescription": "Entdecke Raumstationen, ferne Planeten und Neonstädte für Handy und Desktop. Prüfe vor dem Download die Originalgröße."
+    },
+    "byDevice": "Nach Gerät",
+    "downloadGuide": "Öffne ein Bild für die Vorschau und lade das Original kostenlos ohne Anmeldung herunter. Der Bildausschnitt in der Vorschau ändert die Datei nicht.",
+    "termsLink": "Nutzungsbedingungen",
+    "cyberpunk": {
+      "title": "Cyberpunk Wallpaper",
+      "intro": "Neonlicht in verregneten Gassen und futuristische Skylines im Hochformat fürs Handy oder im Querformat für den Desktop.",
+      "metaDescription": "Neonlicht in verregneten Gassen und futuristische Skylines im Hochformat fürs Handy oder im Querformat für den Desktop.",
+      "metaTitle": "Cyberpunk Wallpaper · Smartphone · Desktop"
+    },
+    "headings": {
+      "phone": "Handy-Hintergründe",
+      "tablet": "Tablet-Hintergründe",
+      "desktop": "Desktop-Hintergründe"
     }
   }
 }

@@ -72,10 +72,7 @@ export default async function StudioPage({
   }
   const t = await getTranslations("studio");
 
-  // Closed state (Waffo remediation, 2026-10-31): AI creation is NOT open to
-  // the public. Rendered as-is while the StudioGate probe is loading, and
-  // whenever the backend reports studioPublic=false, is unreachable or is
-  // not configured — never a generate affordance while the feature is closed.
+  // Only display the closed message after an unavailable or failed probe.
   const comingSoon: ReactNode = (
     <section
       id="ai-coming-soon"
@@ -156,6 +153,9 @@ export default async function StudioPage({
               >
                 {t("browseGallery")}
               </Link>
+              <Link href="/pricing" className="text-sm text-violet-300 underline-offset-4 hover:underline">
+                {t("viewPricing")}
+              </Link>
             </div>
           </div>
         </section>
@@ -164,7 +164,10 @@ export default async function StudioPage({
             (StudioStylePreselect + StudioExperience) renders only when the
             backend proves studioPublic=true; every other state — closed flag,
             probe failure, no API configured — shows the closed block above. */}
-        <StudioGate fallback={comingSoon}>
+        <StudioGate
+          fallback={comingSoon}
+          loading={<p role="status" className="mx-auto my-16 text-center text-zinc-400">{t("checking")}</p>}
+        >
           <Suspense fallback={null}>
             <StudioStylePreselect />
           </Suspense>

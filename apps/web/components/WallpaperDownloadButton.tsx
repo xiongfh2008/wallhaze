@@ -1,14 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { downloadImage, timestampedBaseName } from "@/lib/download";
+import type { DeviceCategory } from "@/lib/media";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import Button from "./ui/Button";
 import ToastStack, { type ToastItem } from "./ui/Toast";
 
 interface WallpaperDownloadButtonProps {
   /** Stable preset id — the only thing used in the file name. */
   wallpaperId: string;
+  dimensions?: string;
+  device?: DeviceCategory;
   /** Localized title for the saved-toast copy. */
   title: string;
   /** Image URL to download. Never exposed as a file name. */
@@ -27,6 +31,8 @@ let nextToastId = 0;
  */
 export default function WallpaperDownloadButton({
   wallpaperId,
+  dimensions,
+  device,
   title,
   image,
   variant = "primary",
@@ -38,11 +44,30 @@ export default function WallpaperDownloadButton({
   const [downloading, setDownloading] = useState(false);
   const [toasts, setToasts] = useState<readonly ToastItem[]>([]);
 
+  const viewed = useRef<string | null>(null);
+  useEffect(() => {
+    if (!device) return; // Community downloads use a different asset registry.
+    const fields = { wallpaper_id: wallpaperId, device, surface: "detail" } as const;
+    if (viewed.current !== wallpaperId) {
+      viewed.current = wallpaperId;
+      trackGalleryEvent("wallpaper_view", fields);
+    }
+    const onCreate = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const mode = event.target.closest<HTMLElement>("a[data-create-mode]")?.dataset.createMode;
+      if (mode === "similar") trackGalleryEvent("create_similar_click", fields);
+      if (mode === "style") trackGalleryEvent("create_style_click", fields);
+    };
+    document.addEventListener("click", onCreate, true);
+    return () => document.removeEventListener("click", onCreate, true);
+  }, [device, wallpaperId]);
+
   const dismissToast = (id: number) =>
     setToasts((current) => current.filter((toast) => toast.id !== id));
 
   const handleDownload = async () => {
     if (downloading) return;
+    if (device) trackGalleryEvent("download_click", { wallpaper_id: wallpaperId, device, surface: "detail" });
     setDownloading(true);
     try {
       const outcome = await downloadImage({
@@ -89,7 +114,9 @@ export default function WallpaperDownloadButton({
         loading={downloading}
         aria-label={downloading ? t("downloading") : undefined}
       >
-        {downloading ? t("downloading") : t("download")}
+        {downloading ? t("downloading") : dimensions
+          ? `${t("original")} · ${dimensions}`
+          : t("download")}
       </Button>
       <ToastStack
         toasts={toasts}

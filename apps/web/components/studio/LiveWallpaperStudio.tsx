@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type {
@@ -547,6 +548,9 @@ export default function LiveWallpaperStudio() {
         ratio: effectiveRatio,
       });
       setStatus("success");
+      if (!outcome.mock) {
+        trackGalleryEvent("generation_success", { surface: "studio", media_type: "video", device });
+      }
       const wallet = await creditsAdapter.getWallet();
       if (wallet.ok) {
         setWalletCredits(

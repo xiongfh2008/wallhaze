@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { galleryFilters } from "@/lib/gallery-filters";
+import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import WallpaperBrowser from "@/components/WallpaperBrowser";
 import LiveDemoGallery from "@/components/gallery/LiveDemoGallery";
@@ -17,11 +19,36 @@ type GalleryMode = "all" | "static" | "live";
  * the motion-demo section and the static grid — no duplicated device controls
  * inside each section. User-generated videos are never published here.
  */
+function GalleryEntry({ onChange }: { onChange: (value: string) => void }) {
+  const params = useSearchParams();
+  const filters = new URLSearchParams();
+  for (const name of ["device", "style", "q"]) {
+    const value = params.get(name)?.slice(0, 80);
+    if (value) filters.set(name, value);
+  }
+  const search = filters.toString();
+  useEffect(() => onChange(search), [onChange, search]);
+  return null;
+}
+
+// Only the URL reader needs a Suspense boundary. Keep the gallery in server HTML.
 export default function GalleryExperience() {
+  const [search, setSearch] = useState("");
+  return (
+    <>
+      <Suspense fallback={null}>
+        <GalleryEntry onChange={setSearch} />
+      </Suspense>
+      <GalleryContent key={search} initial={galleryFilters(new URLSearchParams(search))} />
+    </>
+  );
+}
+
+function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters> }) {
   const t = useTranslations("gallery");
   const tDevices = useTranslations("devices");
-  const [mode, setMode] = useState<GalleryMode>("all");
-  const [deviceFilter, setDeviceFilter] = useState<"all" | DeviceCategory>("all");
+  const [mode, setMode] = useState<GalleryMode>(initial.style || initial.query ? "static" : "all");
+  const [deviceFilter, setDeviceFilter] = useState<"all" | DeviceCategory>(initial.device);
   const [preferredDevice, setPreferredDevice] = useState<DeviceCategory | null>(null);
 
   useEffect(() => {
@@ -36,11 +63,11 @@ export default function GalleryExperience() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/25 p-3 md:flex-row md:flex-nowrap md:items-center md:justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 p-3">
         <div
           role="group"
           aria-label={t("mediaTabsAria")}
-          className="inline-flex shrink-0 flex-nowrap items-center gap-1"
+          className="inline-flex max-w-full flex-nowrap items-center gap-1"
         >
           {(["all", "static", "live"] as const).map((id) => {
             const active = mode === id;
@@ -56,7 +83,7 @@ export default function GalleryExperience() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setMode(id)}
-                className={`min-h-10 rounded-xl px-3.5 py-1.5 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
+                className={`min-h-10 rounded-xl px-2.5 py-1.5 text-xs sm:px-3.5 sm:text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
                   active
                     ? "bg-gradient-to-r from-violet-600/80 to-fuchsia-600/70 text-white shadow-lg shadow-violet-950/30"
                     : "text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
@@ -113,14 +140,16 @@ export default function GalleryExperience() {
         </div>
       </div>
 
-      {showLive ? (
-        <LiveDemoGallery key={deviceFilter} deviceFilter={deviceFilter} />
-      ) : null}
-      {showStatic ? (
+      <div hidden={!showStatic}>
         <WallpaperBrowser
           deviceFilter={deviceFilter}
+          initialStyle={initial.style}
+          initialQuery={initial.query}
           onDeviceReset={() => setDeviceFilter("all")}
         />
+      </div>
+      {showLive ? (
+        <LiveDemoGallery key={deviceFilter} deviceFilter={deviceFilter} />
       ) : null}
     </div>
   );

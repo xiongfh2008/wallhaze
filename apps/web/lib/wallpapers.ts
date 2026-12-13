@@ -99,14 +99,14 @@ interface PresetWallpaperSeed {
 }
 
 const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  "sakura-nights": { width: 768, height: 1368 },
-  "neon-rain": { width: 768, height: 1368 },
-  "floating-isles": { width: 768, height: 1368 },
-  "twilight-peaks": { width: 768, height: 1368 },
-  "violet-orb": { width: 768, height: 1368 },
-  "mirror-desert": { width: 768, height: 1368 },
-  "nebula-city": { width: 1368, height: 768 },
-  "astral-drift": { width: 768, height: 1368 },
+  "sakura-nights": { width: 768, height: 1376 },
+  "neon-rain": { width: 768, height: 1376 },
+  "floating-isles": { width: 768, height: 1376 },
+  "twilight-peaks": { width: 768, height: 1376 },
+  "violet-orb": { width: 768, height: 1376 },
+  "mirror-desert": { width: 768, height: 1376 },
+  "nebula-city": { width: 1376, height: 768 },
+  "astral-drift": { width: 768, height: 1376 },
   "liquid-ribbons": { width: 576, height: 1024 },
   "storm-ridge": { width: 576, height: 1024 },
   "chrome-orbit": { width: 576, height: 1024 },
@@ -1519,9 +1519,7 @@ export const FEATURED_WALLPAPERS: PresetWallpaper[] =
  * architecture, sci-fi, dreamy fantasy and retro futurism.
  *
  * Every referenced style must carry a registry-gated preview image, and no
- * two cards may share an image. Each card links to the style's cleared preset
- * wallpaper when one exists (so the card image matches the detail page),
- * otherwise to the studio preselected with that style.
+ * two cards may share an image. The homepage links to collections or gallery filters.
  */
 const STYLE_SPOTLIGHT_IDS: readonly StyleId[] = [
   "anime",

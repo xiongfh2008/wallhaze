@@ -1,11 +1,11 @@
 {
   "meta": {
-    "homeTitle": "WallHaze — Fondos de pantalla aesthetic gratis y estudio de IA",
-    "homeDescription": "Explora fondos de pantalla gratis para móvil, tablet y PC: anime, cyberpunk, dreamcore y más. Crea fondos personalizados con IA en el Studio.",
+    "homeTitle": "Fondos de pantalla gratis para móvil y ordenador | WallHaze",
+    "homeDescription": "Explora fondos de anime, dreamcore y ciencia ficción. Comprueba cómo quedan en tu móvil, tableta u ordenador y descarga el original gratis.",
     "studioTitle": "Generador de fondos con IA — Studio",
     "studioDescription": "Describe lo que quieres ver, elige un estilo y genera fondos estáticos y animados con IA. También crea fondos similares desde tus imágenes. Se usan Credits.",
-    "wallpapersTitle": "Fondos de pantalla gratis para móvil, tablet y PC",
-    "wallpapersDescription": "Explora fondos aesthetic y anime en HD para móvil, tablet y PC: cyberpunk, dreamcore, naturaleza y más. Descarga gratis o crea similares con IA.",
+    "wallpapersTitle": "Buscar fondos por dispositivo y estilo",
+    "wallpapersDescription": "Busca por tema, estilo o resolución. Previsualiza y descarga gratis la imagen original para móvil, tableta u ordenador.",
     "loginTitle": "Iniciar sesión",
     "loginDescription": "Inicia sesión en WallHaze para gestionar tu cuenta, tus Credits y tus creaciones.",
     "signupTitle": "Crear una cuenta",
@@ -69,13 +69,14 @@
     "pricing": "Precios"
   },
   "hero": {
-    "eyebrow": "Fondos y AI Studio",
-    "titleLine1": "Tu pantalla.",
-    "titleLine2": "Tu mundo.",
-    "subtitle": "Explora fondos gratuitos para cada pantalla — o crea los tuyos en el AI Studio.",
+    "eyebrow": "Tu pantalla. Tu mundo.",
+    "titleLine1": "Fondos de pantalla gratis",
+    "titleLine2": "para móvil y ordenador",
+    "subtitle": "Explora fondos de anime, dreamcore y ciencia ficción. Comprueba cómo quedan en tu móvil, tableta u ordenador y descarga el original gratis.",
     "ctaCreate": "Ver el Studio",
-    "ctaExplore": "Explorar fondos",
-    "footnote": "Navegación gratuita por la galería · descargas de arte autorizado · creación con IA en el Studio"
+    "ctaExplore": "Ver fondos gratis",
+    "footnote": "Descarga gratis las imágenes disponibles sin crear una cuenta.",
+    "ctaCollections": "Explorar colecciones"
   },
   "featured": {
     "eyebrow": "Destacados",
@@ -83,7 +84,7 @@
     "subtitle": "Una selección de la galería: abre cualquier obra para ver su licencia y disponibilidad de descarga.",
     "viewAll": "Ver todos los fondos",
     "cardAria": "Ver {title}",
-    "licenseNote": "Algunas obras siguen en revisión de licencia; hasta completarla son solo de lectura y no se pueden descargar."
+    "licenseNote": "Descarga gratis las imágenes disponibles sin crear una cuenta."
   },
   "howItWorks": {
     "eyebrow": "Cómo funciona",
@@ -103,8 +104,8 @@
   },
   "gallery": {
     "eyebrow": "Galería de fondos",
-    "title": "Explora fondos listos para usar",
-    "pageSubtitle": "Explorar es gratis. Solo se pueden descargar las obras con licencia verificada.",
+    "title": "Buscar fondos por dispositivo y estilo",
+    "pageSubtitle": "Busca por tema, estilo o resolución. Previsualiza y descarga gratis la imagen original para móvil, tableta u ordenador.",
     "searchAria": "Buscar fondos",
     "searchPlaceholder": "Busca por nombre, estilo o ambiente…",
     "clearSearchAria": "Borrar búsqueda",
@@ -241,7 +242,10 @@
     "downloadRestricted": "La descarga no está disponible mientras se revisa la licencia de esta obra.",
     "imageRestricted": "Esta obra no se muestra públicamente mientras se revisan sus derechos.",
     "imageRestrictedShort": "Revisión de derechos",
-    "createSimilarVariants": "Más direcciones de estilo:"
+    "createSimilarVariants": "Más direcciones de estilo:",
+    "original": "Descargar original",
+    "similarWithCredits": "Crear un fondo similar · Requiere créditos",
+    "styleWithCredits": "Usar este estilo · Requiere créditos"
   },
   "generator": {
     "homeEyebrow": "Generador con IA",
@@ -463,10 +467,10 @@
     "signInAction": "Iniciar sesión"
   },
   "studio": {
-    "brand": "WallHaze",
-    "accent": "Estudio",
+    "brand": "Generador de fondos",
+    "accent": "con IA",
     "eyebrow": "Espacio de trabajo con IA",
-    "subtitle": "Diseña, genera y colecciona fondos — escribe el prompt, elige un estilo, ajusta la proporción y guarda lo que te encante.",
+    "subtitle": "Describe una escena y elige un estilo y una proporción de pantalla. La generación requiere créditos.",
     "backHome": "← Volver al inicio",
     "browseGallery": "Explorar la galería",
     "viewPricing": "Ver precios",
@@ -475,12 +479,13 @@
     "comingTitle": "La creación con IA no está disponible ahora mismo",
     "comingBody": "No hemos podido confirmar que la creación con IA esté abierta en este momento. Explorar y descargar la galería sigue funcionando — vuelve a comprobarlo más tarde.",
     "comingCta": "Creación no disponible",
-    "comingEyebrow": "Creación con IA"
+    "comingEyebrow": "Creación con IA",
+    "checking": "Comprobando disponibilidad…"
   },
   "popular": {
     "eyebrow": "Estilos",
-    "title": "Explora por estilo",
-    "subtitle": "Seis estilos emblemáticos para empezar: abre cualquiera en el Studio para verlo.",
+    "title": "Crear con IA",
+    "subtitle": "Elige un estilo para verlo en el estudio. Generar un fondo requiere créditos.",
     "tryInStudio": "Abrir en Studio",
     "sampleAlt": "Muestra de fondo del estilo {style}"
   },
@@ -2001,22 +2006,42 @@
   "collections": {
     "browseLabel": "Colecciones destacadas",
     "dreamcore": {
-      "metaTitle": "Fondos dreamcore — Fondos surrealistas gratis",
+      "metaTitle": "Fondos de pantalla dreamcore · Teléfono · Escritorio",
       "title": "Fondos de pantalla dreamcore",
-      "intro": "Cielos pastel etéreos, habitaciones imposibles y campos luminosos: una selección de fondos dreamcore gratis para móvil, tablet y PC. Descarga los originales o abre uno en el Studio de IA y crea una escena similar.",
-      "metaDescription": "Fondos dreamcore gratis: cielos pastel surrealistas, habitaciones flotantes y campos luminosos para móvil, tablet y PC. Descarga o crea escenas similares con IA."
+      "intro": "Explora habitaciones sobre las nubes, campos llenos de puertas y bosques luminosos en formato vertical para móvil y horizontal para ordenador.",
+      "metaDescription": "Explora habitaciones sobre las nubes, campos llenos de puertas y bosques luminosos en formato vertical para móvil y horizontal para ordenador.",
+      "counts": "Aquí tienes {phone} fondos dreamcore para móvil y {desktop} para ordenador."
     },
     "anime": {
-      "metaTitle": "Fondos anime — Fondos gratis para móvil y PC",
+      "metaTitle": "Fondos de pantalla anime · Teléfono · Tableta · Escritorio",
       "title": "Fondos de pantalla anime",
-      "intro": "Escenas acogedoras, mechas, fusiones ukiyo-e y personajes a boceto: una selección de fondos de pantalla anime gratis para móvil, tablet y PC. Descarga los originales o crea un estilo similar en el Studio de IA.",
-      "metaDescription": "Fondos anime gratis: escenas acogedoras, mechas, fusiones ukiyo-e y personajes a boceto para móvil, tablet y PC. Descarga o crea estilos similares con IA."
+      "intro": "Desde un gato dormido junto a una ventana lluviosa hasta un samurái en un bosque de bambú, encuentra escenas de anime para móvil, tableta y ordenador.",
+      "metaDescription": "Desde un gato dormido junto a una ventana lluviosa hasta un samurái en un bosque de bambú, encuentra escenas de anime para móvil, tableta y ordenador.",
+      "headings": {
+        "phone": "Anime para móvil",
+        "tablet": "Anime para tableta",
+        "desktop": "Anime para ordenador"
+      }
     },
     "sci-fi": {
-      "metaTitle": "Fondos de ciencia ficción gratis — móvil y PC",
+      "metaTitle": "Fondos de pantalla de ciencia ficción · Teléfono · Escritorio",
       "title": "Fondos de pantalla de ciencia ficción",
-      "intro": "Puertas interestelares, estaciones anilladas y naves de neón: una selección de fondos de pantalla de ciencia ficción gratis para móvil, tablet y PC. Descarga los originales o crea una escena similar en el Studio de IA.",
-      "metaDescription": "Fondos de ciencia ficción gratis: ciudades futuristas, viajes espaciales y paisajes alienígenas para móvil, tablet y PC. Descarga o crea escenas similares con IA."
+      "intro": "Descubre estaciones orbitales, mundos lejanos y ciudades de neón. Elige un fondo para móvil u ordenador y consulta su resolución original.",
+      "metaDescription": "Descubre estaciones orbitales, mundos lejanos y ciudades de neón. Elige un fondo para móvil u ordenador y consulta su resolución original."
+    },
+    "byDevice": "Por dispositivo",
+    "downloadGuide": "Abre una imagen para verla en tu pantalla y descarga el original gratis sin registrarte. Los ajustes de la vista previa no modifican el archivo.",
+    "termsLink": "Condiciones de descarga",
+    "cyberpunk": {
+      "title": "Fondos de pantalla cyberpunk",
+      "intro": "Calles de neón bajo la lluvia y ciudades futuristas en formato vertical para móvil y horizontal para ordenador.",
+      "metaDescription": "Calles de neón bajo la lluvia y ciudades futuristas en formato vertical para móvil y horizontal para ordenador.",
+      "metaTitle": "Fondos de pantalla cyberpunk · Teléfono · Escritorio"
+    },
+    "headings": {
+      "phone": "Fondos para móvil",
+      "tablet": "Fondos para tableta",
+      "desktop": "Fondos para ordenador"
     }
   }
 }
