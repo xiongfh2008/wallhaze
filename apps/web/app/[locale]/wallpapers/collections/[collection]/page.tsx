@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import {
   WALLPAPER_COLLECTIONS,
   getCollection,
-  getCollectionWallpapers,
+  collectionGroups,
 } from "@/lib/collections";
 import {
   absoluteLocaleUrl,
@@ -20,7 +20,7 @@ import { WallpaperLinkCard } from "@/components/FeaturedWallpapers";
 
 /**
  * /wallpapers/collections/[collection] — curated thematic gallery pages
- * (currently: Dreamcore, Anime). Only collection slugs whitelisted in
+ * grouped by device. Only collection slugs whitelisted in
  * lib/collections.ts render; unknown slugs 404. Membership is derived from
  * the public wallpaper list, so a collection can never reference artwork
  * that is not cleared for public display.
@@ -105,7 +105,37 @@ export default async function WallpaperCollectionPage({
   const introKey = `${collection.slug}.intro`;
   const title = t.has(titleKey) ? t(titleKey) : collection.slug;
   const intro = t.has(introKey) ? t(introKey) : "";
-  const wallpapers = getCollectionWallpapers(collection);
+  const headings = collection.slug === "anime" ? "anime.headings" : "headings";
+  const groups = collectionGroups(collection).map((group) => ({
+    ...group,
+    heading: t(`${headings}.${group.id}`),
+  }));
+  const ordered = groups.flatMap((group) => group.works);
+  const phone = groups.find((group) => group.id === "phone");
+  const desktop = groups.find((group) => group.id === "desktop");
+  // Don't publish stale counts or a link to a withdrawn original.
+  const examples = collection.slug === "dreamcore"
+    ? ordered.filter((item) => ["b2-magic-forest-well", "b2-dreamcore-doorfield"].includes(item.id))
+    : [];
+  const summary = collection.slug === "dreamcore" && phone && desktop && groups.length === 2
+    ? t("dreamcore.counts", { phone: phone.works.length, desktop: desktop.works.length })
+    : intro;
+  const pageLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description: summary,
+    url: absoluteLocaleUrl(locale, `/wallpapers/collections/${collection.slug}`),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: ordered.length,
+      itemListElement: ordered.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: absoluteLocaleUrl(locale, `/wallpapers/${item.id}`),
+      })),
+    },
+  };
 
   // Real hierarchy only: Home → Wallpapers → this collection.
   const breadcrumbLd = {
@@ -163,36 +193,67 @@ export default async function WallpaperCollectionPage({
           <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
             {title}
           </h1>
-          <p className="mt-4 leading-relaxed text-zinc-400">{intro}</p>
+          <p className="mt-4 leading-relaxed text-zinc-400">{summary}</p>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {wallpapers.map((item) => (
-            <WallpaperLinkCard
-              key={item.id}
-              wallpaper={item}
-              title={tWallpapers.has(`${item.id}.title`)
-                ? tWallpapers(`${item.id}.title`)
-                : item.title}
-              alt={tWallpapers.has(`${item.id}.alt`)
-                ? tWallpapers(`${item.id}.alt`)
-                : item.alt}
-              styleLabel={tStyles(item.styleId)}
-              reviewLabel={tDetail("imageRestrictedShort")}
-              viewLabel={tDetail("relatedCardAria", {
-                title: tWallpapers.has(`${item.id}.title`)
-                  ? tWallpapers(`${item.id}.title`)
-                  : item.title,
-              })}
-            />
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-300">
+          {t("downloadGuide")}{" "}
+          <Link href="/terms#downloads" className="text-violet-300 underline underline-offset-4">
+            {t("termsLink")}
+          </Link>
+        </p>
+        {examples.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {examples.map((item) => (
+              <Link key={item.id} href={`/wallpapers/${item.id}`} className="text-violet-200 hover:underline">
+                {tWallpapers(`${item.id}.title`)} · {item.width} × {item.height}
+              </Link>
+            ))}
+          </div>
+        )}
+        <nav aria-label={title} className="mt-6 flex flex-wrap gap-2">
+          {groups.map(({ id, heading, works }) => (
+            <a key={id} href={`#${id}`} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-violet-200 hover:bg-white/10">
+              {heading} · {works.length}
+            </a>
           ))}
-        </div>
+        </nav>
+        {groups.map(({ id, heading, works }, groupIndex) => (
+          <section key={id} id={id} className="mt-10 scroll-mt-24" aria-labelledby={`heading-${id}`}>
+            <h2 id={`heading-${id}`} className="mb-5 text-2xl font-semibold">
+              {heading} <span className="text-base text-zinc-400">({works.length})</span>
+            </h2>
+            <div className={id === "phone"
+              ? "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 md:gap-5"
+              : "grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6"
+            }>
+              {works.map((item, index) => {
+                const name = tWallpapers.has(`${item.id}.title`)
+                  ? tWallpapers(`${item.id}.title`)
+                  : item.title;
+                return (
+                  <WallpaperLinkCard
+                    key={item.id}
+                    wallpaper={item}
+                    title={name}
+                    alt={tWallpapers.has(`${item.id}.alt`)
+                      ? tWallpapers(`${item.id}.alt`)
+                      : item.alt}
+                    styleLabel={tStyles(item.styleId)}
+                    viewLabel={tDetail("relatedCardAria", { title: name })}
+                    priority={groupIndex === 0 && index === 0}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </main>
       <Footer />
       <script
         type="application/ld+json"
         // Static JSON derived from validated static data — no user input.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbLd, pageLd]).replace(/</g, "\\u003c") }}
       />
     </div>
   );

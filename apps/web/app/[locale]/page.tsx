@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HTML_LANG, routing } from "@/i18n/routing";
 import { absoluteLocaleUrl, languageAlternates, OG_LOCALE, SITE_URL } from "@/lib/seo";
+import CollectionLinks from "@/components/CollectionLinks";
 import CtaSection from "@/components/CtaSection";
 import FeaturedWallpapers from "@/components/FeaturedWallpapers";
 import Footer from "@/components/Footer";
@@ -18,7 +19,7 @@ import WhyWallHaze from "@/components/WhyWallHaze";
 const HOME_PATH = "/";
 
 /**
- * Homepage: hero with gallery/studio CTAs, a visual marquee, the featured
+ * Homepage: hero with free gallery and collection CTAs, a visual marquee, the featured
  * subset of the static gallery, style entries and the three-step flow.
  * The full AI generator lives on /studio — this keeps the homepage mostly
  * server-rendered (fast first paint, minimal client JS).
@@ -99,10 +100,13 @@ export default async function Home({
       <Header />
       <main>
         <Hero />
+        <div className="mx-auto max-w-6xl px-6 py-8">
+          <CollectionLinks showDevices />
+        </div>
         <TrendingMarquee />
         <FeaturedWallpapers />
-        <PopularStyles />
         <StudioIntro />
+        <PopularStyles />
         <HowItWorks />
         <WhyWallHaze />
         <CtaSection />

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "homeTitle": "Free Aesthetic Wallpapers & AI Wallpaper Studio — WallHaze",
-    "homeDescription": "Browse free aesthetic wallpapers for phone, tablet and desktop — anime, cyberpunk, dreamcore and more. Or create your own custom AI wallpapers in the Studio.",
+    "homeTitle": "Free Aesthetic Wallpapers for Phone & Desktop | WallHaze",
+    "homeDescription": "Browse anime, dreamcore and sci-fi wallpapers for phones, tablets and desktops. Preview the fit and download original images for free. No sign-up required.",
     "studioTitle": "AI Wallpaper Generator — Create Custom Wallpapers",
     "studioDescription": "Generate custom AI wallpapers from a text prompt: pick a style, set your device ratio, or create similar wallpapers from a reference image. Billed with Credits.",
-    "wallpapersTitle": "Free Aesthetic Wallpapers for Phone, Tablet & Desktop",
-    "wallpapersDescription": "Browse free HD wallpapers for phone, tablet and desktop — anime, cyberpunk, dreamcore, nature and more. Download cleared artwork or create similar ones with AI.",
+    "wallpapersTitle": "Browse Wallpapers by Device & Style",
+    "wallpapersDescription": "Search by subject, style or resolution. Preview the fit and download free originals for phone, tablet or desktop.",
     "loginTitle": "Sign in",
     "loginDescription": "Sign in to WallHaze to manage your account, Credits and creations.",
     "signupTitle": "Create an account",
@@ -69,13 +69,14 @@
     "pricing": "Pricing"
   },
   "hero": {
-    "eyebrow": "Wallpapers & AI Studio",
-    "titleLine1": "Your Screen.",
-    "titleLine2": "Your World.",
-    "subtitle": "Explore free wallpapers for every screen — or create your own in the AI Studio.",
+    "eyebrow": "Your Screen. Your World.",
+    "titleLine1": "Free Aesthetic Wallpapers",
+    "titleLine2": "for Phone & Desktop",
+    "subtitle": "Preview a wallpaper on your screen and download the original image.",
     "ctaCreate": "Preview the Studio",
-    "ctaExplore": "Explore Wallpapers",
-    "footnote": "Free gallery browsing · downloads for cleared artwork · AI creation in the Studio"
+    "ctaExplore": "Browse Free Wallpapers",
+    "footnote": "Free downloads on eligible artwork. No account needed.",
+    "ctaCollections": "Explore Collections"
   },
   "featured": {
     "eyebrow": "Featured",
@@ -83,7 +84,7 @@
     "subtitle": "A hand-picked selection from the gallery — open any piece for licensing status and download availability.",
     "viewAll": "View all wallpapers",
     "cardAria": "View {title}",
-    "licenseNote": "Some artwork is still under licensing review; those works are view-only and not downloadable until cleared."
+    "licenseNote": "Free downloads on eligible artwork. No account needed."
   },
   "howItWorks": {
     "eyebrow": "How It Works",
@@ -103,8 +104,8 @@
   },
   "gallery": {
     "eyebrow": "Wallpaper Gallery",
-    "title": "Explore ready-made wallpapers",
-    "pageSubtitle": "Free to browse. Download is available only for artwork with cleared licensing.",
+    "title": "Browse Wallpapers by Device and Style",
+    "pageSubtitle": "Search by subject, style or resolution. Preview the fit and download free originals for phone, tablet or desktop.",
     "searchAria": "Search wallpapers",
     "searchPlaceholder": "Search by name, style or mood…",
     "clearSearchAria": "Clear search",
@@ -241,7 +242,10 @@
     "downloadRestricted": "Download unavailable while this artwork's license is under review.",
     "imageRestricted": "This artwork is withheld from public display while its rights are under review.",
     "imageRestrictedShort": "Rights review",
-    "createSimilarVariants": "More style directions:"
+    "createSimilarVariants": "More style directions:",
+    "original": "Download original",
+    "similarWithCredits": "Create a similar wallpaper · Credits required",
+    "styleWithCredits": "Use this style in Studio · Credits required"
   },
   "generator": {
     "homeEyebrow": "AI Generator",
@@ -463,10 +467,10 @@
     "signInAction": "Sign in"
   },
   "studio": {
-    "brand": "WallHaze",
-    "accent": "Studio",
+    "brand": "AI Wallpaper",
+    "accent": "Generator",
     "eyebrow": "AI Workspace",
-    "subtitle": "Design, generate and collect wallpapers — prompt it, pick a style, dial in the ratio, and save what you love.",
+    "subtitle": "Describe a scene, choose a style and set the screen ratio. Generating a wallpaper requires Credits.",
     "backHome": "← Back to Home",
     "browseGallery": "Browse the gallery",
     "viewPricing": "View pricing",
@@ -475,12 +479,13 @@
     "comingTitle": "AI creation is not available right now",
     "comingBody": "We could not confirm that AI creation is open right now. Browsing and downloading the gallery still work — please check back later.",
     "comingCta": "Creation unavailable",
-    "comingEyebrow": "AI Creation"
+    "comingEyebrow": "AI Creation",
+    "checking": "Checking availability…"
   },
   "popular": {
     "eyebrow": "Styles",
-    "title": "Browse by style",
-    "subtitle": "Six signature looks to start from — open any style in the Studio to preview it.",
+    "title": "Explore AI Studio styles",
+    "subtitle": "Choose a style to preview in the Studio. Generating a wallpaper requires Credits.",
     "tryInStudio": "Open in Studio",
     "sampleAlt": "{style} style wallpaper sample"
   },
@@ -2001,22 +2006,42 @@
   "collections": {
     "browseLabel": "Curated collections",
     "dreamcore": {
-      "metaTitle": "Dreamcore Wallpapers — Free Surreal Backgrounds",
+      "metaTitle": "Free Dreamcore Wallpapers for Phone & Desktop",
       "title": "Dreamcore Wallpapers",
-      "intro": "Ethereal pastel skies, impossible rooms and glowing fields — a curated set of free dreamcore wallpapers for phone, tablet and desktop. Download the originals, or open one in the AI Studio and create a similar scene.",
-      "metaDescription": "Free dreamcore wallpapers: surreal pastel skies, floating rooms and glowing fields for phone, tablet and desktop. Download originals or create similar scenes."
+      "intro": "Explore rooms above the clouds, fields of doors and glowing forests. Pick a portrait for your phone or a landscape for your desktop.",
+      "metaDescription": "Explore rooms above the clouds, fields of doors and glowing forests. Pick a portrait for your phone or a landscape for your desktop.",
+      "counts": "WallHaze offers {phone, plural, one {# dreamcore phone wallpaper} other {# dreamcore phone wallpapers}} and {desktop, plural, one {# desktop background} other {# desktop backgrounds}}."
     },
     "anime": {
-      "metaTitle": "Anime Wallpapers — Free Phone & Desktop Backgrounds",
+      "metaTitle": "Free Anime Wallpapers for Phone, Desktop & Tablet",
       "title": "Anime Wallpapers",
-      "intro": "Cozy scenes, mecha, ukiyo-e fusions and sketchbook characters — a curated set of free anime wallpapers for phone, tablet and desktop. Download the originals, or create a similar style in the AI Studio.",
-      "metaDescription": "Free anime wallpapers: cozy scenes, mecha, ukiyo-e fusions and sketchbook characters for phone, tablet and desktop. Download originals or create similar with AI."
+      "intro": "From a sleeping cat by a rainy window to a samurai in a bamboo grove, browse anime scenes grouped by phone, tablet and desktop.",
+      "metaDescription": "From a sleeping cat by a rainy window to a samurai in a bamboo grove, browse anime scenes grouped by phone, tablet and desktop.",
+      "headings": {
+        "phone": "Anime Phone Wallpapers",
+        "tablet": "Anime Tablet Wallpapers",
+        "desktop": "Anime Desktop Backgrounds"
+      }
     },
     "sci-fi": {
-      "metaTitle": "Sci-Fi Wallpapers — Free Futuristic Backgrounds",
+      "metaTitle": "Sci-Fi Wallpapers for Phone & Desktop",
       "title": "Sci-Fi Wallpapers",
-      "intro": "Interstellar gates, ring stations and neon starships — a curated set of free sci-fi wallpapers for phone, tablet and desktop. Download the originals, or create a similar scene in the AI Studio.",
-      "metaDescription": "Free sci-fi wallpapers: futuristic cities, deep-space voyages and alien landscapes for phone, tablet and desktop. Download originals or create similar scenes."
+      "intro": "Discover orbital stations, distant planets and neon cities. Pick a phone portrait or a desktop landscape and check the original dimensions.",
+      "metaDescription": "Discover orbital stations, distant planets and neon cities. Pick a phone portrait or a desktop landscape and check the original dimensions."
+    },
+    "byDevice": "By device",
+    "downloadGuide": "Choose an image to preview the fit. Download the original for free without signing up. Changing the preview never crops or resizes the download.",
+    "termsLink": "Download terms",
+    "cyberpunk": {
+      "title": "Cyberpunk Wallpapers",
+      "intro": "Neon storefronts, rain-soaked alleys and futuristic skylines. Choose a portrait phone wallpaper or a wide desktop background.",
+      "metaDescription": "Neon storefronts, rain-soaked alleys and futuristic skylines. Choose a portrait phone wallpaper or a wide desktop background.",
+      "metaTitle": "Cyberpunk Wallpapers for Phone & Desktop"
+    },
+    "headings": {
+      "phone": "Phone Wallpapers",
+      "tablet": "Tablet Wallpapers",
+      "desktop": "Desktop Backgrounds"
     }
   }
 }

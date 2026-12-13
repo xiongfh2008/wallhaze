@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { recordArrival } from "@/lib/gallery-events";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Button from "./ui/Button";
 import AccountMenu, { type CreditsStatus } from "./account/AccountMenu";
@@ -250,6 +251,7 @@ export default function Header({
   }, [syncBarLayout]);
   // --------------------------------------------------------------------------
 
+  useEffect(() => recordArrival(pathname), [pathname]);
   const isStudio = pathname === "/studio" || pathname.startsWith("/studio/");
   const creditsActive = isActive(pathname, "/credits");
 
@@ -374,6 +376,7 @@ export default function Header({
   const navLinks: NavLink[] = [
     { label: t("explore"), href: "/wallpapers" },
     { label: t("studio"), href: "/studio" },
+    { label: t("community"), href: "/community" },
     { label: t("pricing"), href: "/pricing" },
     ...(user ? [{ label: t("myCreations"), href: "/my-creations" }] : []),
   ];

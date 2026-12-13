@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { galleryStyleHref } from "@/lib/collections";
 import { STYLE_SPOTLIGHT } from "@/lib/wallpapers";
 import { webpSrcSet } from "@/lib/images";
 import WallpaperImage from "./WallpaperImage";
@@ -156,13 +157,11 @@ export default function TrendingMarquee() {
   }, [reducedMotion]);
 
   const renderCard = (
-    { style, wallpaper }: (typeof STYLE_SPOTLIGHT)[number],
+    { style }: (typeof STYLE_SPOTLIGHT)[number],
     clone: boolean
   ) => {
     const label = tStyles(style.id);
-    const href = wallpaper
-      ? `/wallpapers/${wallpaper.id}`
-      : `/studio?style=${style.id}`;
+    const href = galleryStyleHref(style.id);
     return (
       <Link
         key={`${clone ? "clone-" : ""}${style.id}`}

@@ -64,11 +64,20 @@ async function renderGate(
     // the component declares it (the third-argument overload does not
     // satisfy it), so the children prop is intentional here.
     // eslint-disable-next-line react/no-children-prop
-    root.render(createElement(StudioGate, { fallback: closed, children: open }));
+    root.render(createElement(StudioGate, { fallback: closed, loading: "CHECKING", children: open }));
   });
 }
 
 describe("studio gate", () => {
+  it("keeps both open and closed messaging out of the pending state", async () => {
+    vi.spyOn(creditsAdapter, "getPricing").mockReturnValue(new Promise(() => {}));
+    await act(async () => {
+      // eslint-disable-next-line react/no-children-prop
+      root.render(createElement(StudioGate, { fallback: "CLOSED", loading: "CHECKING", children: "OPEN" }));
+    });
+    expect(container.textContent).toBe("CHECKING");
+  });
+
   it("renders the experience when the backend proves studioPublic=true", async () => {
     await renderGate("OPEN", "CLOSED", pricingResult({ studioPublic: true }));
     expect(container.textContent).toBe("OPEN");

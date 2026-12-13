@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { STYLE_SELECT_EVENT, findStyle, type WallStyle } from "@/lib/styles";
@@ -1244,6 +1245,11 @@ export default function GeneratorSection({
       setPreviewImageFailed(false);
       setDownloadNotice(null);
       setResultIsMock(outcome.mock === true);
+      if (!outcome.mock) {
+        trackGalleryEvent("generation_success", {
+          surface: "studio", media_type: "image", device, wallpaper_id: createSimilar?.wallpaperId,
+        });
+      }
       setStatus("success");
       // The job is settled — charged (live) or released (mock). Refresh so
       // the credits notice reflects the real balance immediately.

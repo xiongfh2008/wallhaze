@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FEATURED_WALLPAPERS, type PresetWallpaper } from "@/lib/wallpapers";
-import { WALLPAPER_COLLECTIONS } from "@/lib/collections";
 import { webpSrcSet } from "@/lib/images";
 import WallpaperImage from "./WallpaperImage";
 import WallpaperDeviceBadge from "./media/WallpaperDeviceBadge";
@@ -53,6 +52,8 @@ export function WallpaperLinkCard({
             alt={alt}
             gradient={wallpaper.gradient}
             eager={priority}
+            srcSet={webpSrcSet(wallpaper.image)}
+            sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1152px) 33vw, 360px"
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]"
           />
         ) : (
@@ -71,12 +72,15 @@ export function WallpaperLinkCard({
         )}
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5 sm:p-4">
         <div className="min-w-0">
           <h3 className="truncate text-sm font-semibold text-white md:text-base">
             {title}
           </h3>
           <p className="truncate text-xs text-zinc-400">{styleLabel}</p>
+          <p className="mt-1 text-xs tabular-nums text-zinc-200">
+            {wallpaper.width} × {wallpaper.height}
+          </p>
           <WallpaperDeviceBadge
             devices={wallpaper.nativeDevices}
             ratio={formatAspectRatio(wallpaper.width, wallpaper.height)}
@@ -85,7 +89,7 @@ export function WallpaperLinkCard({
         </div>
         <span
           aria-hidden
-          className="shrink-0 text-xs font-medium text-violet-300 opacity-0 transition duration-300 group-hover:opacity-100"
+          className="hidden shrink-0 text-xs font-medium text-violet-300 opacity-0 transition duration-300 group-hover:opacity-100 sm:inline"
         >
           &rarr;
         </span>
@@ -104,7 +108,6 @@ export function WallpaperLinkCard({
  */
 export default function FeaturedWallpapers() {
   const t = useTranslations("featured");
-  const tCollections = useTranslations("collections");
   const tWallpapers = useTranslations("galleryWallpapers");
   const tStyles = useTranslations("styleLabels");
 
@@ -122,24 +125,6 @@ export default function FeaturedWallpapers() {
             <p className="mt-3 text-base leading-relaxed text-zinc-400">
               {t("subtitle")}
             </p>
-            {/* Curated collections — the same data-driven landing pages the
-                gallery links to, so the homepage also passes internal link
-                weight to them (crawlable <a href> in server HTML). */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <span className="text-zinc-500">{tCollections("browseLabel")}</span>
-              {WALLPAPER_COLLECTIONS.map((collection) => (
-                <Link
-                  key={collection.slug}
-                  href={`/wallpapers/collections/${collection.slug}`}
-                  prefetch={false}
-                  className="text-violet-300 transition hover:text-violet-200"
-                >
-                  {tCollections.has(`${collection.slug}.title`)
-                    ? tCollections(`${collection.slug}.title`)
-                    : collection.slug}
-                </Link>
-              ))}
-            </div>
           </div>
           <Link
             href="/wallpapers"
@@ -192,7 +177,7 @@ export default function FeaturedWallpapers() {
                           {title}
                         </h3>
                         <p className="truncate text-xs text-zinc-400">
-                          {tStyles(wallpaper.styleId)}
+                          {tStyles(wallpaper.styleId)} · {wallpaper.width} × {wallpaper.height}
                         </p>
                       </div>
                       <span
