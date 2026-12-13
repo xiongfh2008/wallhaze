@@ -25,7 +25,6 @@ export default function Footer() {
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
         { label: t("aiStudio"), href: "/studio" },
-        { label: t("community"), href: "/community" },
         { label: t("pricing"), href: "/pricing" },
         { label: t("submitWallpaper"), href: submissionMailto() },
         { label: t("popularStyles"), href: "/#styles" },
