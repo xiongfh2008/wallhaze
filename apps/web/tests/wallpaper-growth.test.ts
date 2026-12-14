@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WALLPAPER_PRESETS, resizeTarget, resizerHref, estimatedScreenSize, gradientEndpoints, isHexColor } from "@/lib/wallpaper-presets";
+import { DEVICE_WALLPAPER_SIZES } from "@/lib/device-wallpaper-sizes";
+import { GRADIENT_PALETTES, SOLID_PALETTE } from "@/lib/wallpaper-presets";
 import { validOutput } from "@/lib/wallpaper-crop";
 import { getCollection, getCollectionWallpapers } from "@/lib/collections";
 import sitemap from "@/app/sitemap";
@@ -19,6 +21,14 @@ describe("wallpaper growth tools", () => {
     }
     expect(estimatedScreenSize(390, 844, 3)).toEqual({ width: 1170, height: 2532 });
     expect(estimatedScreenSize(0, 100, 2)).toBeNull();
+  });
+  it("validates manufacturer size targets and curated palettes", () => {
+    for (const model of DEVICE_WALLPAPER_SIZES) {
+      expect(validOutput(model)).toBe(true);
+      expect(model.source.startsWith("https://")).toBe(true);
+    }
+    expect(SOLID_PALETTE.every(isHexColor)).toBe(true);
+    expect(GRADIENT_PALETTES.every(p => isHexColor(p.first) && isHexColor(p.second) && p.angle >= 0 && p.angle <= 360)).toBe(true);
   });
   it("validates color inputs and matches CSS gradient directions", () => {
     expect(isHexColor("#aabbcc")).toBe(true);

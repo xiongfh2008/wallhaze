@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { WALLPAPER_PRESETS, gradientEndpoints, isHexColor } from "@/lib/wallpaper-presets";
+import { WALLPAPER_PRESETS, gradientEndpoints, isHexColor, GRADIENT_PALETTES, SOLID_PALETTE } from "@/lib/wallpaper-presets";
 import { MAX_EDGE, validOutput } from "@/lib/wallpaper-crop";
 import { timestampedBaseName } from "@/lib/download";
 import { trackGalleryEvent } from "@/lib/gallery-events";
@@ -18,7 +18,9 @@ export default function ColorWallpaperGenerator({ mode }: { mode: "gradient" | "
   const [status, setStatus] = useState<"started" | "exportError" | null>(null);
   const width = Number(w), height = Number(h);
   const valid = validOutput({ width, height }) && isHexColor(first) && isHexColor(second);
-  const background = mode === "gradient" ? `linear-gradient(${angle}deg, ${first}, ${second})` : first;
+  const safeFirst = isHexColor(first) ? first : "#242143";
+  const safeSecond = isHexColor(second) ? second : "#bfa2e8";
+  const background = mode === "gradient" ? `linear-gradient(${angle}deg, ${safeFirst}, ${safeSecond})` : safeFirst;
   async function save() {
     if (!valid || busy) return;
     setBusy(true); setStatus(null);
@@ -53,10 +55,29 @@ export default function ColorWallpaperGenerator({ mode }: { mode: "gradient" | "
         style={{ background, aspectRatio: valid ? `${width}/${height}` : "9/16", width: valid ? `min(100%, ${45 * width / height}svh)` : "10rem" }} />
     </div>
     <div className="min-w-0 space-y-4">
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium">{t("palettes")}</legend>
+        <div className="flex flex-wrap gap-2">
+          {mode === "gradient" ? GRADIENT_PALETTES.map(p => <button type="button" key={p.id}
+            aria-pressed={p.first.toLowerCase() === first.toLowerCase() && p.second.toLowerCase() === second.toLowerCase() && angle === p.angle}
+            onClick={() => {setFirst(p.first); setSecond(p.second); setAngle(p.angle); setStatus(null);}}
+            className="rounded-xl border border-white/15 p-2 text-xs aria-pressed:border-violet-300">
+            <span aria-hidden="true" className="mb-1 block h-8 w-16 rounded" style={{background: `linear-gradient(${p.angle}deg, ${p.first}, ${p.second})`}} />
+            {t(p.id)}
+          </button>) : SOLID_PALETTE.map(c => <button type="button" key={c} aria-label={c} title={c}
+            aria-pressed={c.toLowerCase() === first.toLowerCase()} onClick={() => {setFirst(c); setStatus(null);}}
+            className="h-11 w-11 rounded-lg border border-white/25 aria-pressed:ring-2 aria-pressed:ring-violet-400 aria-pressed:ring-offset-2 aria-pressed:ring-offset-zinc-950" style={{background:c}} />)}
+        </div>
+      </fieldset>
       <div className="grid grid-cols-2 gap-3">
-        <label className="text-sm">{t("firstColor")}<input className="mt-2 h-12 w-full rounded" type="color" value={first} onChange={e => setFirst(e.target.value)} /></label>
-        {mode === "gradient" && <label className="text-sm">{t("secondColor")}<input className="mt-2 h-12 w-full rounded" type="color" value={second} onChange={e => setSecond(e.target.value)} /></label>}
+        <div className="min-w-0"><label className="text-sm">{t("firstColor")}<input className="mt-2 h-12 w-full rounded" type="color" value={safeFirst} onChange={e => setFirst(e.target.value)} /></label>
+          <label className="text-xs text-zinc-300">HEX<input className={input} type="text" spellCheck={false} maxLength={7} value={first} aria-invalid={!isHexColor(first)} onChange={e => setFirst(e.target.value)} /></label>
+        </div>
+        {mode === "gradient" && <div className="min-w-0"><label className="text-sm">{t("secondColor")}<input className="mt-2 h-12 w-full rounded" type="color" value={safeSecond} onChange={e => setSecond(e.target.value)} /></label>
+          <label className="text-xs text-zinc-300">HEX<input className={input} type="text" spellCheck={false} maxLength={7} value={second} aria-invalid={!isHexColor(second)} onChange={e => setSecond(e.target.value)} /></label>
+        </div>}
       </div>
+      {(!isHexColor(first) || !isHexColor(second)) && <p role="alert" className="text-sm text-amber-200">{t("hexError")}</p>}
       {mode === "gradient" && <label className="block text-sm">{t("angle")} · {angle}°<input className="block w-full accent-violet-400" type="range" min="0" max="360" value={angle} onChange={e => setAngle(Number(e.target.value))} /></label>}
       <div className="flex flex-wrap gap-2">
         {WALLPAPER_PRESETS.map(p => <button type="button" key={`${p.width}x${p.height}`} aria-pressed={p.width === width && p.height === height}
@@ -67,7 +88,7 @@ export default function ColorWallpaperGenerator({ mode }: { mode: "gradient" | "
         <label>{t("width")} (px)<input className={input} type="number" min="64" max={MAX_EDGE} step="1" value={w} onChange={e => setW(e.target.value)} /></label>
         <label>{t("height")} (px)<input className={input} type="number" min="64" max={MAX_EDGE} step="1" value={h} onChange={e => setH(e.target.value)} /></label>
       </div>
-      {!valid && <p role="alert" className="text-sm text-amber-200">{t("limits")}</p>}
+      {!validOutput({ width, height }) && <p role="alert" className="text-sm text-amber-200">{t("limits")}</p>}
       <button type="button" disabled={!valid || busy} onClick={() => void save()}
         className="w-full rounded-full bg-violet-600 px-4 py-3 font-semibold text-white disabled:opacity-50">{busy ? t("loading") : t("download")}</button>
       <p role="status" className="text-sm text-zinc-300">{status ? t(status) : ""}</p>

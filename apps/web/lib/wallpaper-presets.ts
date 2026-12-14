@@ -43,3 +43,12 @@ export function gradientEndpoints(width: number, height: number, degrees: number
   return { x0: width / 2 - dx * length / 2, y0: height / 2 - dy * length / 2,
     x1: width / 2 + dx * length / 2, y1: height / 2 + dy * length / 2 };
 }
+
+export const GRADIENT_PALETTES = [
+  { id: "sunset", first: "#FF7A59", second: "#4B247A", angle: 155 },
+  { id: "ocean", first: "#0B2447", second: "#38BDF8", angle: 135 },
+  { id: "pastel", first: "#F7C8E0", second: "#C8D8FA", angle: 135 },
+  { id: "forest", first: "#122F24", second: "#80B38D", angle: 45 },
+  { id: "dark", first: "#000000", second: "#29223D", angle: 135 },
+] as const;
+export const SOLID_PALETTE = ["#000000", "#FFFFFF", "#181818", "#283A60", "#A989C5", "#E8BCCD", "#B8D5C1", "#E8D5A9"] as const;

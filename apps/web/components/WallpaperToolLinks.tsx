@@ -16,5 +16,6 @@ export default function WallpaperToolLinks({ heading = true }: { heading?: boole
         <span className="mt-3 inline-block text-sm text-violet-300">{t("openTool")} →</span>
       </Link></li>)}
     </ul>
+    <Link href="/wallpaper-guide" className="inline-block text-sm text-violet-300 hover:underline">{t("setupTitle")} →</Link>
   </div>;
 }

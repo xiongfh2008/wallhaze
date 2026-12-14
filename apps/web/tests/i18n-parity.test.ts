@@ -34,6 +34,11 @@ function readMessages(locale: string): Record<string, unknown> {
 /** Route registry — single source of truth for this test. */
 const PUBLIC_CONTENT_ROUTES = [
   "/wallpaper-resizer",
+  "/wallpaper-tools",
+  "/wallpaper-size",
+  "/gradient-wallpaper-generator",
+  "/solid-color-wallpaper-generator",
+  "/wallpaper-guide",
   "/about",
   "/faq",
   "/help",
