@@ -1,0 +1,98 @@
+name: WallHaze web validation
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [feat/wallpaper-growth-v1-1-v1-2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/web
+
+env:
+  CI: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+  NEXT_PUBLIC_API_BASE_URL: https://api.wallhaze.invalid
+
+jobs:
+  checks:
+    name: Typecheck, lint, tests and rights
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: TypeScript
+        run: npm run typecheck
+      - name: ESLint
+        if: success() || failure()
+        run: npm run lint
+      - name: Vitest
+        if: success() || failure()
+        run: npm test
+      - name: Public media rights
+        if: success() || failure()
+        run: npm run rights:check
+
+  preview:
+    name: Cloudflare build and local SEO audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Build Cloudflare frontend (no deploy)
+        run: npm run build:vinext
+      - name: Preview and crawl local HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start:vinext -- --host 127.0.0.1 --port 3100 --strictPort > /tmp/wallhaze-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:3100/sitemap.xml > /tmp/wallhaze-sitemap.xml; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$preview_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != 1 ]; then
+            cat /tmp/wallhaze-preview.log
+            exit 1
+          fi
+          npm run seo:audit -- --base-url=http://127.0.0.1:3100 --label=ci --timeout=30000
+      - name: Save audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallhaze-seo-audit
+          path: |
+            apps/web/docs/seo-audit/*ci*
+            /tmp/wallhaze-preview.log
+            /tmp/wallhaze-sitemap.xml
+          if-no-files-found: warn
+          retention-days: 14
