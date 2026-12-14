@@ -24,6 +24,7 @@ it("reports settled ledger events by their own date, not current order status or
   for(const [id,key,reason,date] of [["1","order:a","purchase","2026-01-02"],["2","refund:a","refund","2026-02-01"],["3","order:b","purchase","2026-01-03"],["4","order:m","purchase","2026-01-04"],["5","order:c","purchase","2025-12-31"],["6","refund:c","refund","2026-01-04"],["7","missing","purchase","2026-01-04"]]){
     await db.query("INSERT INTO credit_ledger(id,user_id,idempotency_key,reason,amount,balance_delta,reserved_delta,debt_delta,created_at) VALUES($1,'u',$2,$3,10,10,0,0,$4::timestamptz)",[id,key,reason,date+"T00:00:00Z"]);
   }
+  await db.query("SET TIME ZONE 'America/Los_Angeles'");
   const r=await businessReport(db,period,{basisPoints:390,fixedMinor:50});
   expect(r.payments).toEqual([
     {provider:"waffo",currency:"EUR",purchaseCount:1,grossMinor:600,refundCount:0,refundedMinor:0,netCollectedMinor:600},

@@ -35,7 +35,7 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
     SELECT l.reason,l.amount,l.idempotency_key,o.id AS order_id,o.provider,o.currency,o.amount_minor,o.credits
     FROM credit_ledger l LEFT JOIN payment_orders o
       ON o.user_id=l.user_id AND l.idempotency_key=(CASE WHEN l.reason='purchase' THEN 'order:' ELSE 'refund:' END)||o.id
-    WHERE l.reason IN ('purchase','refund') AND l.created_at >= $1::date AT TIME ZONE 'UTC' AND l.created_at < $2::date AT TIME ZONE 'UTC'
+    WHERE l.reason IN ('purchase','refund') AND l.created_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND l.created_at < ($2::date::timestamp AT TIME ZONE 'UTC')
   `;
   const paymentRows=(await db.query(`WITH events AS (${paymentEvents})
     SELECT provider,currency,
@@ -56,7 +56,7 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
     FROM events`,params)).rows[0];
   const jobs=(await db.query(`SELECT media_type,generation_mode,status,
     COALESCE(request->>'_mock','false')='true' AS mock,COUNT(*) AS count
-    FROM generation_jobs WHERE created_at >= $1::date AT TIME ZONE 'UTC' AND created_at < $2::date AT TIME ZONE 'UTC'
+    FROM generation_jobs WHERE created_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND created_at < ($2::date::timestamp AT TIME ZONE 'UTC')
     GROUP BY media_type,generation_mode,status,mock ORDER BY media_type,generation_mode,status,mock`,params)).rows.map(row=>({mediaType:String(row.media_type),mode:String(row.generation_mode),status:String(row.status),mock:row.mock===true,count:integer(row.count)}));
   const captures=(await db.query(`SELECT j.media_type,j.generation_mode,COUNT(*) AS jobs,
     COALESCE(SUM(l.amount),0) AS credits,
@@ -65,7 +65,7 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
     FROM credit_ledger l JOIN generation_jobs j ON l.idempotency_key='capture:'||j.id AND j.user_id=l.user_id
     JOIN credit_reservations r ON r.job_id=j.id AND r.user_id=l.user_id AND r.status='captured'
     WHERE l.reason='generation.captured' AND l.amount=r.amount AND COALESCE(j.request->>'_mock','false')<>'true'
-      AND l.created_at >= $1::date AT TIME ZONE 'UTC' AND l.created_at < $2::date AT TIME ZONE 'UTC'
+      AND l.created_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND l.created_at < ($2::date::timestamp AT TIME ZONE 'UTC')
     GROUP BY j.media_type,j.generation_mode ORDER BY j.media_type,j.generation_mode`,params)).rows.map(row=>{
       const credits=integer(row.credits),welcomeCredits=integer(row.welcome);
       return {mediaType:String(row.media_type),mode:String(row.generation_mode),jobs:integer(row.jobs),credits,welcomeCredits,nonPromotionalCredits:credits-welcomeCredits,successfulCostBoundMicros:integer(row.cost_bound)};
@@ -73,9 +73,9 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
   const budget=(await db.query(`SELECT COALESCE(SUM(spent),0) AS spent,COALESCE(SUM(reserved),0) AS reserved
     FROM generation_budgets WHERE scope='user' AND day >= $1::date AND day < $2::date`,params)).rows[0];
   const promo=(await db.query(`SELECT COUNT(*) AS accounts,COALESCE(SUM(credits),0) AS issued
-    FROM welcome_credit_grants WHERE granted_at >= $1::date AT TIME ZONE 'UTC' AND granted_at < $2::date AT TIME ZONE 'UTC'`,params)).rows[0];
+    FROM welcome_credit_grants WHERE granted_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND granted_at < ($2::date::timestamp AT TIME ZONE 'UTC')`,params)).rows[0];
   const expired=(await db.query(`SELECT COALESCE(SUM(amount),0) AS expired FROM credit_ledger
-    WHERE reason='welcome.expired' AND created_at >= $1::date AT TIME ZONE 'UTC' AND created_at < $2::date AT TIME ZONE 'UTC'`,params)).rows[0];
+    WHERE reason='welcome.expired' AND created_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND created_at < ($2::date::timestamp AT TIME ZONE 'UTC')`,params)).rows[0];
   const review=(await db.query("SELECT COUNT(*) AS count FROM payment_webhook_events WHERE provider='waffo' AND status='manual_review'")).rows[0];
   const recordedBudgetSpentMicros=integer(budget.spent);
   const successfulCostBoundMicros=captures.reduce((sum,row)=>sum+row.successfulCostBoundMicros,0);
