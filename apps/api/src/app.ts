@@ -1,5 +1,6 @@
 ﻿﻿﻿﻿﻿﻿import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import { randomUUID } from "node:crypto";
+import { welcomePolicy } from "./business/welcome-credits.js";
 import { corsOriginList, loadEnv, type ApiEnv } from "./config/env.js";
 import { AppError } from "./errors/app-error.js";
 import { errorPlugin, LEGACY_MESSAGES } from "./errors/error-handler.js";
@@ -392,7 +393,15 @@ export async function buildApp(
       );
     await app.register(businessRoutes, {
       db: options.database,
-      auth: new AuthService(options.database),
+      auth: new AuthService(options.database, welcomePolicy({
+        enabled: isFlagEnabled(env.WELCOME_CREDITS_ENABLED),
+        studioOpen: studioPublic && !generationPaused && generationMode === "live",
+        amount: env.WELCOME_CREDITS_AMOUNT,
+        dailyLimit: env.WELCOME_CREDITS_DAILY_LIMIT,
+        totalLimit: env.WELCOME_CREDITS_TOTAL_LIMIT,
+        platformCostLimit: env.PLATFORM_DAILY_COST_LIMIT_MICROS,
+        userCostLimit: env.USER_DAILY_COST_LIMIT_MICROS,
+      })),
       payments,
       storage,
       originAllowlist: buildOriginAllowlist(env),

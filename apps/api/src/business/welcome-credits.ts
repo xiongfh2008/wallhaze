@@ -1,0 +1,43 @@
+import { createHash } from "node:crypto";
+import type { Sql } from "../db/database.js";
+import { credit } from "./wallet.js";
+
+export interface WelcomeCreditPolicy {
+  amount: number;
+  dailyLimit: number;
+  totalLimit: number;
+}
+
+/** No grant unless every independent safety control is explicitly configured. */
+export function welcomePolicy(input: {
+  enabled: boolean; studioOpen: boolean; amount?: number; dailyLimit?: number;
+  totalLimit?: number; platformCostLimit?: number; userCostLimit?: number;
+}): WelcomeCreditPolicy | null {
+  const {amount,dailyLimit,totalLimit,platformCostLimit,userCostLimit}=input;
+  const positive=(v:number|undefined):v is number=>typeof v==="number" && Number.isSafeInteger(v) && v>0 && v<=2147483647;
+  if (!input.enabled || !input.studioOpen || !positive(amount) || !positive(dailyLimit) || !positive(totalLimit)
+    || !positive(platformCostLimit) || !positive(userCostLimit) || amount>dailyLimit || dailyLimit>totalLimit) return null;
+  return {amount,dailyLimit,totalLimit};
+}
+
+/** Called ONLY inside the new, verified Google account creation transaction.
+ * Both audit row and wallet ledger are committed together. Budget counts
+ * issued credits (not spend or cash), in UTC, including all historical grants.
+ */
+export async function grantWelcomeCredits(tx: Sql, userId: string, subject: string, policy: WelcomeCreditPolicy | null): Promise<boolean> {
+  if (!policy) return false;
+  const {amount,dailyLimit,totalLimit}=policy;
+  if (![amount,dailyLimit,totalLimit].every(v=>Number.isSafeInteger(v)&&v>0&&v<=2147483647) || amount>dailyLimit || dailyLimit>totalLimit || !subject) return false;
+  const identityHash=createHash("sha256").update("google:"+subject).digest("hex");
+  const lock=await tx.query("SELECT id FROM welcome_credit_control WHERE id=1 FOR UPDATE");
+  if (!lock.rows.length) return false;
+  const prior=await tx.query("SELECT user_id FROM welcome_credit_grants WHERE user_id=$1 OR identity_hash=$2",[userId,identityHash]);
+  if (prior.rows.length) return false;
+  const totals=(await tx.query<{total:string|number;today:string|number}>(
+    "SELECT COALESCE(SUM(credits),0) AS total, COALESCE(SUM(credits) FILTER (WHERE granted_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'),0) AS today FROM welcome_credit_grants"
+  )).rows[0];
+  if (!totals || Number(totals.total)+amount>totalLimit || Number(totals.today)+amount>dailyLimit) return false;
+  await tx.query("INSERT INTO welcome_credit_grants(user_id,identity_hash,credits) VALUES($1,$2,$3)",[userId,identityHash,amount]);
+  await credit(tx,userId,amount,"welcome:v1","ops.grant");
+  return true;
+}

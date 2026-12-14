@@ -1,0 +1,7 @@
+# Welcome credits pilot (not enabled)
+
+- Only newly created Google OAuth accounts with provider-verified email qualify. Password registrations, existing accounts and linking an existing account never receive a grant.
+- The server requires WELCOME_CREDITS_ENABLED=1, positive amount, daily and cumulative issuance caps, live/open/unpaused Studio, and configured positive platform and per-user AI cost caps. Defaults issue zero credits. No amounts approved here.
+- UTC daily issuance and lifetime issuance are serialized by a database row lock. An immutable wallet ledger entry and unique grant record are committed with account creation. Duplicate account/Google subject cannot receive another grant. Cap exhaustion does not block registration.
+- Credits are ordinary wallet credits, not a separate expiring or image-only balance; can be spent on currently enabled modes. Multiple verified Google accounts are still possible: issuance caps bound exposure, not proof of unique humans. Existing generation cost budgets remain the final spend guard. No IP/device fingerprinting added.
+- Before enabling: review terms/privacy, eligibility messaging, actual credit-to-provider cost, budget caps, moderation, verified OAuth and PostgreSQL concurrency tests. No retroactive grant. To disable, set flag=0 and restart; already issued credits remain. Back up database before migration; never edit existing migration files.
