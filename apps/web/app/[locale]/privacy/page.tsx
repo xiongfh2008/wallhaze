@@ -74,7 +74,7 @@ export default async function PrivacyPage({
         <p className="text-sm text-zinc-500">{t("updated")}</p>
         <dl className="mt-8 space-y-10">
           {PRIVACY_SECTIONS.map(({ id, hasList }) => (
-            <div key={id}>
+            <div key={id} id={id} className="scroll-mt-24">
               <dt className="text-lg font-semibold tracking-tight text-zinc-100">
                 {t(`${id}Title` as const)}
               </dt>

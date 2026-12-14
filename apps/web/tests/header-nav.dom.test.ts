@@ -201,7 +201,7 @@ function navLabels(scope: ParentNode): string[] {
 }
 
 describe("Header signed-out navigation", () => {
-  it("shows Explore + AI Studio + Community, Log in and Create Wallpaper", async () => {
+  it("shows Explore + AI Studio + Pricing, Log in and Create Wallpaper", async () => {
     const view = await renderHeader();
 
     const nav = view.querySelector('nav[aria-label="Main"]');
@@ -209,7 +209,6 @@ describe("Header signed-out navigation", () => {
     expect(navLabels(nav as Element)).toEqual([
       "Explore Wallpapers",
       "AI Studio",
-      "Community",
       "Pricing",
     ]);
     expect(nav?.textContent).not.toContain("My Creations");
@@ -246,7 +245,6 @@ describe("Header signed-out navigation", () => {
     expect(navLabels(panel as Element)).toEqual([
       "Explore Wallpapers",
       "AI Studio",
-      "Community",
       "Pricing",
     ]);
     expect(linkByText(panel as Element, "Log in")).not.toBeNull();
@@ -274,7 +272,6 @@ describe("Header signed-in navigation", () => {
     expect(navLabels(nav as Element)).toEqual([
       "Explore Wallpapers",
       "AI Studio",
-      "Community",
       "Pricing",
       "My Creations",
     ]);
@@ -384,7 +381,7 @@ describe("Header signed-in navigation", () => {
     expect(view.querySelector('a[aria-label^="Available Credits"]')).toBeNull();
     expect(
       navLabels(view.querySelector('nav[aria-label="Main"]') as Element)
-    ).toEqual(["Explore Wallpapers", "AI Studio", "Community", "Pricing"]);
+    ).toEqual(["Explore Wallpapers", "AI Studio", "Pricing"]);
     expect(linkByText(view, "Log in")).not.toBeNull();
   });
 
@@ -430,6 +427,6 @@ describe("Header signed-in navigation", () => {
     expect(linkByText(view, "Log in")).not.toBeNull();
     expect(
       navLabels(view.querySelector('nav[aria-label="Main"]') as Element)
-    ).toEqual(["Explore Wallpapers", "AI Studio", "Community", "Pricing"]);
+    ).toEqual(["Explore Wallpapers", "AI Studio", "Pricing"]);
   });
 });

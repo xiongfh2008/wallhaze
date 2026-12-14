@@ -10,6 +10,7 @@ import { DEVICE_ORDER } from "@/lib/media";
 export interface WallpaperCollection {
   /** URL segment under /wallpapers/collections/. Stable — never rename lightly. */
   slug: string;
+  coverId?: string;
   /** Style ids whose cleared artwork belongs to this collection. */
   styleIds?: readonly StyleId[];
   relatedIds?: readonly string[];
@@ -18,14 +19,25 @@ export interface WallpaperCollection {
 }
 
 const candidates: readonly WallpaperCollection[] = [
-  { slug: "dreamcore", styleIds: ["dreamcore"] },
-  { slug: "anime", styleFamilies: ["anime"] },
-  { slug: "sci-fi", styleIds: ["sci-fi"] },
+  { slug: "dreamcore", coverId: "b2-magic-forest-clearing", styleIds: ["dreamcore"] },
+  { slug: "anime", coverId: "b2-anime-festival-night", styleFamilies: ["anime"] },
+  { slug: "sci-fi", coverId: "b2-galaxy-river-mountain", styleIds: ["sci-fi"] },
   {
-    slug: "cyberpunk",
+    slug: "cyberpunk", coverId: "tokyo-neon-rain-night",
     styleIds: ["cyberpunk"],
     // Neon city scenes from the mecha, racing and pixel art sets.
     relatedIds: ["mecha-girl-neon-city", "hypercar-scifi-city", "pixel-rainy-city"],
+  },
+  {
+    slug: "night",
+    coverId: "stillwater-night",
+    relatedIds: [
+      "stillwater-dawn", "stillwater-night", "gothic-castle-moonlight",
+      "b2-galaxy-cliff-temple", "b2-galaxy-river-mountain", "impasto-night",
+      "mystic-girl-night-sky", "mirror-desert", "quiet-bridge", "pixel-skyline",
+      "sakura-nights", "retro-motel-alien-sky", "anime-bedroom-cityscape",
+      "b2-cyber-nightmarket",
+    ],
   },
 ];
 

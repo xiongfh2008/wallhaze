@@ -8,6 +8,8 @@ import { Link } from "@/i18n/navigation";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
 import CollectionLinks from "@/components/CollectionLinks";
 import Footer from "@/components/Footer";
+import SharePage from "@/components/SharePage";
+import { shareImages } from "@/lib/share-metadata";
 import Header from "@/components/Header";
 import GalleryExperience from "@/components/gallery/GalleryExperience";
 
@@ -32,6 +34,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
 
+  const cover = shareImages("b2-magic-forest-clearing");
   return {
     title: t("wallpapersTitle"),
     description: t("wallpapersDescription"),
@@ -40,6 +43,7 @@ export async function generateMetadata({
       languages: languageAlternates(PATH),
     },
     openGraph: {
+      ...cover,
       type: "website",
       locale: OG_LOCALE[locale],
       url: absoluteLocaleUrl(locale, PATH),
@@ -48,6 +52,7 @@ export async function generateMetadata({
       description: t("wallpapersDescription"),
     },
     twitter: {
+      ...cover,
       card: "summary_large_image",
       title: t("wallpapersTitle"),
       description: t("wallpapersDescription"),
@@ -91,6 +96,12 @@ export default async function WallpapersPage({
           <p className="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">
             {tGallery("pageSubtitle")}
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <Link href="/wallpaper-resizer" prefetch={false} className="text-sm text-violet-300 hover:underline">
+              {tGallery("resize")}
+            </Link>
+            <SharePage surface="gallery" title={tGallery("title")} url={absoluteLocaleUrl(locale, PATH)} />
+          </div>
         </div>
         <GalleryExperience />
         <div className="mt-10 border-t border-white/10 pt-8">

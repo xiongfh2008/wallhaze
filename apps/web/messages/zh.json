@@ -125,7 +125,7 @@
     "cardViewAria": "查看“{title}”",
     "cardFavoriteAria": "收藏“{title}”",
     "cardUnfavoriteAria": "取消收藏“{title}”",
-    "downloadSaved": "已将“{title}”保存到下载。",
+    "downloadSaved": "已开始下载《{title}》。",
     "mediaTabsAria": "画廊媒体类型",
     "staticTab": "静态壁纸",
     "liveTab": "动态壁纸",
@@ -212,13 +212,14 @@
     "reviewOnly": "版权审核中",
     "liveDemoAiNote": "WallHaze 平台演示——原创 AI 生成动态壁纸，非用户实时生成结果 · 无声 · 循环播放 · 免费观看",
     "liveDemoDesktopNote": "当前演示为桌面比例（16:9），可在任何设备上播放。",
-    "liveDemoCta": "去 Studio 创作你的"
+    "liveDemoCta": "去 Studio 创作你的",
+    "resize": "调整尺寸与预览"
   },
   "detail": {
     "backToGallery": "返回画廊",
     "download": "下载",
     "downloading": "下载中…",
-    "downloadSaved": "“{title}”已保存到下载。",
+    "downloadSaved": "已开始下载《{title}》。",
     "styleLabel": "风格",
     "familyLabel": "分类",
     "categoryFallback": "壁纸",
@@ -245,7 +246,12 @@
     "createSimilarVariants": "更多风格方向：",
     "original": "下载原图",
     "similarWithCredits": "创作同款壁纸 · 需积分",
-    "styleWithCredits": "用此风格创作 · 需积分"
+    "styleWithCredits": "用此风格创作 · 需积分",
+    "moreFree": "更多免费壁纸",
+    "price": "用 AI 创作静态壁纸 · 每张 {count} 积分",
+    "seePricing": "查看 AI 创作价格",
+    "aiOriginal": "AI 生成作品，未主张版权。",
+    "resize": "调整尺寸与预览"
   },
   "generator": {
     "homeEyebrow": "AI 生成器",
@@ -544,7 +550,11 @@
     "submitWallpaper": "投稿壁纸",
     "pricing": "价格",
     "acceptableUse": "使用规范",
-    "help": "帮助"
+    "help": "帮助",
+    "resizer": "壁纸尺寸调整",
+    "analytics": "允许 Microsoft Clarity 访问分析",
+    "analyticsHint": "可选的分析 Cookie 和会话回放帮助我们了解访问和下载情况。关闭后，已打开的 WallHaze 页面会刷新。",
+    "analyticsError": "未能保存选择，请检查浏览器存储设置。"
   },
   "ui": {
     "dismiss": "关闭",
@@ -1517,7 +1527,7 @@
     "eyebrow": "法律",
     "title": "隐私政策",
     "intro": "本政策说明当你访问 wallhaze.com 或使用其服务时，WallHaze 处理哪些个人数据、处理目的，以及你拥有的选择。",
-    "updated": "最近更新：2026 年 11 月 11 日",
+    "updated": "最近更新于 2026 年 12 月 14 日",
     "introTitle": "1. 引言",
     "introBody": "WallHaze（下称“我们”）运营网站 wallhaze.com 及其 API（api.wallhaze.com）——一个壁纸画廊、创作者投稿社区画廊，以及用于生成壁纸的 AI Studio。本政策适用于 WallHaze 网站与服务，覆盖访客、注册用户，以及通过电子邮件与我们联系或投稿壁纸的任何人。",
     "collectTitle": "2. 我们收集的信息",
@@ -1527,7 +1537,7 @@
       "生成内容：当你使用 AI 壁纸生成时，我们会在你的账户中存储你的提示词、所选的风格与设备设置，以及生成的图片或视频。你设备上的生成历史（最多 20 条）和收藏仅保存在浏览器本地存储中，绝不会发送到服务器。",
       "Credits 与订单：如果你使用 Credits 钱包，我们会保留你的余额、Credits 交易记录，以及（如存在充值订单）每笔订单及其支付状态。",
       "社区投稿：如果你通过电子邮件投稿壁纸，我们会收到你的邮箱地址、邮件内容和附件或链接。已发布的作品会展示你提供的作者名和链接。",
-      "安全数据：登录失败尝试会通过“邮箱 + IP 地址”的组合记录进行限流，该记录在 24 小时内删除。WallHaze 不使用第三方分析或广告跟踪。",
+      "安全数据：登录失败尝试会通过“邮箱 + IP 地址”的组合记录进行限流，该记录在 24 小时内删除。",
       "你的来信：如果你给我们发邮件（例如举报作品或申请删除），我们会处理你的邮件内容和邮箱地址以处理相关请求。"
     ],
     "googleTitle": "3. Google 账户信息",
@@ -1539,7 +1549,7 @@
       "你的控制权：你可以随时在 Google 账户权限设置中撤销 WallHaze 的访问权限，并在 WallHaze 账户设置中解除 Google 绑定。撤销授权本身不会删除你的 WallHaze 账户——见第 7 节。"
     ],
     "cookiesTitle": "4. Cookie 与身份验证",
-    "cookiesBody": "WallHaze 不使用广告、跟踪或第三方分析 Cookie。登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。",
+    "cookiesBody": "仅当你在页脚同意后，我们才会在当前浏览器中保存该选择并启用 Microsoft Clarity。它可能通过分析 Cookie 和会话回放帮助我们了解访问页面、来源渠道、点击及下载尝试。我们会将广告存储设为拒绝。你可以随时在页脚撤回同意。 登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。",
     "useTitle": "5. 我们如何使用信息",
     "useBody": "我们处理上述数据的目的是：",
     "useItems": [
@@ -1559,7 +1569,8 @@
       "AI 生成服务（fal.ai）——当你请求生成时，你的提示词、参考图（如有）与设置会被发送至 AI 生成服务以产出媒体；生成的媒体会返回 WallHaze。每次请求使用的具体引擎属于 WallHaze 内部配置，不属于你的数据。",
       "支付服务商（Waffo）——在已启用支付服务的情况下处理 Credits 购买结算。",
       "你的邮件服务商——投稿、举报和请求通过电子邮件送达。",
-      "内容安全服务——Waffo Prompt Sift 在生成开始前审查提示词，fal.ai 的 NSFW 自动分类器（imageutils/nsfw）在内容存储或展示前检测生成的图片与视频（视频采用逐帧采样）。筛查记录仅保存任务 ID、判定结果与（如服务商报告）违规类别，不保存提示词文本。"
+      "内容安全服务——Waffo Prompt Sift 在生成开始前审查提示词，fal.ai 的 NSFW 自动分类器（imageutils/nsfw）在内容存储或展示前检测生成的图片与视频（视频采用逐帧采样）。筛查记录仅保存任务 ID、判定结果与（如服务商报告）违规类别，不保存提示词文本。",
+      "Microsoft Clarity 仅在你同意后提供访问分析和会话回放。"
     ],
     "retentionTitle": "7. 数据保留与删除",
     "retentionBody": "个人数据仅在实现收集目的所需的期限内保留：",
@@ -2042,6 +2053,43 @@
       "phone": "手机壁纸",
       "tablet": "平板壁纸",
       "desktop": "电脑壁纸"
-    }
+    },
+    "night": {
+      "title": "夜景壁纸",
+      "metaTitle": "免费夜景壁纸，适用于手机和电脑",
+      "intro": "从月色下的湖面、繁星点点的夜空到夜幕下的城市，按设备挑选夜景壁纸，无需登录即可免费下载原图。",
+      "metaDescription": "从月色下的湖面、繁星点点的夜空到夜幕下的城市，按设备挑选夜景壁纸，无需登录即可免费下载原图。"
+    },
+    "resize": "壁纸尺寸调整"
+  },
+  "sharing": {
+    "share": "分享",
+    "copied": "链接已复制",
+    "manual": "复制此链接"
+  },
+  "resizer": {
+    "title": "免费调整壁纸尺寸与锁屏预览",
+    "intro": "按屏幕尺寸裁剪图片，预览锁屏时钟的位置。图片仅在当前浏览器中处理，无需登录或消耗积分。",
+    "choose": "选择本地图片",
+    "original": "原图",
+    "view": "查看壁纸",
+    "restore": "恢复示例壁纸",
+    "width": "宽度",
+    "height": "高度",
+    "zoom": "缩放",
+    "horizontal": "水平位置",
+    "vertical": "垂直位置",
+    "reset": "居中并重置缩放",
+    "clock": "预览锁屏时钟",
+    "upscale": "当前尺寸会放大裁剪区域，细节可能变模糊。",
+    "invalidFile": "请选择有效的 JPG、PNG 或 WebP 图片，大小不超过 20 MB，像素不超过 4000 万。",
+    "limits": "宽高须为 64 至 4096 的整数，总像素不超过 1200 万。",
+    "error": "图片导出失败，请尝试较小的尺寸。",
+    "loading": "正在处理图片…",
+    "save": "下载 JPG",
+    "started": "已开始下载。",
+    "preview": "壁纸裁剪预览",
+    "guideTitle": "如何让壁纸适配屏幕",
+    "guide": "选择屏幕分辨率，或手动输入宽度和高度。使用缩放和位置滑块，让画面主体避开时钟。时钟仅供竖屏预览，下载的 JPG 只包含裁剪后的图片，透明区域会显示为黑色。"
   }
 }

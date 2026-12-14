@@ -38,3 +38,38 @@ describe("gallery analytics", () => {
     expect(() => trackGalleryEvent("download_click", { surface: "gallery" })).not.toThrow();
   });
 });
+
+describe("outbound promotion measurement", () => {
+  it("keeps source attribution through navigation without arbitrary query data", async () => {
+    vi.resetModules();
+    const events = await import("@/lib/gallery-events");
+    const dataLayer: object[] = [];
+    const clarity = vi.fn();
+    vi.stubGlobal("dataLayer", dataLayer);
+    vi.stubGlobal("clarity", clarity);
+    window.history.replaceState(null, "", "/wallpapers/b2-cyber-alley-cat?utm_source=PINTEREST&utm_campaign=phone_wallpapers_w01&utm_content=private&q=private");
+    events.recordArrival("/wallpapers/b2-cyber-alley-cat");
+    window.history.replaceState(null, "", "/studio");
+    events.recordArrival("/studio");
+    for (const result of ["downloaded", "opened", "failed"] as const) {
+      events.trackDownloadResult(result, { surface: "detail", wallpaper_id: "b2-cyber-alley-cat" });
+    }
+    expect(dataLayer).toMatchObject([
+      { event: "social_arrival", source: "pinterest", campaign: "phone_wallpapers_w01" },
+      { event: "download_started", source: "pinterest" },
+      { event: "download_opened", source: "pinterest" },
+      { event: "download_failed", source: "pinterest" },
+    ]);
+    expect(clarity).toHaveBeenCalledWith("set", "wallhaze_source", "pinterest");
+    expect(JSON.stringify([dataLayer, clarity.mock.calls])).not.toContain("private");
+  });
+
+  it("does not match spoofed or unknown social sources", async () => {
+    const { socialSource } = await import("@/lib/gallery-events");
+    expect(socialSource("", "https://bsky.app/profile/name")).toBe("bluesky");
+    expect(socialSource("?utm_source=bluesky", "")).toBe("bluesky");
+    expect(socialSource("", "https://pin.it/example")).toBe("pinterest");
+    expect(socialSource("", "https://bsky.app.example.org/")).toBeNull();
+    expect(socialSource("?utm_source=anything", "")).toBeNull();
+  });
+});

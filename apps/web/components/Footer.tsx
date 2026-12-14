@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CLARITY_ENABLED } from "@/lib/analytics-consent";
+import AnalyticsChoice from "./AnalyticsChoice";
 import FooterYear from "./FooterYear";
 import PlaceholderLink from "./PlaceholderLink";
 import { submissionMailto } from "@/lib/community";
@@ -24,6 +26,7 @@ export default function Footer() {
       title: t("product"),
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
+        { label: t("resizer"), href: "/wallpaper-resizer" },
         { label: t("aiStudio"), href: "/studio" },
         { label: t("pricing"), href: "/pricing" },
         { label: t("submitWallpaper"), href: submissionMailto() },
@@ -110,6 +113,7 @@ export default function Footer() {
           ))}
         </div>
 
+        {CLARITY_ENABLED && <AnalyticsChoice />}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-400 md:flex-row">
           <p>
             © <FooterYear /> {t("rights")}

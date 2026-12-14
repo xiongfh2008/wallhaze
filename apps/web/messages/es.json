@@ -125,7 +125,7 @@
     "cardViewAria": "Ver {title}",
     "cardFavoriteAria": "Añadir {title} a favoritos",
     "cardUnfavoriteAria": "Quitar {title} de favoritos",
-    "downloadSaved": "“{title}” se guardó en tus descargas.",
+    "downloadSaved": "Se inició la descarga de «{title}».",
     "mediaTabsAria": "Tipo de medio de la galería",
     "staticTab": "Fondos estáticos",
     "liveTab": "Fondos animados",
@@ -212,13 +212,14 @@
     "reviewOnly": "Revisión de derechos en curso",
     "liveDemoAiNote": "Demos de la plataforma WallHaze — fondos dinámicos originales generados por IA, no resultados generados por usuarios · silenciosos · en bucle · gratis",
     "liveDemoDesktopNote": "Las demos actuales son formato escritorio (16:9); se reproducen en cualquier dispositivo.",
-    "liveDemoCta": "Crea el tuyo en el Studio"
+    "liveDemoCta": "Crea el tuyo en el Studio",
+    "resize": "Ajustar y previsualizar"
   },
   "detail": {
     "backToGallery": "Volver a la galería",
     "download": "Descargar",
     "downloading": "Descargando…",
-    "downloadSaved": "“{title}” se guardó en tus descargas.",
+    "downloadSaved": "Se inició la descarga de «{title}».",
     "styleLabel": "Estilo",
     "familyLabel": "Categoría",
     "categoryFallback": "Fondo",
@@ -245,7 +246,12 @@
     "createSimilarVariants": "Más direcciones de estilo:",
     "original": "Descargar original",
     "similarWithCredits": "Crear un fondo similar · Requiere créditos",
-    "styleWithCredits": "Usar este estilo · Requiere créditos"
+    "styleWithCredits": "Usar este estilo · Requiere créditos",
+    "moreFree": "Más fondos gratis",
+    "price": "Crear una imagen estática con IA · {count} créditos por imagen",
+    "seePricing": "Ver precios de creación con IA",
+    "aiOriginal": "Imagen generada con IA. No se reclaman derechos de autor.",
+    "resize": "Ajustar y previsualizar"
   },
   "generator": {
     "homeEyebrow": "Generador con IA",
@@ -544,7 +550,11 @@
     "submitWallpaper": "Enviar un fondo",
     "pricing": "Precios",
     "acceptableUse": "Uso aceptable",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "resizer": "Ajustar tamaño del fondo",
+    "analytics": "Permitir análisis de Microsoft Clarity",
+    "analyticsHint": "Las cookies opcionales y las reproducciones de sesiones nos ayudan a entender las visitas y descargas. Al desactivarlas se recargan las páginas abiertas de WallHaze.",
+    "analyticsError": "No se pudo guardar la elección. Comprueba los ajustes de almacenamiento del navegador."
   },
   "ui": {
     "dismiss": "Descartar",
@@ -1517,7 +1527,7 @@
     "eyebrow": "Legal",
     "title": "Política de privacidad",
     "intro": "Esta política explica qué datos personales procesa WallHaze cuando visitas wallhaze.com o usas sus servicios, con qué fin y qué opciones tienes.",
-    "updated": "Última actualización: 11 de noviembre de 2026",
+    "updated": "Última actualización el 14 de diciembre de 2026",
     "introTitle": "1. Introducción",
     "introBody": "WallHaze («WallHaze», «nosotros») opera el sitio web wallhaze.com y su API en api.wallhaze.com — una galería de fondos, una galería comunitaria de envíos de creadores y un AI Studio para generar fondos. Esta política se aplica al sitio web y a los servicios de WallHaze. Cubre a los visitantes, a los usuarios registrados y a cualquier persona que nos contacte o envíe un fondo por correo.",
     "collectTitle": "2. Información que recopilamos",
@@ -1527,7 +1537,7 @@
       "Contenido generado: cuando usas la generación de fondos con IA, almacenamos en tu cuenta tu prompt, el estilo y los ajustes de dispositivo que elegiste y la imagen o el vídeo generados. Tu historial de generación en el dispositivo (hasta 20 entradas) y tus favoritos se quedan en el almacenamiento local del navegador y nunca se envían a un servidor.",
       "Credits y pedidos: si usas la cartera de Credits, conservamos tu saldo, tus transacciones de créditos y, cuando existen pedidos de recarga, cada pedido y su estado de pago.",
       "Envíos de la comunidad: si envías un fondo por correo, recibimos tu dirección de correo, tu mensaje y los archivos o enlaces que mandes. Las obras publicadas muestran el nombre del autor y los enlaces que proporcionaste.",
-      "Datos de seguridad: los intentos de inicio de sesión fallidos se limitan mediante un registro que combina la dirección de correo intentada con la dirección IP; el registro se elimina en un plazo de 24 horas. WallHaze no usa analíticas de terceros ni rastreadores publicitarios.",
+      "Datos de seguridad: los intentos de inicio de sesión fallidos se limitan mediante un registro que combina la dirección de correo intentada con la dirección IP; el registro se elimina en un plazo de 24 horas.",
       "Tus mensajes: si nos escribes por correo — por ejemplo, para denunciar una obra o solicitar la eliminación — procesamos tu mensaje y tu dirección de correo para gestionarlo."
     ],
     "googleTitle": "3. Información de la cuenta de Google",
@@ -1539,7 +1549,7 @@
       "Tu control: puedes revocar el acceso de WallHaze en cualquier momento en los permisos de tu cuenta de Google y desconectar Google en los ajustes de tu cuenta de WallHaze. Revocar el acceso no elimina por sí solo tu cuenta de WallHaze — consulta la sección 7."
     ],
     "cookiesTitle": "4. Cookies y autenticación",
-    "cookiesBody": "WallHaze no usa cookies publicitarias, de rastreo ni de analíticas de terceros. Cuando inicias sesión, la API establece una cookie de sesión HTTP-only, same-site y marcada Secure sobre HTTPS. Te mantiene con la sesión iniciada hasta 30 días o hasta que cierres sesión, y ningún token de sesión se guarda nunca en el almacenamiento local del navegador. El flujo de inicio de sesión con Google establece además una cookie de estado HTTP-only de vida corta (unos 10 minutos), limitada a la ruta de OAuth, para proteger el ciclo de redirección. Independientemente de las cookies, el almacenamiento local de tu navegador guarda datos locales del dispositivo: favoritos, historial de generación y tu preferencia de tamaño del Studio.",
+    "cookiesBody": "Solo si das tu consentimiento al pie de la página guardamos esa elección en el navegador y activamos Microsoft Clarity. Puede utilizar cookies de análisis y reproducciones de sesiones para estudiar visitas, fuentes de tráfico, clics e intentos de descarga. Rechazamos el almacenamiento publicitario. Puedes retirar el consentimiento en cualquier momento al pie de la página. Cuando inicias sesión, la API establece una cookie de sesión HTTP-only, same-site y marcada Secure sobre HTTPS. Te mantiene con la sesión iniciada hasta 30 días o hasta que cierres sesión, y ningún token de sesión se guarda nunca en el almacenamiento local del navegador. El flujo de inicio de sesión con Google establece además una cookie de estado HTTP-only de vida corta (unos 10 minutos), limitada a la ruta de OAuth, para proteger el ciclo de redirección. Independientemente de las cookies, el almacenamiento local de tu navegador guarda datos locales del dispositivo: favoritos, historial de generación y tu preferencia de tamaño del Studio.",
     "useTitle": "5. Cómo usamos la información",
     "useBody": "Procesamos los datos descritos arriba para:",
     "useItems": [
@@ -1559,7 +1569,8 @@
       "Servicio de generación de IA (fal.ai) — cuando solicitas una generación, tu prompt, la imagen de referencia y tu configuración se envían al servicio de generación de IA para producir tus medios; los medios generados regresan a WallHaze. El motor concreto usado en cada solicitud es configuración interna de WallHaze y no forma parte de tus datos.",
       "Un proveedor de pagos (Waffo) — gestiona el pago si compras Credits, donde los servicios de pago están habilitados.",
       "Tu proveedor de correo — los envíos, las denuncias y las solicitudes nos llegan por correo.",
-      "Servicios de seguridad de contenido — Waffo Prompt Sift examina los prompts antes de iniciar una generación, y un clasificador NSFW automatizado de fal.ai (imageutils/nsfw) examina las imágenes y vídeos generados (muestreo de fotogramas para vídeo) antes de almacenarlos o mostrarlos. Los registros guardan el id del trabajo, la decisión y — si se reporta — una categoría de infracción, no el texto del prompt."
+      "Servicios de seguridad de contenido — Waffo Prompt Sift examina los prompts antes de iniciar una generación, y un clasificador NSFW automatizado de fal.ai (imageutils/nsfw) examina las imágenes y vídeos generados (muestreo de fotogramas para vídeo) antes de almacenarlos o mostrarlos. Los registros guardan el id del trabajo, la decisión y — si se reporta — una categoría de infracción, no el texto del prompt.",
+      "Microsoft Clarity proporciona análisis de uso y reproducciones de sesiones solo si das tu consentimiento."
     ],
     "retentionTitle": "7. Conservación y eliminación de datos",
     "retentionBody": "Conservamos los datos personales solo durante el tiempo necesario para el fin con el que se recopilaron:",
@@ -2042,6 +2053,43 @@
       "phone": "Fondos para móvil",
       "tablet": "Fondos para tableta",
       "desktop": "Fondos para ordenador"
-    }
+    },
+    "night": {
+      "title": "Fondos de pantalla nocturnos",
+      "metaTitle": "Fondos de pantalla nocturnos gratis para móvil y PC",
+      "intro": "Elige un lago a la luz de la luna, un cielo estrellado o una ciudad de noche. Busca por dispositivo y descarga gratis la imagen original sin iniciar sesión.",
+      "metaDescription": "Elige un lago a la luz de la luna, un cielo estrellado o una ciudad de noche. Busca por dispositivo y descarga gratis la imagen original sin iniciar sesión."
+    },
+    "resize": "Ajustar tamaño del fondo"
+  },
+  "sharing": {
+    "share": "Compartir",
+    "copied": "Enlace copiado",
+    "manual": "Copiar este enlace"
+  },
+  "resizer": {
+    "title": "Ajustar fondos de pantalla y previsualizar el bloqueo",
+    "intro": "Recorta una foto gratis para tu pantalla y comprueba la posición del reloj. Tu foto se procesa en el navegador. No necesitas cuenta ni créditos.",
+    "choose": "Elegir una foto",
+    "original": "Original",
+    "view": "Ver fondo",
+    "restore": "Volver al fondo de pantalla",
+    "width": "Ancho",
+    "height": "Alto",
+    "zoom": "Zoom",
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "reset": "Centrar y restablecer el zoom",
+    "clock": "Ver el reloj de la pantalla de bloqueo",
+    "upscale": "Al ampliar el recorte, algunos detalles pueden perder nitidez.",
+    "invalidFile": "Elige un archivo JPG, PNG o WebP válido de hasta 20 MB y 40 megapíxeles.",
+    "limits": "Usa enteros de 64 a 4096 px por lado, hasta 12 megapíxeles en total.",
+    "error": "No se pudo exportar la imagen. Prueba con un tamaño menor.",
+    "loading": "Preparando imagen…",
+    "save": "Descargar JPG",
+    "started": "Descarga iniciada.",
+    "preview": "Vista previa del recorte",
+    "guideTitle": "Cómo ajustar el fondo a tu pantalla",
+    "guide": "Elige una resolución o introduce el ancho y el alto en píxeles. Ajusta el zoom y la posición para que el reloj no tape el motivo. El reloj solo aparece en la vista previa vertical. El JPG contiene solo la imagen recortada. Las zonas transparentes quedan negras."
   }
 }

@@ -22,14 +22,14 @@ export const SERVER_ONLY_NAMESPACES = [
   "pricing",
 ] as const;
 
-/** Filter out the server-only namespaces from a messages object. */
+/** Resizer strings are provided locally and are unnecessary on other pages. */
 export function stripServerOnlyNamespaces(
   messages: Record<string, unknown>
 ): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(messages).filter(
       ([namespace]) =>
-        !(SERVER_ONLY_NAMESPACES as readonly string[]).includes(namespace)
+        namespace !== "resizer" && !(SERVER_ONLY_NAMESPACES as readonly string[]).includes(namespace)
     )
   );
 }
