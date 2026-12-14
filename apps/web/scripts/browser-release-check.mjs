@@ -176,12 +176,16 @@ try {
   await page.waitForURL("**/live-wallpapers/haunted-manor");
   await page.getByRole("heading",{level:1,name:/Haunted Manor/}).waitFor();
   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"),"https://wallhaze.com/live-wallpapers/haunted-manor");
-  await page.waitForFunction(() => document.querySelectorAll("main video").length === 1);
-  assert.equal(await page.locator("main video").count(),1);
-  await page.getByRole("link",{name:"How to set a live wallpaper",exact:true}).first().click();
+  const currentDetail = page.locator('main[data-page="live-detail"]:visible');
+  await currentDetail.waitFor();
+  assert.equal(await currentDetail.locator("video:visible").count(),1);
+  assert.equal(await page.locator("main article:visible").count(),0,"Previous gallery must not remain visible");
+  await currentDetail.getByRole("link",{name:"How to set a live wallpaper",exact:true}).click();
   await page.waitForURL("**/live-wallpaper-guide");
   await page.getByRole("heading",{level:1,name:"How to set a live wallpaper"}).waitFor();
-  for (const id of ["windows","mac","android","ios"]) { await page.locator("#"+id+" a").waitFor(); assert.equal(await page.locator("#"+id+" a").count(),1); }
+  const currentGuide=page.locator('main[data-page="live-guide"]:visible');
+  await currentGuide.waitFor();
+  for (const id of ["windows","mac","android","ios"]) { const link=currentGuide.locator("#"+id+" a"); await link.waitFor(); assert.equal(await link.count(),1); }
   console.log("PASS live detail and platform setup guide");
   for (const locale of ["en","zh","ja","ko","es","fr","de"]) {
     const prefix=locale==="en"?"":"/"+locale;

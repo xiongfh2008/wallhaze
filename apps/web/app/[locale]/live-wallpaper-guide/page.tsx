@@ -27,7 +27,7 @@ export default async function LiveWallpaperGuide({params}:Props) {
   const t=await getTranslations("liveGallery");
   return <div className="relative flex-1 overflow-x-clip">
     <Header />
-    <main className="mx-auto max-w-4xl px-6 pb-24 pt-28">
+    <main data-page="live-guide" className="mx-auto max-w-4xl px-6 pb-24 pt-28">
       <Link href="/live-wallpapers" className="text-sm text-violet-300 hover:underline">{t("title")}</Link>
       <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{t("guideTitle")}</h1>
       <p className="mt-4 text-zinc-300">{t("guideIntro")}</p>

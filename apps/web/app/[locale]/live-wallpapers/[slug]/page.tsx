@@ -33,7 +33,7 @@ export default async function LiveWallpaperDetail({ params }: Props) {
   const related = publicLiveWallpapers().filter(x => x.id !== slug).sort((a,b) => Number(liveGroup(b.id) === liveGroup(slug)) - Number(liveGroup(a.id) === liveGroup(slug))).slice(0,3);
   return <div className="relative flex-1 overflow-x-clip">
     <Header />
-    <main className="mx-auto max-w-5xl px-6 pb-24 pt-28">
+    <main data-page="live-detail" className="mx-auto max-w-5xl px-6 pb-24 pt-28">
       <LiveGalleryTelemetry detailId={item.id} />
       <Link href="/live-wallpapers" className="text-sm text-violet-300 hover:underline">{t("title")}</Link>
       <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{t("detailTitle",{name:t(slug)})}</h1>
