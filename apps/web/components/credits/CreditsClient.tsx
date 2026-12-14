@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button";
@@ -138,6 +139,7 @@ export default function CreditsClient({ locale }: { locale: string }) {
         setCheckoutError(t("checkoutFailed"));
         return;
       }
+      trackGalleryEvent("checkout_started", { surface: "credits" });
       window.location.assign(result.data.checkoutUrl);
     } catch {
       setCheckoutError(t("checkoutFailed"));
@@ -220,7 +222,10 @@ export default function CreditsClient({ locale }: { locale: string }) {
       for (const orderId of toSync) {
         const result = await creditsAdapter.syncOrder(orderId);
         if (cancelled) return;
-        if (result.ok && result.data.applied) applied = true;
+        if (result.ok && result.data.applied) {
+          applied = true;
+          if (result.data.order?.status === "paid") trackGalleryEvent("checkout_sync_applied", { surface: "credits" });
+        }
       }
       if (!applied || cancelled) return;
       const refreshed = await loadAll();
@@ -390,6 +395,7 @@ export default function CreditsClient({ locale }: { locale: string }) {
     try {
       const result = await creditsAdapter.syncOrder(orderId);
       if (result.ok && result.data.applied) {
+        if (result.data.order?.status === "paid") trackGalleryEvent("checkout_sync_applied", { surface: "credits" });
         window.location.reload();
         return;
       }

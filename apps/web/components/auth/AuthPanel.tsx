@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -318,6 +319,7 @@ function CredentialForm({ mode, returnTo = "/account" }: AuthPanelProps) {
         setError(failureMessage(result.failure, t));
         return;
       }
+      if (!isLogin) trackGalleryEvent("signup_success", { surface: "auth" });
       // The session cookie is already set; the router refresh re-renders
       // server components that read it. `returnTo` is a validated same-site
       // path, so login from Studio/Credits/My Creations lands back there.

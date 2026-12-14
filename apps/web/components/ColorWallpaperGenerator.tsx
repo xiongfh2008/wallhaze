@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { WALLPAPER_PRESETS, gradientEndpoints, isHexColor } from "@/lib/wallpaper-presets";
 import { MAX_EDGE, validOutput } from "@/lib/wallpaper-crop";
 import { timestampedBaseName } from "@/lib/download";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 
 const input = "mt-1 block w-full rounded-xl border border-white/15 bg-black/30 p-2 text-white";
 export default function ColorWallpaperGenerator({ mode }: { mode: "gradient" | "solid" }) {
@@ -42,6 +43,7 @@ export default function ColorWallpaperGenerator({ mode }: { mode: "gradient" | "
       document.body.append(link);
       try { link.click(); } finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
       setStatus("started");
+      trackGalleryEvent("color_export", { surface: "tools" });
     } catch { setStatus("exportError"); } finally { canvas.width = canvas.height = 0; setBusy(false); }
   }
   return <div className="grid gap-6 rounded-3xl border border-white/10 bg-zinc-950 p-5 md:grid-cols-2" data-clarity-mask="true"

@@ -22,7 +22,7 @@ describe("gallery analytics", () => {
     recordArrival("/wallpapers");
     recordArrival("/studio");
     expect(dataLayer).toEqual([{
-      event: "chatgpt_arrival", landing_page: "/wallpapers", surface: "gallery", language: "",
+      event: "chatgpt_arrival", landing_page: "/wallpapers", surface: "gallery", language: "", source: "chatgpt",
     }]);
   });
 
@@ -62,6 +62,18 @@ describe("outbound promotion measurement", () => {
     ]);
     expect(clarity).toHaveBeenCalledWith("set", "wallhaze_source", "pinterest");
     expect(JSON.stringify([dataLayer, clarity.mock.calls])).not.toContain("private");
+  });
+
+  it("retains ChatGPT source for tool exports within the same document", async () => {
+    vi.resetModules();
+    const events = await import("@/lib/gallery-events");
+    const dataLayer: object[] = [];
+    vi.stubGlobal("dataLayer", dataLayer);
+    window.history.replaceState(null, "", "/gradient-wallpaper-generator?utm_source=chatgpt.com");
+    events.recordArrival("/gradient-wallpaper-generator");
+    window.history.replaceState(null, "", "/credits");
+    events.trackGalleryEvent("checkout_started", { surface: "credits" });
+    expect(dataLayer).toMatchObject([{ event: "chatgpt_arrival", source: "chatgpt", surface: "tools" }, { event: "checkout_started", source: "chatgpt" }]);
   });
 
   it("does not match spoofed or unknown social sources", async () => {

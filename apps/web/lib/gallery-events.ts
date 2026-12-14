@@ -1,11 +1,12 @@
 import type { DeviceCategory } from "@/lib/media";
 import type { DownloadResult } from "@/lib/download";
 
-export type GallerySurface = "gallery" | "detail" | "studio" | "home" | "collection" | "resizer";
+export type GallerySurface = "gallery" | "detail" | "studio" | "home" | "collection" | "resizer" | "tools" | "auth" | "credits";
 type GalleryEvent = "wallpaper_view" | "download_click" | "create_similar_click"
   | "create_style_click" | "generation_success" | "chatgpt_arrival" | "social_arrival"
   | "download_started" | "download_opened" | "download_failed" | "related_click"
-  | "share_native" | "share_copy" | "resize_export" | "resize_failed";
+  | "share_native" | "share_copy" | "resize_export" | "resize_failed"
+  | "color_export" | "signup_success" | "checkout_started" | "checkout_sync_applied";
 
 interface GalleryFields {
   surface: GallerySurface;
@@ -56,7 +57,7 @@ function entry() {
     const params = new URLSearchParams(search);
     const campaign = params.get("utm_campaign");
     const art = pathname.match(/\/wallpapers\/([a-z0-9-]{1,80})\/?$/)?.[1];
-    attribution = !source ? {} : {
+    attribution = !source ? (fromChatGPT(search, document.referrer) ? { source: "chatgpt" } : {}) : {
       source,
       ...(campaign && /^phone_wallpapers_w[0-9]{2}$/.test(campaign) ? { campaign } : {}),
       ...(art && params.get("utm_content") === art ? { campaign_content: art } : {}),
@@ -77,7 +78,7 @@ export function trackGalleryEvent(event: GalleryEvent, fields: GalleryFields) {
   }
   try {
     const { source, campaign } = entry();
-    if (event === "social_arrival" && source) {
+    if ((event === "social_arrival" || event === "chatgpt_arrival") && source) {
       analytics.clarity?.("set", "wallhaze_source", source);
       if (campaign) analytics.clarity?.("set", "wallhaze_campaign", campaign);
       if (fields.landing_page) analytics.clarity?.("set", "wallhaze_entry", fields.landing_page);
@@ -101,12 +102,13 @@ export function recordArrival(path: string) {
   const surface = path === "/" ? "home"
     : path === "/wallpapers" ? "gallery"
     : path === "/wallpaper-resizer" ? "resizer"
+    : ["/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator"].includes(path) ? "tools"
     : path === "/studio" ? "studio"
     : /^\/wallpapers\/collections\/[a-z0-9-]+$/.test(path) ? "collection"
     : /^\/wallpapers\/[a-z0-9-]+$/.test(path) ? "detail"
     : null;
   if (!surface) return;
   const landing = { surface, landing_page: path } as const;
-  if (entry().source) trackGalleryEvent("social_arrival", landing);
-  else if (fromChatGPT(window.location.search, document.referrer)) trackGalleryEvent("chatgpt_arrival", landing);
+  if (entry().source === "chatgpt") trackGalleryEvent("chatgpt_arrival", landing);
+  else if (entry().source) trackGalleryEvent("social_arrival", landing);
 }
