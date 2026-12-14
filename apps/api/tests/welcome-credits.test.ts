@@ -94,6 +94,8 @@ describe("welcome offer and maintenance",()=>{
     expect(await publicWelcomeOffer(db,policy,true)).not.toBeNull();
     await db.query("UPDATE generation_control SET paused=true WHERE id=1");
     expect(await publicWelcomeOffer(db,policy,true)).toBeNull();
+    const paused=await auth.signInWithOAuth(identity(23));
+    expect(await balance(paused.session.user.id)).toBe(0);
   });
   it("posts expired unheld credits once and preserves paid balances and held jobs",async()=>{
     const id=(await new AuthService(db,policy).signInWithOAuth(identity(22))).session.user.id;

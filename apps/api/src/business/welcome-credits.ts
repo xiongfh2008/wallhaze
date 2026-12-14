@@ -32,6 +32,8 @@ export async function grantWelcomeCredits(tx: Sql, userId: string, subject: stri
   const identityHash=createHash("sha256").update("google:"+subject).digest("hex");
   const lock=await tx.query("SELECT id FROM welcome_credit_control WHERE id=1 FOR UPDATE");
   if (!lock.rows.length) return false;
+  const control=(await tx.query<{paused:boolean}>("SELECT paused FROM generation_control WHERE id=1 FOR SHARE")).rows[0];
+  if (!control || control.paused) return false;
   const prior=await tx.query("SELECT user_id FROM welcome_credit_grants WHERE user_id=$1 OR identity_hash=$2",[userId,identityHash]);
   if (prior.rows.length) return false;
   if (!(await welcomeBudgetAvailable(tx,policy))) return false;
