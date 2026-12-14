@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "正在检查 Google 绑定状态…"
   },
   "wallet": {
+    "paidAvailable": "付费／非赠送积分",
+    "welcomeAvailable": "免费体验积分",
+    "welcomeExpiry": "到期时间：{date} UTC",
+    "welcomeImageOnly": "仅用于静态图片生成，优先于付费积分使用。",
     "resumeStudio": "返回继续创作",
     "resumeStudioNote": "恢复本标签页两小时内保存的文字和受支持的设备设置。上传图片与自定义尺寸需重新选择。请核实积分余额并自行确认生成。",
     "eyebrow": "Credits",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} 积分",
     "packageCredits": "{credits, number} 积分",
     "reason": {
+      "welcome": {"granted": "发放体验积分", "expired": "体验积分到期"},
       "purchase": "购买积分",
       "generation": {
         "reserved": "生成预占",

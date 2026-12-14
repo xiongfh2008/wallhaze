@@ -9,6 +9,18 @@ export interface WalletBalance {
   /** Credits currently held for running jobs (spendable = credits - reserved). */
   reserved?: number;
   updatedAt: string | null;
+  /** Unreserved, unexpired image-only welcome balance. */
+  welcomeCredits?: number;
+  /** Unreserved non-promotional balance, eligible for video. */
+  paidCredits?: number;
+  welcomeExpiresAt?: string;
+}
+
+export function videoSpendableCredits(wallet: WalletBalance): number {
+  const total=Math.max(0,wallet.credits-(wallet.reserved??0));
+  if (wallet.paidCredits !== undefined) return Number.isSafeInteger(wallet.paidCredits) ? Math.max(0,Math.min(total,wallet.paidCredits)) : 0;
+  if (wallet.welcomeCredits !== undefined || wallet.welcomeExpiresAt !== undefined) return 0;
+  return total;
 }
 
 /** Proposed purchasable package. Prices come only from the backend. */

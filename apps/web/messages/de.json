@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "Google-Verbindung wird geprüft…"
   },
   "wallet": {
+    "paidAvailable": "Bezahlte und nicht werbliche Credits",
+    "welcomeAvailable": "Willkommens-Credits",
+    "welcomeExpiry": "Ablauf: {date} UTC",
+    "welcomeImageOnly": "Nur Standbilder. Werden vor bezahlten Credits verwendet.",
     "resumeStudio": "Zurück zur Erstellung",
     "resumeStudioNote": "Stellt Text und unterstützte Geräteeinstellungen aus diesem Tab für bis zu zwei Stunden wieder her. Uploads und benutzerdefinierte Größen erneut auswählen. Prüfe dein Guthaben und bestätige die Generierung selbst.",
     "eyebrow": "Credits",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {"granted": "Willkommens-Credits gutgeschrieben", "expired": "Willkommens-Credits abgelaufen"},
       "purchase": "Credit-Kauf",
       "generation": {
         "reserved": "Generierung reserviert",

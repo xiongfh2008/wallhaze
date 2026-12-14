@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "Google の連携状態を確認しています…"
   },
   "wallet": {
+    "paidAvailable": "購入・非プロモーションクレジット",
+    "welcomeAvailable": "ウェルカムクレジット",
+    "welcomeExpiry": "有効期限：{date} UTC",
+    "welcomeImageOnly": "静止画のみ。購入クレジットより先に使用されます。",
     "resumeStudio": "作成に戻る",
     "resumeStudioNote": "このタブに最大2時間保存された文章と対応端末の設定を復元します。アップロード画像とカスタムサイズは再選択してください。残高を確認し、ご自身で生成を確定してください。",
     "eyebrow": "クレジット",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {"granted": "ウェルカムクレジット付与", "expired": "ウェルカムクレジット失効"},
       "purchase": "Credits 購入",
       "generation": {
         "reserved": "生成の予約",

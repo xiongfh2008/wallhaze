@@ -435,6 +435,10 @@ export default function CreditsClient({ locale }: { locale: string }) {
                   {t("reservedCredits")}: {reserved.toLocaleString(locale)}
                 </span>
               </div>
+              {data.wallet.welcomeExpiresAt && <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/10 p-3"><p className="text-sm text-zinc-400">{t("paidAvailable")}</p><p className="mt-1 text-xl font-semibold">{(data.wallet.paidCredits??0).toLocaleString(locale)}</p></div>
+                <div className="rounded-xl border border-violet-400/25 p-3"><p className="text-sm text-zinc-400">{t("welcomeAvailable")}</p><p className="mt-1 text-xl font-semibold">{(data.wallet.welcomeCredits??0).toLocaleString(locale)}</p><p className="mt-2 text-xs text-zinc-400">{t("welcomeExpiry",{date:new Date(data.wallet.welcomeExpiresAt).toLocaleString(locale,{timeZone:"UTC",dateStyle:"medium",timeStyle:"short"})})}</p><p className="mt-1 text-xs text-zinc-400">{t("welcomeImageOnly")}</p></div>
+              </div>}
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
                 {t("balanceHint")}
               </p>

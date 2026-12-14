@@ -16,7 +16,7 @@ import {
 } from "@/lib/sizes";
 import { findStyle, type WallStyle } from "@/lib/styles";
 import { authAdapter } from "@/lib/api/auth";
-import { creditsAdapter, type CreditsPricing } from "@/lib/api/credits";
+import { creditsAdapter, videoSpendableCredits, type CreditsPricing } from "@/lib/api/credits";
 import { creationsAdapter, type CloudCreation } from "@/lib/api/creations";
 import { resolveApiUrl } from "@/lib/api/client";
 import {
@@ -246,7 +246,7 @@ export default function LiveWallpaperStudio() {
       if (cancelled) return;
       setWalletCredits(
         wallet.ok
-          ? Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0))
+          ? videoSpendableCredits(wallet.data)
           : null,
       );
       setAccountState("ready");
@@ -604,7 +604,7 @@ export default function LiveWallpaperStudio() {
         const wallet = await creditsAdapter.getWallet();
         if (wallet.ok) {
           setWalletCredits(
-            Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0)),
+            videoSpendableCredits(wallet.data),
           );
         }
         return;
@@ -621,7 +621,7 @@ export default function LiveWallpaperStudio() {
       const wallet = await creditsAdapter.getWallet();
       if (wallet.ok) {
         setWalletCredits(
-          Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0)),
+          videoSpendableCredits(wallet.data),
         );
       }
     } finally {

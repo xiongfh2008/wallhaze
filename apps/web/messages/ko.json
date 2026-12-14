@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "Google 연결 상태를 확인하는 중…"
   },
   "wallet": {
+    "paidAvailable": "유료 및 비프로모션 크레딧",
+    "welcomeAvailable": "체험 크레딧",
+    "welcomeExpiry": "만료: {date} UTC",
+    "welcomeImageOnly": "정적 이미지에만 사용되며 유료 크레딧보다 먼저 차감됩니다.",
     "resumeStudio": "창작 계속하기",
     "resumeStudioNote": "이 탭에 최대 2시간 저장된 텍스트와 지원 기기 설정을 복원합니다. 업로드 이미지와 사용자 지정 크기는 다시 선택하세요. 잔액을 확인하고 직접 생성을 확정하세요.",
     "eyebrow": "크레딧",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {"granted": "체험 크레딧 지급", "expired": "체험 크레딧 만료"},
       "purchase": "Credits 구매",
       "generation": {
         "reserved": "생성 예약",

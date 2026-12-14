@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "Vérification de l'association Google…"
   },
   "wallet": {
+    "paidAvailable": "Crédits payants et non promotionnels",
+    "welcomeAvailable": "Crédits de bienvenue",
+    "welcomeExpiry": "Expiration : {date} UTC",
+    "welcomeImageOnly": "Images fixes uniquement. Utilisés avant les crédits payants.",
     "resumeStudio": "Reprendre votre création",
     "resumeStudioNote": "Restaure le texte et les réglages compatibles conservés dans cet onglet pendant deux heures. Sélectionnez à nouveau les images importées et tailles personnalisées. Vérifiez votre solde et confirmez la génération.",
     "eyebrow": "Crédits",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {"granted": "Crédits de bienvenue attribués", "expired": "Crédits de bienvenue expirés"},
       "purchase": "Achat de Credits",
       "generation": {
         "reserved": "Génération réservée",

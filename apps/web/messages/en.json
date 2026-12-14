@@ -1423,6 +1423,10 @@
     "googleLinkChecking": "Checking Google connection…"
   },
   "wallet": {
+    "paidAvailable": "Paid / non-promotional Credits",
+    "welcomeAvailable": "Welcome Credits",
+    "welcomeExpiry": "Expires: {date} UTC",
+    "welcomeImageOnly": "For still images only. Used before paid Credits.",
     "resumeStudio": "Return to your creation",
     "resumeStudioNote": "Restores text and supported device settings from this tab for up to two hours. Uploads and custom sizes must be selected again. Check your balance and confirm generation yourself.",
     "eyebrow": "Credits",
@@ -1466,6 +1470,7 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {"granted": "Welcome Credits granted", "expired": "Welcome Credits expired"},
       "purchase": "Credits purchase",
       "generation": {
         "reserved": "Generation reserved",
