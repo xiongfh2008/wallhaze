@@ -17,7 +17,6 @@ defaults:
 env:
   CI: "true"
   NEXT_TELEMETRY_DISABLED: "1"
-  NEXT_PUBLIC_API_BASE_URL: https://api.wallhaze.invalid
 
 jobs:
   checks:
@@ -41,6 +40,8 @@ jobs:
         run: npm run lint
       - name: Vitest
         if: success() || failure()
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ""
         run: npm test
       - name: Public media rights
         if: success() || failure()
@@ -48,6 +49,8 @@ jobs:
 
   preview:
     name: Cloudflare build and local SEO audit
+    env:
+      NEXT_PUBLIC_API_BASE_URL: https://api.wallhaze.invalid
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

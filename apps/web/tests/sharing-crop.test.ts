@@ -37,7 +37,17 @@ describe("public sharing", () => {
     for (const collection of WALLPAPER_COLLECTIONS) {
       const items = getCollectionWallpapers(collection);
       const cover = shareImages(collection.coverId, items).images?.[0];
-      const work = items.find((item) => item.id === collection.coverId);
+      const eligible = items.filter((item) => item.canPubliclyDisplay && item.canOfferDownload
+        && item.image?.startsWith("/images/") && item.width > item.height && item.width >= 800);
+      const preferred = eligible.find((item) => item.id === collection.coverId);
+      if (eligible.length === 0) {
+        expect(cover, collection.slug).toBeUndefined();
+        continue;
+      }
+      expect(cover, collection.slug).toBeDefined();
+      const work = eligible.find((item) => SITE_URL + item.image === cover?.url);
+      expect(work, collection.slug).toBeDefined();
+      if (preferred) expect(work?.id).toBe(preferred.id);
       expect(cover, collection.slug).toMatchObject({
         url: SITE_URL + work!.image, width: work!.width, height: work!.height,
       });
