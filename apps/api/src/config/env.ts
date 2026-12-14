@@ -38,6 +38,7 @@ export const envSchema = z.object({
   WELCOME_CREDITS_AMOUNT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
   WELCOME_CREDITS_DAILY_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
   WELCOME_CREDITS_TOTAL_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
+  WELCOME_CREDITS_VALID_DAYS: z.coerce.number().int().nonnegative().max(90).optional(),
   /** "1" allows users to START new credit purchases. */
   PURCHASES_PUBLIC_ENABLED: z.string().optional(),
   /** "1" allows users to START new generation jobs (AI Studio). */
