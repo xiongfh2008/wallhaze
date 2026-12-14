@@ -1480,7 +1480,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
-      "welcome": {"granted": "Willkommens-Credits gutgeschrieben", "expired": "Willkommens-Credits abgelaufen"},
+      "welcome": {
+        "granted": "Willkommens-Credits gutgeschrieben",
+        "expired": "Willkommens-Credits abgelaufen"
+      },
       "purchase": "Credit-Kauf",
       "generation": {
         "reserved": "Generierung reserviert",
@@ -1586,7 +1589,9 @@
     "retentionPolicy": "Neue Cloud-Kreationen werden 30 Tage gespeichert. Lade herunter, was du behalten möchtest.",
     "retentionDays": "{days, plural, =0 {Läuft heute ab} one {Noch # Tag} other {Noch # Tage}}",
     "retentionExpired": "Abgelaufen — Cloud-Datei entfernt",
-    "retentionExpiredBody": "Diese Kreation hat das 30-Tage-Speicherfenster überschritten. Die Cloud-Datei ist nicht mehr verfügbar; heruntergeladene Kopien auf deinem Gerät bleiben unberührt."
+    "retentionExpiredBody": "Diese Kreation hat das 30-Tage-Speicherfenster überschritten. Die Cloud-Datei ist nicht mehr verfügbar; heruntergeladene Kopien auf deinem Gerät bleiben unberührt.",
+    "cloudLoadMore": "Weitere Kreationen laden",
+    "cloudLoadedCount": "{count} Kreationen geladen"
   },
   "about": {
     "eyebrow": "Über",

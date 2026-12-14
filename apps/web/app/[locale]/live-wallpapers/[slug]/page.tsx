@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { videoStructuredData } from "@/lib/video-seo";
-import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { pageMetadata, SITE_URL, absoluteLocaleUrl } from "@/lib/seo";
+import SharePage from "@/components/SharePage";
 import { getPublicLiveWallpaper, liveGroup, publicLiveWallpapers } from "@/lib/public-live-wallpapers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -48,6 +49,7 @@ export default async function LiveWallpaperDetail({ params }: Props) {
         <a href={item.video} data-live-action="download" data-live-id={item.id} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-5 font-medium">{live("downloadMp4")}</a>
         <Link href="/live-wallpaper-guide" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5">{t("guideTitle")}</Link>
         <Link href={`/studio?media=video&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center rounded-full border border-violet-400/30 px-5 text-violet-200">{t("create")}</Link>
+        <SharePage title={t(slug)} surface="detail" wallpaperId={item.id} mediaType="video" url={absoluteLocaleUrl(locale, `/live-wallpapers/${item.id}`)} />
       </div>
       <p className="mt-5 text-sm text-zinc-400">{t("note")} {live("platformNote")}</p>
       <section className="mt-10 border-t border-white/10 pt-6">

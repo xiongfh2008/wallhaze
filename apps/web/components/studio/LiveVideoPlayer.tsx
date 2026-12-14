@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 
@@ -43,6 +43,7 @@ export default function LiveVideoPlayer({
 }) {
   const t = useTranslations("liveStudio");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playerId = useId();
   const played = useRef<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -56,6 +57,16 @@ export default function LiveVideoPlayer({
       // Autoplay can be blocked; the visible play control remains.
     });
   }, [autoPlay, src]);
+
+  // Do not run competing loops or continue playback in a hidden tab.
+  useEffect(() => {
+    const pause = () => { const video = videoRef.current; if (video && !video.paused) video.pause(); };
+    const onPeer = (event: Event) => { if ((event as CustomEvent<string>).detail !== playerId) pause(); };
+    const onVisibility = () => { if (document.hidden) pause(); };
+    window.addEventListener("wallhaze:video-play", onPeer);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => { window.removeEventListener("wallhaze:video-play", onPeer); document.removeEventListener("visibilitychange", onVisibility); };
+  }, [playerId]);
 
   const toggle = async () => {
     const video = videoRef.current;
@@ -94,7 +105,11 @@ export default function LiveVideoPlayer({
         className={`relative h-full w-full transition-opacity ${
           fit === "cover" ? "object-cover" : "object-contain"
         } ${poster || playing || failed ? "opacity-100" : "opacity-0"}`}
-        onPlay={() => setPlaying(true)}
+        onPlay={() => {
+          setPlaying(true);
+          window.dispatchEvent(new CustomEvent("wallhaze:video-play", { detail: playerId }));
+        }}
+        onLoadStart={() => { setFailed(false); setPlaying(false); }}
         onPlaying={() => {
           if (publicGallery && played.current !== publicGallery.id) {
             played.current = publicGallery.id;

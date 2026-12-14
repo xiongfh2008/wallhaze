@@ -106,3 +106,13 @@ describe("video funnel event privacy", () => {
     expect(JSON.stringify(dataLayer)).not.toContain("private-text");
   });
 });
+
+it("accepts controlled live campaigns and the matching public slug only", async () => {
+  vi.resetModules();
+  const events = await import("@/lib/gallery-events");
+  const dataLayer: object[] = [];
+  vi.stubGlobal("dataLayer", dataLayer);
+  window.history.replaceState(null,"","/live-wallpapers/haunted-manor?utm_source=bluesky&utm_campaign=live_wallpapers_w01&utm_content=haunted-manor");
+  events.recordArrival("/live-wallpapers/haunted-manor");
+  expect(dataLayer).toMatchObject([{event:"social_arrival",source:"bluesky",campaign:"live_wallpapers_w01",campaign_content:"haunted-manor"}]);
+});

@@ -1480,7 +1480,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
-      "welcome": {"granted": "Créditos de bienvenida concedidos", "expired": "Créditos de bienvenida caducados"},
+      "welcome": {
+        "granted": "Créditos de bienvenida concedidos",
+        "expired": "Créditos de bienvenida caducados"
+      },
       "purchase": "Compra de Credits",
       "generation": {
         "reserved": "Generación reservada",
@@ -1586,7 +1589,9 @@
     "retentionPolicy": "Las nuevas creaciones en la nube se guardan 30 días. Descarga lo que quieras conservar.",
     "retentionDays": "{days, plural, =0 {Caduca hoy} one {Queda # día} other {Quedan # días}}",
     "retentionExpired": "Caducado — archivo en la nube eliminado",
-    "retentionExpiredBody": "Esta creación superó los 30 días de almacenamiento. El archivo en la nube ya no está disponible; las copias descargadas en tu dispositivo no se ven afectadas."
+    "retentionExpiredBody": "Esta creación superó los 30 días de almacenamiento. El archivo en la nube ya no está disponible; las copias descargadas en tu dispositivo no se ven afectadas.",
+    "cloudLoadMore": "Cargar más creaciones",
+    "cloudLoadedCount": "{count} creaciones cargadas"
   },
   "about": {
     "eyebrow": "Acerca de",

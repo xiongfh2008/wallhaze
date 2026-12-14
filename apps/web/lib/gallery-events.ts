@@ -58,10 +58,10 @@ function entry() {
     const source = socialSource(search, document.referrer);
     const params = new URLSearchParams(search);
     const campaign = params.get("utm_campaign");
-    const art = pathname.match(/\/wallpapers\/([a-z0-9-]{1,80})\/?$/)?.[1];
+    const art = pathname.match(/\/(?:wallpapers|live-wallpapers)\/([a-z0-9-]{1,80})\/?$/)?.[1];
     attribution = !source ? (fromChatGPT(search, document.referrer) ? { source: "chatgpt" } : {}) : {
       source,
-      ...(campaign && /^phone_wallpapers_w[0-9]{2}$/.test(campaign) ? { campaign } : {}),
+      ...(campaign && /^(?:phone|desktop|tablet|live)_wallpapers_w[0-9]{2}$/.test(campaign) ? { campaign } : {}),
       ...(art && params.get("utm_content") === art ? { campaign_content: art } : {}),
     };
   }

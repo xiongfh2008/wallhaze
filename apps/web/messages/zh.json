@@ -1480,7 +1480,10 @@
     "balanceValue": "{credits, number} 积分",
     "packageCredits": "{credits, number} 积分",
     "reason": {
-      "welcome": {"granted": "发放体验积分", "expired": "体验积分到期"},
+      "welcome": {
+        "granted": "发放体验积分",
+        "expired": "体验积分到期"
+      },
       "purchase": "购买积分",
       "generation": {
         "reserved": "生成预占",
@@ -1586,7 +1589,9 @@
     "retentionPolicy": "新生成的云端作品默认保存 30 天，请及时下载需要保留的作品。",
     "retentionDays": "{days, plural, =0 {今天到期} other {剩余 # 天}}",
     "retentionExpired": "已过期 — 云端文件已清理",
-    "retentionExpiredBody": "该作品已超过 30 天云端保存期，云端文件不再可用；已下载到本地的文件不受影响。"
+    "retentionExpiredBody": "该作品已超过 30 天云端保存期，云端文件不再可用；已下载到本地的文件不受影响。",
+    "cloudLoadMore": "加载更多创作",
+    "cloudLoadedCount": "已加载 {count} 件作品"
   },
   "about": {
     "eyebrow": "关于",

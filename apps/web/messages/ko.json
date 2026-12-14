@@ -1480,7 +1480,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
-      "welcome": {"granted": "체험 크레딧 지급", "expired": "체험 크레딧 만료"},
+      "welcome": {
+        "granted": "체험 크레딧 지급",
+        "expired": "체험 크레딧 만료"
+      },
       "purchase": "Credits 구매",
       "generation": {
         "reserved": "생성 예약",
@@ -1586,7 +1589,9 @@
     "retentionPolicy": "새로 생성된 클라우드 작품은 30일 동안 보관됩니다. 보관할 작품은 미리 다운로드하세요.",
     "retentionDays": "{days, plural, =0 {오늘 만료} other {#일 남음}}",
     "retentionExpired": "만료됨 — 클라우드 파일 삭제됨",
-    "retentionExpiredBody": "이 작품은 30일 보관 기간이 지났습니다. 클라우드 파일은 더 이상 제공되지 않으며, 기기에 다운로드한 사본은 영향을 받지 않습니다."
+    "retentionExpiredBody": "이 작품은 30일 보관 기간이 지났습니다. 클라우드 파일은 더 이상 제공되지 않으며, 기기에 다운로드한 사본은 영향을 받지 않습니다.",
+    "cloudLoadMore": "작품 더 불러오기",
+    "cloudLoadedCount": "작품 {count}개 불러옴"
   },
   "about": {
     "eyebrow": "소개",

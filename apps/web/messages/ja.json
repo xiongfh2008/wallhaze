@@ -1480,7 +1480,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
-      "welcome": {"granted": "ウェルカムクレジット付与", "expired": "ウェルカムクレジット失効"},
+      "welcome": {
+        "granted": "ウェルカムクレジット付与",
+        "expired": "ウェルカムクレジット失効"
+      },
       "purchase": "Credits 購入",
       "generation": {
         "reserved": "生成の予約",
@@ -1586,7 +1589,9 @@
     "retentionPolicy": "新しく生成されたクラウド作品は30日間保存されます。残したい作品は早めにダウンロードしてください。",
     "retentionDays": "{days, plural, =0 {本日終了} other {残り # 日}}",
     "retentionExpired": "期限切れ — クラウドファイルは削除済み",
-    "retentionExpiredBody": "この作品は30日間の保存期間を過ぎました。クラウドファイルは利用できません。端末にダウンロード済みのコピーは影響を受けません。"
+    "retentionExpiredBody": "この作品は30日間の保存期間を過ぎました。クラウドファイルは利用できません。端末にダウンロード済みのコピーは影響を受けません。",
+    "cloudLoadMore": "作品をさらに読み込む",
+    "cloudLoadedCount": "{count} 件の作品を読み込み済み"
   },
   "about": {
     "eyebrow": "About",
