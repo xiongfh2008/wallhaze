@@ -30,6 +30,11 @@ it("reports settled ledger events by their own date, not current order status or
     {provider:"waffo",currency:"EUR",purchaseCount:1,grossMinor:600,refundCount:0,refundedMinor:0,netCollectedMinor:600},
     {provider:"waffo",currency:"USD",purchaseCount:1,grossMinor:1000,refundCount:1,refundedMinor:500,netCollectedMinor:500}
   ]);
+  expect(r.dailyPayments).toEqual([
+    {day:"2026-01-02",currency:"USD",purchaseCount:1,grossMinor:1000,refundCount:0,refundedMinor:0,netCollectedMinor:1000},
+    {day:"2026-01-03",currency:"EUR",purchaseCount:1,grossMinor:600,refundCount:0,refundedMinor:0,netCollectedMinor:600},
+    {day:"2026-01-04",currency:"USD",purchaseCount:0,grossMinor:0,refundCount:1,refundedMinor:500,netCollectedMinor:-500}
+  ]);
   expect(r.paymentQuality).toMatchObject({unmatchedLedgerEvents:1,excludedMockEvents:1});
   expect(r.feeScenario).toMatchObject({estimatedFeeMinor:89,netCollectedLessEstimatedFeesMinor:411});
   expect(r.actualProfitMinor).toBeNull();

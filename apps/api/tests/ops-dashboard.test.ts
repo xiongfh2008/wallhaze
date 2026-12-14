@@ -27,12 +27,14 @@ it("fails closed for malformed allowlists",()=>{
 });
 it("does not register routes by default",async()=>{
   const a=await boot("0",admin.id);
-  expect((await a.inject({url:"/ops/dashboard",headers:cookie(admin.token)})).statusCode).toBe(404);
+  for(const url of ["/ops/dashboard","/ops/report.json"]) expect((await a.inject({url,headers:cookie(admin.token)})).statusCode).toBe(404);
 });
 it("requires an authenticated allowlisted user for both HTML and JSON",async()=>{
   const a=await boot("1",admin.id);
   for(const url of ["/ops/dashboard","/ops/report.json"]){
-    expect((await a.inject({url})).statusCode).toBe(401);
+    const anonymous=await a.inject({url});
+    expect(anonymous.statusCode).toBe(401);
+    expect(anonymous.headers["cache-control"]).toContain("no-store");
     const denied=await a.inject({url,headers:cookie(normal.token)});
     expect(denied.statusCode).toBe(403);
     expect(denied.headers["cache-control"]).toContain("no-store");

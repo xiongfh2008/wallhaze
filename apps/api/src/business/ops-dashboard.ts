@@ -29,7 +29,8 @@ function queryOptions(raw:unknown):{period:ReportPeriod;fee?:FeeScenario}{
     return {period,fee:validateFeeScenario({basisPoints:Number(b),fixedMinor:Number(f)})};
   }catch{throw new AppError("VALIDATION_ERROR","Invalid dates or fee scenario. Use UTC dates, end exclusive, up to 366 days.");}
 }
-const esc=(value:unknown)=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!));
+const HTML_ESCAPES:Record<string,string>={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+const esc=(value:unknown)=>String(value??"").replace(/[&<>"']/g,c=>HTML_ESCAPES[c]);
 const n=(value:number)=>value.toLocaleString("zh-CN");
 const money=(value:number,currency:string)=>currency==="USD"?"USD "+(value/100).toFixed(2):currency+" "+n(value)+" (最小货币单位)";
 const micros=(value:number)=>"USD "+(value/1000000).toFixed(6);
