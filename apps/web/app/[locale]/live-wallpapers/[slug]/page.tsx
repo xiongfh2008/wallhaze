@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { videoStructuredData } from "@/lib/video-seo";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { getPublicLiveWallpaper, liveGroup, publicLiveWallpapers } from "@/lib/public-live-wallpapers";
 import Header from "@/components/Header";
@@ -34,6 +35,7 @@ export default async function LiveWallpaperDetail({ params }: Props) {
   return <div className="relative flex-1 overflow-x-clip">
     <Header />
     <main data-page="live-detail" className="mx-auto max-w-5xl px-6 pb-24 pt-28">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(videoStructuredData(item,locale,{name:t("detailTitle",{name:t(slug)}),description:t("detailDescription",{name:t(slug),width:item.width,height:item.height})})).replace(/</g,"\\u003c")}} />
       <LiveGalleryTelemetry detailId={item.id} />
       <Link href="/live-wallpapers" className="text-sm text-violet-300 hover:underline">{t("title")}</Link>
       <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{t("detailTitle",{name:t(slug)})}</h1>

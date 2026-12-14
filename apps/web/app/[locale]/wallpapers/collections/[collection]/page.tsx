@@ -208,6 +208,7 @@ export default async function WallpaperCollectionPage({
             {t("termsLink")}
           </Link>
         </p>
+        {(collection.device || collection.exactSize) && <p className="mt-3 text-sm text-zinc-300">{t("sizeHelp")} <Link href="/wallpaper-size" className="text-violet-300 underline">{t("sizeGuideLink")}</Link>{" · "}<Link href="/wallpaper-resizer" className="text-violet-300 underline">{t("resize")}</Link></p>}
         {examples.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {examples.map((item) => (

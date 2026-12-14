@@ -2154,6 +2154,20 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "tablet": {
+      "title": "Fonds gratuits pour tablette",
+      "metaTitle": "Fonds d’écran gratuits pour iPad et tablettes Android",
+      "intro": "Découvrez les originaux gratuits au format tablette. Vérifiez leurs dimensions et prévisualisez le rendu avant le téléchargement.",
+      "metaDescription": "Découvrez les originaux gratuits au format tablette. Vérifiez leurs dimensions et prévisualisez le rendu avant le téléchargement."
+    },
+    "1920x1080": {
+      "title": "Fonds d’écran 1920 × 1080",
+      "metaTitle": "Fonds d’écran Full HD 1920 × 1080 gratuits pour PC",
+      "intro": "Téléchargez des fonds horizontaux originaux. Chaque image de cette collection mesure exactement 1920 × 1080 pixels.",
+      "metaDescription": "Téléchargez des fonds horizontaux originaux. Chaque image de cette collection mesure exactement 1920 × 1080 pixels."
+    },
+    "sizeHelp": "Besoin d’une autre taille ? L’original reste intact ; utilisez l’outil gratuit pour exporter une copie adaptée.",
+    "sizeGuideLink": "Guide des tailles",
     "nature": {
       "title": "Fonds d’écran nature",
       "metaTitle": "Fonds d’écran nature gratuits pour mobile et PC",

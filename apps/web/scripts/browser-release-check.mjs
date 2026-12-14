@@ -55,6 +55,8 @@ try {
       ["/live-wallpapers", messages.liveGallery.title],
       ["/wallpapers/collections/nature", messages.collections.nature.title],
       ["/wallpapers/collections/dark", messages.collections.dark.title],
+      ["/wallpapers/collections/tablet", messages.collections.tablet.title],
+      ["/wallpapers/collections/1920x1080", messages.collections["1920x1080"].title],
     ]) {
       step = locale + path;
       await open(prefix + path);
@@ -209,6 +211,13 @@ try {
     }
   }
   console.log("PASS seven-language detail and guide metadata");
+  step="video SEO raw HTML and XML";
+  const xml=await context.request.get(base+"/video-sitemap.xml");
+  assert.equal(xml.status(),200);assert.match(xml.headers()["content-type"],/xml/);
+  const body=await xml.text();assert.equal((body.match(/<video:video>/g)||[]).length,42);assert.ok(body.includes("https://wallhaze.com/zh/live-wallpapers/haunted-manor"));
+  const html=await context.request.get(base+"/zh/live-wallpapers/haunted-manor");
+  assert.equal(html.status(),200);const raw=await html.text();assert.ok(raw.includes("VideoObject")&&raw.includes("https://wallhaze.com/videos/live-demos/haunted-manor.mp4"));
+  console.log("PASS raw video sitemap and structured data");
 } catch (error) {
   console.error("FAIL", step, error);
   await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});

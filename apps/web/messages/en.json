@@ -2154,6 +2154,20 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "tablet": {
+      "title": "Free Tablet Wallpapers",
+      "metaTitle": "Free Tablet Wallpapers for iPad & Android Tablets",
+      "intro": "Browse free tablet-format originals. Check the image dimensions and preview the fit before downloading.",
+      "metaDescription": "Browse free tablet-format originals. Check the image dimensions and preview the fit before downloading."
+    },
+    "1920x1080": {
+      "title": "1920 × 1080 Wallpapers",
+      "metaTitle": "Free 1920 × 1080 Full HD Desktop Wallpapers",
+      "intro": "Download original 1920 × 1080 landscape wallpapers. Every image in this collection has exactly these pixel dimensions.",
+      "metaDescription": "Download original 1920 × 1080 landscape wallpapers. Every image in this collection has exactly these pixel dimensions."
+    },
+    "sizeHelp": "Need a different screen size? The original image stays unchanged; use the free resizer to export a fitted copy.",
+    "sizeGuideLink": "Wallpaper size guide",
     "nature": {
       "title": "Nature Wallpapers",
       "metaTitle": "Free Nature Wallpapers for Phone & Desktop",

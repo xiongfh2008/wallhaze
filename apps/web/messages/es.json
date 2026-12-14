@@ -2154,6 +2154,20 @@
     "recommendationReset": "Se restauraron los ajustes recomendados."
   },
   "collections": {
+    "tablet": {
+      "title": "Fondos gratis para tablet",
+      "metaTitle": "Fondos gratis para iPad y tabletas Android",
+      "intro": "Explora originales gratuitos para tabletas. Comprueba las dimensiones reales y la vista previa antes de descargar.",
+      "metaDescription": "Explora originales gratuitos para tabletas. Comprueba las dimensiones reales y la vista previa antes de descargar."
+    },
+    "1920x1080": {
+      "title": "Fondos 1920 × 1080",
+      "metaTitle": "Fondos Full HD 1920 × 1080 gratis para escritorio",
+      "intro": "Descarga fondos horizontales originales. Todas las imágenes de esta colección tienen exactamente 1920 × 1080 píxeles.",
+      "metaDescription": "Descarga fondos horizontales originales. Todas las imágenes de esta colección tienen exactamente 1920 × 1080 píxeles."
+    },
+    "sizeHelp": "¿Necesitas otro tamaño? El original no cambia; usa el redimensionador gratuito para guardar una copia ajustada.",
+    "sizeGuideLink": "Guía de tamaños",
     "nature": {
       "title": "Fondos de naturaleza",
       "metaTitle": "Fondos de naturaleza gratis para móvil y PC",

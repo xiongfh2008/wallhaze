@@ -2154,6 +2154,20 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "tablet": {
+      "title": "Kostenlose Tablet-Wallpaper",
+      "metaTitle": "Kostenlose Wallpaper für iPad und Android-Tablets",
+      "intro": "Entdecke kostenlose Originale im Tablet-Format. Prüfe Bildmaße und Vorschau vor dem Download.",
+      "metaDescription": "Entdecke kostenlose Originale im Tablet-Format. Prüfe Bildmaße und Vorschau vor dem Download."
+    },
+    "1920x1080": {
+      "title": "1920 × 1080 Wallpaper",
+      "metaTitle": "Kostenlose Full-HD-Wallpaper 1920 × 1080 für PC",
+      "intro": "Lade originale Querformat-Wallpaper herunter. Jedes Bild dieser Sammlung hat exakt 1920 × 1080 Pixel.",
+      "metaDescription": "Lade originale Querformat-Wallpaper herunter. Jedes Bild dieser Sammlung hat exakt 1920 × 1080 Pixel."
+    },
+    "sizeHelp": "Andere Bildschirmgröße? Das Original bleibt unverändert; exportiere eine passende Kopie mit dem kostenlosen Größenwerkzeug.",
+    "sizeGuideLink": "Wallpaper-Größenratgeber",
     "nature": {
       "title": "Natur-Wallpaper",
       "metaTitle": "Kostenlose Natur-Wallpaper für Handy und PC",

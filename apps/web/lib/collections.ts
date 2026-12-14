@@ -12,6 +12,8 @@ export interface WallpaperCollection {
   slug: string;
   coverId?: string;
   device?: DeviceCategory;
+  /** Exact original file dimensions; no resize or inferred resolution. */
+  exactSize?: {width:number;height:number};
   /** Style ids whose cleared artwork belongs to this collection. */
   styleIds?: readonly StyleId[];
   relatedIds?: readonly string[];
@@ -22,6 +24,8 @@ export interface WallpaperCollection {
 const candidates: readonly WallpaperCollection[] = [
   { slug: "phone", device: "phone" },
   { slug: "desktop", device: "desktop" },
+  { slug: "tablet", device: "tablet" },
+  { slug: "1920x1080", exactSize: {width:1920,height:1080} },
   {
     slug: "nature", coverId: "forest-rays",
     styleIds: ["nature", "mountain-lake", "deep-ocean", "aurora-nights", "macro-nature"],
@@ -64,6 +68,7 @@ export function getCollection(slug: string): WallpaperCollection | null {
 
 function matches(collection: WallpaperCollection, wallpaper: PresetWallpaper) {
   if (!wallpaper.canPubliclyDisplay || !wallpaper.canOfferDownload || !wallpaper.image) return false;
+  if (collection.exactSize) return wallpaper.width===collection.exactSize.width && wallpaper.height===collection.exactSize.height;
   if (collection.device) return wallpaper.nativeDevices.includes(collection.device);
   if (collection.relatedIds?.includes(wallpaper.id)) return true;
   if (collection.styleIds?.includes(wallpaper.styleId)) return true;

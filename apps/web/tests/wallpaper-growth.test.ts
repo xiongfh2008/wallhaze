@@ -66,3 +66,14 @@ describe("curated search landing pages",()=>{
     }
   });
 });
+
+it("publishes only native tablet and exact 1920x1080 originals",()=>{
+ for(const slug of ["tablet","1920x1080"]){
+  const collection=getCollection(slug);expect(collection,slug).not.toBeNull();
+  const works=getCollectionWallpapers(collection!);expect(works.length).toBeGreaterThanOrEqual(8);
+  for(const w of works){expect(w.canOfferDownload&&w.canPubliclyDisplay&&!!w.image).toBe(true);
+   if(slug==="tablet")expect(w.nativeDevices).toContain("tablet");
+   else expect([w.width,w.height]).toEqual([1920,1080]);
+  }
+ }
+});
