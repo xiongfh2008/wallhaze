@@ -35,6 +35,9 @@ export const envSchema = z.object({
    */
   /** Opt-in welcome pilot for new verified Google signups only. All four settings plus cost caps are required. */
   WELCOME_CREDITS_ENABLED: z.string().optional(),
+  /** Private read-only dashboard, enabled only with an explicit immutable user-ID allowlist. */
+  OPS_DASHBOARD_ENABLED: z.string().optional(),
+  OPS_DASHBOARD_USER_IDS: z.string().optional(),
   WELCOME_CREDITS_AMOUNT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
   WELCOME_CREDITS_DAILY_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
   WELCOME_CREDITS_TOTAL_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),

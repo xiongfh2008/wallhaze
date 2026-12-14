@@ -49,6 +49,20 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
     const grossMinor=integer(row.gross),refundedMinor=integer(row.refunded);
     return {provider:String(row.provider),currency:String(row.currency),purchaseCount:integer(row.purchases),grossMinor,refundCount:integer(row.refunds),refundedMinor,netCollectedMinor:grossMinor-refundedMinor};
   });
+  const dailyPayments=(await db.query(`WITH events AS (
+    SELECT (l.created_at AT TIME ZONE 'UTC')::date::text AS day,l.reason,o.currency,o.amount_minor
+    FROM credit_ledger l JOIN payment_orders o ON o.user_id=l.user_id AND l.idempotency_key=(CASE WHEN l.reason='purchase' THEN 'order:' ELSE 'refund:' END)||o.id
+    WHERE l.reason IN ('purchase','refund') AND l.amount=o.credits AND o.provider='waffo'
+      AND l.created_at >= ($1::date::timestamp AT TIME ZONE 'UTC') AND l.created_at < ($2::date::timestamp AT TIME ZONE 'UTC')
+  )
+  SELECT day,currency,COUNT(*) FILTER(WHERE reason='purchase') AS purchases,
+    COALESCE(SUM(amount_minor) FILTER(WHERE reason='purchase'),0) AS gross,
+    COUNT(*) FILTER(WHERE reason='refund') AS refunds,
+    COALESCE(SUM(amount_minor) FILTER(WHERE reason='refund'),0) AS refunded
+  FROM events GROUP BY day,currency ORDER BY day,currency`,params)).rows.map(row=>{
+    const grossMinor=integer(row.gross),refundedMinor=integer(row.refunded);
+    return {day:String(row.day),currency:String(row.currency),purchaseCount:integer(row.purchases),grossMinor,refundCount:integer(row.refunds),refundedMinor,netCollectedMinor:grossMinor-refundedMinor};
+  });
   const paymentQuality=(await db.query(`WITH events AS (${paymentEvents})
     SELECT COUNT(*) FILTER(WHERE order_id IS NULL OR amount<>credits) AS unmatched,
       COUNT(*) FILTER(WHERE order_id IS NOT NULL AND provider='mock') AS excluded_mock,
@@ -91,7 +105,7 @@ export async function businessReport(db:Sql,period:ReportPeriod,fee?:FeeScenario
   }
   return {
     period:{...period,endExclusive:true,timezone:"UTC"},
-    payments, paymentQuality:{unmatchedLedgerEvents:integer(paymentQuality.unmatched),excludedMockEvents:integer(paymentQuality.excluded_mock),excludedOtherProviderEvents:integer(paymentQuality.excluded_other),outstandingManualReviewEventsAllTime:integer(review.count)},
+    payments, dailyPayments, paymentQuality:{unmatchedLedgerEvents:integer(paymentQuality.unmatched),excludedMockEvents:integer(paymentQuality.excluded_mock),excludedOtherProviderEvents:integer(paymentQuality.excluded_other),outstandingManualReviewEventsAllTime:integer(review.count)},
     jobsCreated:jobs, capturedGenerations:captures,
     aiCosts:{currency:"USD",successfulCostBoundMicros,recordedBudgetSpentMicros,recordedBudgetReservedMicros:integer(budget.reserved),actualProviderInvoiceMicros:null},
     welcomeCredits:{accounts:integer(promo.accounts),issued:integer(promo.issued),expired:integer(expired.expired),captured:captures.reduce((sum,row)=>sum+row.welcomeCredits,0)},

@@ -128,4 +128,4 @@ jobs:
           cache-dependency-path: apps/api/package-lock.json
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test -- tests/welcome-credits.test.ts tests/auth-business.test.ts tests/wallet.test.ts tests/oauth-routes.test.ts tests/business-report.test.ts
+      - run: npm test -- tests/welcome-credits.test.ts tests/auth-business.test.ts tests/wallet.test.ts tests/oauth-routes.test.ts tests/business-report.test.ts tests/ops-dashboard.test.ts
