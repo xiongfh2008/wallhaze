@@ -1393,6 +1393,8 @@
     "googleLinkChecking": "正在检查 Google 绑定状态…"
   },
   "wallet": {
+    "resumeStudio": "返回继续创作",
+    "resumeStudioNote": "恢复本标签页两小时内保存的文字和受支持的设备设置。上传图片与自定义尺寸需重新选择。请核实积分余额并自行确认生成。",
     "eyebrow": "Credits",
     "title": "Credits 中心",
     "subtitle": "AI 壁纸生成共用同一个余额——在此购买 Credits，在工作室中使用。",

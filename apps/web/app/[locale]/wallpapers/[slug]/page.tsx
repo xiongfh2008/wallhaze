@@ -21,7 +21,7 @@ import Header from "@/components/Header";
 import { thumbnailUrl } from "@/lib/images";
 import SharePage from "@/components/SharePage";
 import WallpaperDownloadButton from "@/components/WallpaperDownloadButton";
-import { CREATE_SIMILAR_VARIANTS } from "@/lib/wallpapers";
+import { CREATE_SIMILAR_VARIANTS, GENERIC_REFERENCE_VARIANT, publicGalleryReference } from "@/lib/wallpapers";
 import { buildCreateSimilarHref } from "@/lib/studio/restore";
 import { ASPECT_RATIOS } from "@/lib/sizes";
 import { WallpaperLinkCard } from "@/components/FeaturedWallpapers";
@@ -30,6 +30,7 @@ import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
 import { formatAspectRatio } from "@/lib/media";
 import WallpaperSizeLinks from "@/components/WallpaperSizeLinks";
+import DeviceCreationLinks from "@/components/DeviceCreationLinks";
 import { wallpaperSeo } from "@/lib/wallpaper-seo";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
@@ -212,7 +213,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
     }
     return best;
   };
-  const variants = CREATE_SIMILAR_VARIANTS[wallpaper.id];
+  const variants = CREATE_SIMILAR_VARIANTS[wallpaper.id] ?? (publicGalleryReference(wallpaper.id) ? [GENERIC_REFERENCE_VARIANT] : undefined);
   const buildVariantHref = (variantId: string) =>
     wallpaper.image
       ? buildCreateSimilarHref({
@@ -563,6 +564,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                 </Link>
               )}
             </div>
+            {wallpaper.canOfferDownload && wallpaper.image && <DeviceCreationLinks artwork={wallpaper.id} />}
             {wallpaper.canOfferDownload && variants && variants.length > 1 && wallpaper.image ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">

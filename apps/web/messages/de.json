@@ -1393,6 +1393,8 @@
     "googleLinkChecking": "Google-Verbindung wird geprüft…"
   },
   "wallet": {
+    "resumeStudio": "Zurück zur Erstellung",
+    "resumeStudioNote": "Stellt Text und unterstützte Geräteeinstellungen aus diesem Tab für bis zu zwei Stunden wieder her. Uploads und benutzerdefinierte Größen erneut auswählen. Prüfe dein Guthaben und bestätige die Generierung selbst.",
     "eyebrow": "Credits",
     "title": "Credit-Center",
     "subtitle": "Ein Guthaben für die KI-Wallpaper-Erzeugung — kaufe Credits hier und nutze sie im Studio.",

@@ -1393,6 +1393,8 @@
     "googleLinkChecking": "Checking Google connection…"
   },
   "wallet": {
+    "resumeStudio": "Return to your creation",
+    "resumeStudioNote": "Restores text and supported device settings from this tab for up to two hours. Uploads and custom sizes must be selected again. Check your balance and confirm generation yourself.",
     "eyebrow": "Credits",
     "title": "Credits center",
     "subtitle": "One balance for AI wallpaper generation — buy Credits here, then spend them in the Studio.",

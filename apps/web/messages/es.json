@@ -1393,6 +1393,8 @@
     "googleLinkChecking": "Comprobando la conexión con Google…"
   },
   "wallet": {
+    "resumeStudio": "Volver a tu creación",
+    "resumeStudioNote": "Restaura texto y ajustes compatibles guardados en esta pestaña durante dos horas. Vuelve a elegir archivos y tamaños personalizados. Comprueba tu saldo y confirma la generación.",
     "eyebrow": "Créditos",
     "title": "Centro de créditos",
     "subtitle": "Un saldo para la generación de fondos con IA — compra créditos aquí y úsalos en el Studio.",

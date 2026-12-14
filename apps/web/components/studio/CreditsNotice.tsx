@@ -34,6 +34,7 @@ interface CreditsNoticeProps {
    * real paid reservation.
    */
   mock?: boolean;
+  onTopUp?: () => void;
 }
 
 /**
@@ -49,6 +50,7 @@ export default function CreditsNotice({
   balance,
   className = "",
   mock = false,
+  onTopUp,
 }: CreditsNoticeProps) {
   const t = useTranslations("credits");
 
@@ -113,6 +115,8 @@ export default function CreditsNotice({
         {action ? (
           <Link
             href={action.href}
+            prefetch={false}
+            onClick={state === "insufficient" ? onTopUp : undefined}
             className="mt-1.5 inline-block text-xs font-medium text-violet-300 underline-offset-4 hover:underline"
           >
             {action.label}
