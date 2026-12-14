@@ -70,8 +70,17 @@ try {
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   const hex = page.locator('main input[type="text"][maxlength="7"]').first();
   const pngButton = page.getByRole("button", { name: "Download PNG", exact: true });
-  await hex.fill("bad");
-  assert.equal(await hex.getAttribute("aria-invalid"), "true");
+  // A server-rendered input may be visible before the React handlers hydrate.
+  // Prove a controlled state update, with bounded retries, rather than reading
+  // the SSR attribute immediately after an input event.
+  let invalid = false;
+  for (let attempt = 0; attempt < 3 && !invalid; attempt++) {
+    await hex.fill("#123456");
+    await hex.fill("bad");
+    invalid = await page.waitForFunction(() => document.querySelector('main input[type="text"][maxlength="7"]')?.getAttribute("aria-invalid") === "true", null, { timeout: 3000 }).then(() => true, () => false);
+  }
+  assert.equal(invalid, true, "invalid HEX must update the controlled field");
+  await page.waitForFunction(() => [...document.querySelectorAll("main button")].some(b => b.textContent?.trim() === "Download PNG" && b.disabled));
   assert.equal(await pngButton.isDisabled(), true);
   await hex.fill("#123456");
   await page.locator('main input[type="number"]').nth(0).fill("128");
