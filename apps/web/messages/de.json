@@ -125,7 +125,7 @@
     "cardViewAria": "{title} ansehen",
     "cardFavoriteAria": "{title} zu Favoriten hinzufügen",
     "cardUnfavoriteAria": "{title} aus Favoriten entfernen",
-    "downloadSaved": "„{title}“ wurde in deinen Downloads gespeichert.",
+    "downloadSaved": "Download von „{title}“ gestartet.",
     "mediaTabsAria": "Galerie-Medientyp",
     "staticTab": "Statische Wallpaper",
     "liveTab": "Live-Wallpaper",
@@ -212,13 +212,14 @@
     "reviewOnly": "Rechteprüfung läuft",
     "liveDemoAiNote": "WallHaze-Plattformdemos — originale KI-generierte Live-Wallpaper, keine nutzergenerierten Ergebnisse · stumm · loopend · kostenlos",
     "liveDemoDesktopNote": "Aktuelle Demos im Desktop-Format (16:9); sie laufen auf jedem Gerät.",
-    "liveDemoCta": "Im Studio erstellen"
+    "liveDemoCta": "Im Studio erstellen",
+    "resize": "Größe und Vorschau"
   },
   "detail": {
     "backToGallery": "Zurück zur Galerie",
     "download": "Herunterladen",
     "downloading": "Wird heruntergeladen…",
-    "downloadSaved": "„{title}“ wurde in deinen Downloads gespeichert.",
+    "downloadSaved": "Download von „{title}“ gestartet.",
     "styleLabel": "Stil",
     "familyLabel": "Kategorie",
     "categoryFallback": "Hintergrundbild",
@@ -245,7 +246,12 @@
     "createSimilarVariants": "Weitere Stilrichtungen:",
     "original": "Original herunterladen",
     "similarWithCredits": "Ähnliches Bild erstellen · Credits nötig",
-    "styleWithCredits": "Diesen Stil verwenden · Credits nötig"
+    "styleWithCredits": "Diesen Stil verwenden · Credits nötig",
+    "moreFree": "Weitere kostenlose Hintergrundbilder",
+    "price": "KI-Bild erstellen · {count} Credits pro Bild",
+    "seePricing": "Preise für KI-Bilder ansehen",
+    "aiOriginal": "KI-generiertes Bild. Es wird kein Urheberrecht beansprucht.",
+    "resize": "Größe und Vorschau"
   },
   "generator": {
     "homeEyebrow": "KI-Generator",
@@ -544,7 +550,11 @@
     "submitWallpaper": "Wallpaper einreichen",
     "pricing": "Preise",
     "acceptableUse": "Akzeptable Nutzung",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "resizer": "Hintergrundbild anpassen",
+    "analytics": "Analysen mit Microsoft Clarity erlauben",
+    "analyticsHint": "Optionale Cookies und Sitzungswiedergaben helfen uns, Besuche und Downloads zu verstehen. Beim Abschalten werden offene WallHaze-Seiten neu geladen.",
+    "analyticsError": "Auswahl konnte nicht gespeichert werden. Prüfe die Speichereinstellungen im Browser."
   },
   "ui": {
     "dismiss": "Schließen",
@@ -1517,7 +1527,7 @@
     "eyebrow": "Rechtliches",
     "title": "Datenschutzerklärung",
     "intro": "Diese Erklärung erläutert, welche personenbezogenen Daten WallHaze verarbeitet, wenn Sie wallhaze.com besuchen oder seine Dienste nutzen, warum dies geschieht und welche Auswahl Sie haben.",
-    "updated": "Zuletzt aktualisiert: 11. November 2026",
+    "updated": "Zuletzt aktualisiert am 14. Dezember 2026",
     "introTitle": "1. Einleitung",
     "introBody": "WallHaze („WallHaze“, „wir“, „uns“) betreibt die Website wallhaze.com und ihre API unter api.wallhaze.com — eine Wallpaper-Galerie, eine Community-Galerie mit Einreichungen von Creators und ein AI Studio zur Generierung von Wallpapers. Diese Erklärung gilt für die WallHaze-Website und ihre Dienste. Sie betrifft Besucher, registrierte Nutzer und alle, die uns kontaktieren oder per E-Mail ein Wallpaper einreichen.",
     "collectTitle": "2. Welche Informationen wir erheben",
@@ -1527,7 +1537,7 @@
       "Generierte Inhalte: Wenn Sie die KI-Wallpaper-Generierung nutzen, speichern wir Ihren Prompt, die von Ihnen gewählten Stil- und Geräteeinstellungen sowie das generierte Bild oder Video in Ihrem Konto. Ihr lokaler Generierungsverlauf (bis zu 20 Einträge) und Ihre Favoriten bleiben im lokalen Speicher Ihres Browsers und werden nie an einen Server gesendet.",
       "Credits und Bestellungen: Wenn Sie die Credit-Wallet nutzen, bewahren wir Ihr Guthaben, Ihre Credit-Transaktionen und, soweit Aufladungsbestellungen vorliegen, jede Bestellung mit ihrem Zahlungsstatus auf.",
       "Community-Einreichungen: Wenn Sie ein Wallpaper per E-Mail einreichen, erhalten wir Ihre E-Mail-Adresse, Ihre Nachricht und die von Ihnen gesendeten Dateien oder Links. Veröffentlichte Werke zeigen den von Ihnen angegebenen Autorennamen und Links.",
-      "Sicherheitsdaten: Fehlgeschlagene Anmeldeversuche werden über einen Eintrag gedrosselt, der die versuchte E-Mail-Adresse mit der IP-Adresse kombiniert; der Eintrag wird innerhalb von 24 Stunden gelöscht. WallHaze setzt keine Analyse- oder Werbe-Tracker von Drittanbietern ein.",
+      "Sicherheitsdaten: Fehlgeschlagene Anmeldeversuche werden über einen Eintrag gedrosselt, der die versuchte E-Mail-Adresse mit der IP-Adresse kombiniert; der Eintrag wird innerhalb von 24 Stunden gelöscht.",
       "Ihre Nachrichten: Wenn Sie uns schreiben — etwa um ein Werk zu melden oder eine Löschung zu beantragen — verarbeiten wir Ihre Nachricht und E-Mail-Adresse, um sie zu bearbeiten."
     ],
     "googleTitle": "3. Google-Kontoinformationen",
@@ -1539,7 +1549,7 @@
       "Ihre Kontrolle: Sie können den Zugriff von WallHaze jederzeit in den Berechtigungen Ihres Google-Kontos widerrufen und Google in Ihren WallHaze-Kontoeinstellungen trennen. Der Widerruf löscht Ihr WallHaze-Konto nicht für sich genommen — siehe Abschnitt 7."
     ],
     "cookiesTitle": "4. Cookies und Authentifizierung",
-    "cookiesBody": "WallHaze verwendet keine Werbe-, Tracking- oder Analyse-Cookies von Drittanbietern. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung.",
+    "cookiesBody": "Erst mit deiner Zustimmung in der Fußzeile speichern wir diese Auswahl im Browser und aktivieren Microsoft Clarity. Clarity kann Analyse-Cookies und Sitzungswiedergaben für besuchte Seiten, Zugriffsquellen, Klicks und Downloadversuche verwenden. Wir lehnen die Speicherung für Werbung ab. Du kannst deine Zustimmung jederzeit in der Fußzeile widerrufen. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung.",
     "useTitle": "5. Wie wir Informationen verwenden",
     "useBody": "Wir verarbeiten die oben beschriebenen Daten, um:",
     "useItems": [
@@ -1559,7 +1569,8 @@
       "KI-Generierungsdienst (fal.ai) — wenn du eine Generierung anforderst, werden dein Prompt, ein Referenzbild und deine Einstellungen an den KI-Generierungsdienst gesendet, um deine Medien zu erzeugen; die erzeugten Medien kehren zu WallHaze zurück. Die pro Anfrage genutzte konkrete Engine ist interne Konfiguration von WallHaze und nicht Teil deiner Daten.",
       "Ein Zahlungsanbieter (Waffo) — übernimmt den Checkout, wenn Sie Credits kaufen, sofern Zahlungsdienste aktiviert sind.",
       "Ihr E-Mail-Anbieter — Einreichungen, Meldungen und Anfragen erreichen uns per E-Mail.",
-      "Inhaltssicherheitsdienste — Waffo Prompt Sift prüft Prompts, bevor eine Generierung startet, und ein automatisierter NSFW-Klassifikator von fal.ai (imageutils/nsfw) prüft erzeugte Bilder und Videos (Frame-Sampling bei Videos), bevor sie gespeichert oder angezeigt werden. Prüfprotokolle enthalten die Auftrags-ID, die Entscheidung und — sofern gemeldet — eine Verletzungskategorie, nicht den Prompt-Text."
+      "Inhaltssicherheitsdienste — Waffo Prompt Sift prüft Prompts, bevor eine Generierung startet, und ein automatisierter NSFW-Klassifikator von fal.ai (imageutils/nsfw) prüft erzeugte Bilder und Videos (Frame-Sampling bei Videos), bevor sie gespeichert oder angezeigt werden. Prüfprotokolle enthalten die Auftrags-ID, die Entscheidung und — sofern gemeldet — eine Verletzungskategorie, nicht den Prompt-Text.",
+      "Microsoft Clarity stellt nach deiner Zustimmung Nutzungsanalysen und Sitzungswiedergaben bereit."
     ],
     "retentionTitle": "7. Datenspeicherung und Löschung",
     "retentionBody": "Wir bewahren personenbezogene Daten nur so lange auf, wie es für den Zweck ihrer Erhebung erforderlich ist:",
@@ -2042,6 +2053,43 @@
       "phone": "Handy-Hintergründe",
       "tablet": "Tablet-Hintergründe",
       "desktop": "Desktop-Hintergründe"
-    }
+    },
+    "night": {
+      "title": "Hintergrundbilder bei Nacht",
+      "metaTitle": "Kostenlose Nachtbilder für Handy und Desktop",
+      "intro": "Ein See im Mondlicht, der Sternenhimmel oder die Stadt bei Nacht. Finde passende Hintergrundbilder für dein Gerät und lade die Originale ohne Anmeldung kostenlos herunter.",
+      "metaDescription": "Ein See im Mondlicht, der Sternenhimmel oder die Stadt bei Nacht. Finde passende Hintergrundbilder für dein Gerät und lade die Originale ohne Anmeldung kostenlos herunter."
+    },
+    "resize": "Hintergrundbild anpassen"
+  },
+  "sharing": {
+    "share": "Teilen",
+    "copied": "Link kopiert",
+    "manual": "Diesen Link kopieren"
+  },
+  "resizer": {
+    "title": "Hintergrundbild anpassen und Sperrbildschirm testen",
+    "intro": "Schneide Fotos kostenlos auf deine Bildschirmgröße zu und prüfe die Position der Uhr. Deine Fotos bleiben im Browser. Kein Konto und keine Credits erforderlich.",
+    "choose": "Foto auswählen",
+    "original": "Original",
+    "view": "Bild ansehen",
+    "restore": "Zum Hintergrundbild zurück",
+    "width": "Breite",
+    "height": "Höhe",
+    "zoom": "Zoom",
+    "horizontal": "Horizontal",
+    "vertical": "Vertikal",
+    "reset": "Zentrieren und Zoom zurücksetzen",
+    "clock": "Uhr auf dem Sperrbildschirm anzeigen",
+    "upscale": "Bei dieser Größe wird der Ausschnitt vergrößert und kann unschärfer wirken.",
+    "invalidFile": "Wähle eine gültige JPG-, PNG- oder WebP-Datei mit höchstens 20 MB und 40 Megapixeln.",
+    "limits": "Ganze Zahlen von 64 bis 4096 px pro Seite, bis zu 12 Megapixel insgesamt.",
+    "error": "Export fehlgeschlagen. Versuche eine kleinere Größe.",
+    "loading": "Bild wird vorbereitet…",
+    "save": "JPG herunterladen",
+    "started": "Download gestartet.",
+    "preview": "Vorschau des Bildausschnitts",
+    "guideTitle": "So passt das Bild auf deinen Bildschirm",
+    "guide": "Wähle eine Auflösung oder gib Breite und Höhe in Pixeln an. Verschiebe und vergrößere den Ausschnitt, damit die Uhr das Motiv frei lässt. Die Uhr erscheint nur in der Hochformatvorschau. Das JPG enthält nur das zugeschnittene Bild. Transparente Bereiche werden schwarz."
   }
 }

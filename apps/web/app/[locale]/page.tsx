@@ -8,6 +8,8 @@ import CollectionLinks from "@/components/CollectionLinks";
 import CtaSection from "@/components/CtaSection";
 import FeaturedWallpapers from "@/components/FeaturedWallpapers";
 import Footer from "@/components/Footer";
+import SharePage from "@/components/SharePage";
+import { shareImages } from "@/lib/share-metadata";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
@@ -42,12 +44,20 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
+  const cover = shareImages("b2-galaxy-river-mountain");
   return {
     alternates: {
       canonical: absoluteLocaleUrl(locale, HOME_PATH),
       languages: languageAlternates(HOME_PATH),
     },
+    twitter: {
+      card: "summary_large_image",
+      title: t("homeTitle"),
+      description: t("homeDescription"),
+      ...cover,
+    },
     openGraph: {
+      ...cover,
       type: "website",
       locale: OG_LOCALE[locale],
       url: absoluteLocaleUrl(locale, HOME_PATH),
@@ -70,6 +80,8 @@ export default async function Home({
   // Enables static rendering for this request — required per page under
   // cacheComponents so server-side useTranslations stays prerenderable.
   setRequestLocale(locale);
+
+  const t = await getTranslations("meta");
 
   // Site-wide JSON-LD, homepage only: real Organization facts only —
   // no invented address, phone number or legal entity.
@@ -101,7 +113,10 @@ export default async function Home({
       <main>
         <Hero />
         <div className="mx-auto max-w-6xl px-6 py-8">
-          <CollectionLinks showDevices />
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <CollectionLinks showDevices />
+            <SharePage surface="home" title={t("homeTitle")} url={absoluteLocaleUrl(locale, HOME_PATH)} />
+          </div>
         </div>
         <TrendingMarquee />
         <FeaturedWallpapers />

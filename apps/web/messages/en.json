@@ -125,7 +125,7 @@
     "cardViewAria": "View {title}",
     "cardFavoriteAria": "Add {title} to favorites",
     "cardUnfavoriteAria": "Remove {title} from favorites",
-    "downloadSaved": "Saved “{title}” to your downloads.",
+    "downloadSaved": "Download started for “{title}”.",
     "mediaTabsAria": "Gallery media type",
     "staticTab": "Static wallpapers",
     "liveTab": "Live wallpapers",
@@ -212,13 +212,14 @@
     "reviewOnly": "Rights review in progress",
     "liveDemoAiNote": "WallHaze platform demos — original AI-generated live wallpapers, not user-generated results · silent · looping · free to watch",
     "liveDemoDesktopNote": "The current demos are desktop-format (16:9); they play on any device.",
-    "liveDemoCta": "Create yours in the Studio"
+    "liveDemoCta": "Create yours in the Studio",
+    "resize": "Resize & preview"
   },
   "detail": {
     "backToGallery": "Back to Gallery",
     "download": "Download",
     "downloading": "Downloading…",
-    "downloadSaved": "“{title}” saved to your downloads.",
+    "downloadSaved": "Download started for “{title}”.",
     "styleLabel": "Style",
     "familyLabel": "Category",
     "categoryFallback": "Wallpaper",
@@ -245,7 +246,12 @@
     "createSimilarVariants": "More style directions:",
     "original": "Download original",
     "similarWithCredits": "Create a similar wallpaper · Credits required",
-    "styleWithCredits": "Use this style in Studio · Credits required"
+    "styleWithCredits": "Use this style in Studio · Credits required",
+    "moreFree": "More free wallpapers",
+    "price": "Create a new still image with AI · {count} Credits",
+    "seePricing": "See AI creation prices",
+    "aiOriginal": "AI-generated artwork. No copyright claim asserted.",
+    "resize": "Resize & preview"
   },
   "generator": {
     "homeEyebrow": "AI Generator",
@@ -544,7 +550,11 @@
     "submitWallpaper": "Submit a Wallpaper",
     "pricing": "Pricing",
     "acceptableUse": "Acceptable Use",
-    "help": "Help"
+    "help": "Help",
+    "resizer": "Wallpaper resizer",
+    "analytics": "Allow Microsoft Clarity analytics",
+    "analyticsHint": "Optional cookies and session replays help us understand visits and downloads. Turning this off reloads open WallHaze pages.",
+    "analyticsError": "Could not save your choice. Check browser storage settings."
   },
   "ui": {
     "dismiss": "Dismiss",
@@ -1517,7 +1527,7 @@
     "eyebrow": "Legal",
     "title": "Privacy Policy",
     "intro": "This policy explains what personal data WallHaze processes when you visit wallhaze.com or use its services, why, and what choices you have.",
-    "updated": "Last updated: November 11, 2026",
+    "updated": "Last updated December 14, 2026",
     "introTitle": "1. Introduction",
     "introBody": "WallHaze (\"WallHaze\", \"we\", \"us\") operates the website wallhaze.com and its API at api.wallhaze.com — a wallpaper gallery, a community gallery of creator submissions, and an AI Studio for generating wallpapers. This policy applies to the WallHaze website and services. It covers visitors, registered users, and anyone who contacts us or submits a wallpaper by email.",
     "collectTitle": "2. Information We Collect",
@@ -1527,7 +1537,7 @@
       "Generated content: when you use AI wallpaper generation, we store your prompt, the style and device settings you chose, and the generated image or video in your account. Your on-device generation history (up to 20 entries) and your favorites stay in your browser's local storage and are never sent to a server.",
       "Credits and orders: if you use the Credits wallet, we keep your balance, your credit transactions and, where top-up orders exist, each order and its payment status.",
       "Community submissions: if you submit a wallpaper by email, we receive your email address, your message and the files or links you send. Published works show the author name and links you provided.",
-      "Security data: failed sign-in attempts are throttled using a record that combines the attempted email address with the IP address; the record is deleted within 24 hours. WallHaze does not run third-party analytics or advertising trackers.",
+      "Security data: failed sign-in attempts are throttled using a record that combines the attempted email address with the IP address; the record is deleted within 24 hours.",
       "Your messages: if you email us — for example to report a work or request deletion — we process your message and email address to handle it."
     ],
     "googleTitle": "3. Google Account Information",
@@ -1539,7 +1549,7 @@
       "Your control: you can revoke WallHaze's access at any time in your Google account permissions and disconnect Google in your WallHaze account settings. Revoking access does not by itself delete your WallHaze account — see section 7."
     ],
     "cookiesTitle": "4. Cookies and Authentication",
-    "cookiesBody": "WallHaze does not use advertising, tracking or third-party analytics cookies. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference.",
+    "cookiesBody": "If you opt in using the footer, we save that choice in this browser and enable Microsoft Clarity. Clarity may use cookies and session replays to help us understand page visits, referral channels, clicks and download attempts. We request no advertising storage. You can withdraw at any time in the footer. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference.",
     "useTitle": "5. How We Use Information",
     "useBody": "We process the data described above to:",
     "useItems": [
@@ -1559,7 +1569,8 @@
       "AI generation service (fal.ai) — when you request a generation, your prompt, any reference image and your settings are sent to the AI generation service to produce your media; the generated media is returned to WallHaze. The specific engine used per request is WallHaze's internal configuration and is not part of your data.",
       "A payment provider (Waffo) — handles checkout if you buy Credits, where payment services are enabled.",
       "Your email provider — submissions, reports and requests reach us by email.",
-      "Content-safety services — Waffo Prompt Sift reviews prompts before a generation starts, and an automated NSFW classifier (fal.ai imageutils/nsfw) screens generated images and videos (frame sampling for video) before anything is stored or shown. Screening records keep the job id, the decision and — when reported — a violation category, not the prompt text."
+      "Content-safety services — Waffo Prompt Sift reviews prompts before a generation starts, and an automated NSFW classifier (fal.ai imageutils/nsfw) screens generated images and videos (frame sampling for video) before anything is stored or shown. Screening records keep the job id, the decision and — when reported — a violation category, not the prompt text.",
+      "Microsoft Clarity provides optional usage analytics and session replays when you opt in."
     ],
     "retentionTitle": "7. Data Retention and Deletion",
     "retentionBody": "We keep personal data only as long as needed for the purpose it was collected:",
@@ -2042,6 +2053,43 @@
       "phone": "Phone Wallpapers",
       "tablet": "Tablet Wallpapers",
       "desktop": "Desktop Backgrounds"
-    }
+    },
+    "night": {
+      "title": "Night Wallpapers",
+      "metaTitle": "Free Night Wallpapers for Phone & Desktop",
+      "intro": "Choose a moonlit lake, a starry sky or a city after dark. Browse free night wallpapers by device and download the original image without signing in.",
+      "metaDescription": "Choose a moonlit lake, a starry sky or a city after dark. Browse free night wallpapers by device and download the original image without signing in."
+    },
+    "resize": "Wallpaper resizer"
+  },
+  "sharing": {
+    "share": "Share",
+    "copied": "Link copied",
+    "manual": "Copy this link"
+  },
+  "resizer": {
+    "title": "Free Wallpaper Resizer & Lock Screen Preview",
+    "intro": "Crop a photo to your screen size and see where the clock will sit. Your image stays in this browser. No account or credits required.",
+    "choose": "Choose a photo",
+    "original": "Original",
+    "view": "View wallpaper",
+    "restore": "Use the wallpaper again",
+    "width": "Width",
+    "height": "Height",
+    "zoom": "Zoom",
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "reset": "Center and reset zoom",
+    "clock": "Preview lock screen clock",
+    "upscale": "This size enlarges the crop. Fine details may look softer.",
+    "invalidFile": "Choose a valid JPG, PNG or WebP up to 20 MB and 40 megapixels.",
+    "limits": "Use whole numbers from 64 to 4096 px per side, up to 12 megapixels total.",
+    "error": "Could not export the image. Try a smaller size.",
+    "loading": "Preparing image…",
+    "save": "Download JPG",
+    "started": "Download started.",
+    "preview": "Wallpaper crop preview",
+    "guideTitle": "How to fit a wallpaper to your screen",
+    "guide": "Choose your screen resolution or enter its width and height in pixels. Zoom in and move the crop to keep the subject clear of the clock. The clock is a guide for portrait previews only. Your JPG contains just the cropped image. Transparent areas appear black."
   }
 }

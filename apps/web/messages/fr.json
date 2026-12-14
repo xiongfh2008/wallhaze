@@ -125,7 +125,7 @@
     "cardViewAria": "Voir {title}",
     "cardFavoriteAria": "Ajouter {title} aux favoris",
     "cardUnfavoriteAria": "Retirer {title} des favoris",
-    "downloadSaved": "« {title} » a été enregistré dans vos téléchargements.",
+    "downloadSaved": "Téléchargement de « {title} » lancé.",
     "mediaTabsAria": "Type de média de la galerie",
     "staticTab": "Fonds statiques",
     "liveTab": "Fonds animés",
@@ -212,13 +212,14 @@
     "reviewOnly": "Examen des droits en cours",
     "liveDemoAiNote": "Démos de la plateforme WallHaze — fonds animés originaux générés par IA, pas des résultats générés par les utilisateurs · silencieux · en boucle · gratuits",
     "liveDemoDesktopNote": "Les démos actuelles sont au format bureau (16:9) ; elles se lisent sur tout appareil.",
-    "liveDemoCta": "Créez le vôtre dans le Studio"
+    "liveDemoCta": "Créez le vôtre dans le Studio",
+    "resize": "Recadrer et prévisualiser"
   },
   "detail": {
     "backToGallery": "Retour à la galerie",
     "download": "Télécharger",
     "downloading": "Téléchargement…",
-    "downloadSaved": "« {title} » a été enregistré dans vos téléchargements.",
+    "downloadSaved": "Téléchargement de « {title} » lancé.",
     "styleLabel": "Style",
     "familyLabel": "Catégorie",
     "categoryFallback": "Fond d’écran",
@@ -245,7 +246,12 @@
     "createSimilarVariants": "Autres directions de style :",
     "original": "Télécharger l’original",
     "similarWithCredits": "Créer un fond similaire · Crédits requis",
-    "styleWithCredits": "Utiliser ce style · Crédits requis"
+    "styleWithCredits": "Utiliser ce style · Crédits requis",
+    "moreFree": "Autres fonds d’écran gratuits",
+    "price": "Créer une image fixe avec l’IA · {count} crédits par image",
+    "seePricing": "Voir les tarifs de création par IA",
+    "aiOriginal": "Image générée par IA. Aucun droit d’auteur revendiqué.",
+    "resize": "Recadrer et prévisualiser"
   },
   "generator": {
     "homeEyebrow": "Générateur IA",
@@ -544,7 +550,11 @@
     "submitWallpaper": "Proposer un fond",
     "pricing": "Tarifs",
     "acceptableUse": "Utilisation acceptable",
-    "help": "Aide"
+    "help": "Aide",
+    "resizer": "Redimensionner un fond d’écran",
+    "analytics": "Autoriser les analyses Microsoft Clarity",
+    "analyticsHint": "Les cookies facultatifs et les relectures de session nous aident à comprendre les visites et les téléchargements. La désactivation recharge les pages WallHaze ouvertes.",
+    "analyticsError": "Impossible de mémoriser votre choix. Vérifiez le stockage du navigateur."
   },
   "ui": {
     "dismiss": "Fermer",
@@ -1517,7 +1527,7 @@
     "eyebrow": "Juridique",
     "title": "Politique de confidentialité",
     "intro": "Cette politique explique quelles données personnelles WallHaze traite lorsque vous visitez wallhaze.com ou utilisez ses services, pourquoi, et quels choix s’offrent à vous.",
-    "updated": "Dernière mise à jour : 11 novembre 2026",
+    "updated": "Mise à jour le 14 décembre 2026",
     "introTitle": "1. Introduction",
     "introBody": "WallHaze (« WallHaze », « nous ») exploite le site wallhaze.com et son API à l’adresse api.wallhaze.com — une galerie de fonds d’écran, une galerie communautaire des soumissions de créateurs et un AI Studio pour générer des fonds d’écran. Cette politique s’applique au site et aux services WallHaze. Elle couvre les visiteurs, les utilisateurs inscrits et toute personne qui nous contacte ou soumet un fond d’écran par e-mail.",
     "collectTitle": "2. Informations que nous collectons",
@@ -1527,7 +1537,7 @@
       "Contenu généré : lorsque vous utilisez la génération de fonds d’écran par IA, nous stockons dans votre compte votre prompt, les réglages de style et d’appareil choisis ainsi que l’image ou la vidéo générée. Votre historique de génération local (jusqu’à 20 entrées) et vos favoris restent dans le stockage local de votre navigateur et ne sont jamais envoyés à un serveur.",
       "Credits et commandes : si vous utilisez le portefeuille de Credits, nous conservons votre solde, vos transactions de Credits et, lorsqu’il existe des commandes de recharge, chaque commande et son statut de paiement.",
       "Soumissions communautaires : si vous soumettez un fond d’écran par e-mail, nous recevons votre adresse e-mail, votre message ainsi que les fichiers ou liens que vous envoyez. Les œuvres publiées affichent le nom d’auteur et les liens que vous avez fournis.",
-      "Données de sécurité : les tentatives de connexion échouées sont limitées grâce à un enregistrement combinant l’adresse e-mail tentée et l’adresse IP ; cet enregistrement est supprimé sous 24 heures. WallHaze n’utilise aucun outil d’analyse tiers ni traqueur publicitaire.",
+      "Données de sécurité : les tentatives de connexion échouées sont limitées grâce à un enregistrement combinant l’adresse e-mail tentée et l’adresse IP ; cet enregistrement est supprimé sous 24 heures.",
       "Vos messages : si vous nous écrivez — par exemple pour signaler une œuvre ou demander une suppression — nous traitons votre message et votre adresse e-mail afin de le traiter."
     ],
     "googleTitle": "3. Informations du compte Google",
@@ -1539,7 +1549,7 @@
       "Votre contrôle : vous pouvez révoquer à tout moment l’accès de WallHaze dans les autorisations de votre compte Google et déconnecter Google dans les paramètres de votre compte WallHaze. La révocation de l’accès ne supprime pas en elle-même votre compte WallHaze — voir la section 7."
     ],
     "cookiesTitle": "4. Cookies et authentification",
-    "cookiesBody": "WallHaze n’utilise aucun cookie publicitaire, de suivi ou d’analyse tiers. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio.",
+    "cookiesBody": "Si vous donnez votre accord en bas de page, nous enregistrons ce choix dans le navigateur et activons Microsoft Clarity. Des cookies de mesure et des relectures de session peuvent servir à analyser les pages visitées, les sources de trafic, les clics et les tentatives de téléchargement. Nous refusons le stockage publicitaire. Vous pouvez retirer votre accord à tout moment en bas de page. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio.",
     "useTitle": "5. Comment nous utilisons les informations",
     "useBody": "Nous traitons les données décrites ci-dessus pour :",
     "useItems": [
@@ -1559,7 +1569,8 @@
       "Service de génération d’IA (fal.ai) — lorsque vous demandez une génération, votre prompt, l’image de référence éventuelle et vos réglages sont envoyés au service de génération d’IA pour produire vos médias ; les médias générés reviennent à WallHaze. Le moteur précis utilisé pour chaque demande est une configuration interne de WallHaze et ne fait pas partie de vos données.",
       "Un prestataire de paiement (Waffo) — gère le paiement si vous achetez des Credits, là où les services de paiement sont activés.",
       "Votre fournisseur d’e-mail — les soumissions, signalements et demandes nous parviennent par e-mail.",
-      "Services de sécurité du contenu — Waffo Prompt Sift examine les prompts avant le lancement d’une génération, et un classificateur NSFW automatisé de fal.ai (imageutils/nsfw) examine les images et vidéos générées (échantillonnage d’images pour la vidéo) avant stockage ou affichage. Les enregistrements conservent l’identifiant du travail, la décision et — si signalée — une catégorie de violation, pas le texte du prompt."
+      "Services de sécurité du contenu — Waffo Prompt Sift examine les prompts avant le lancement d’une génération, et un classificateur NSFW automatisé de fal.ai (imageutils/nsfw) examine les images et vidéos générées (échantillonnage d’images pour la vidéo) avant stockage ou affichage. Les enregistrements conservent l’identifiant du travail, la décision et — si signalée — une catégorie de violation, pas le texte du prompt.",
+      "Avec votre accord, Microsoft Clarity fournit des analyses d’utilisation et des relectures de session."
     ],
     "retentionTitle": "7. Conservation et suppression des données",
     "retentionBody": "Nous ne conservons les données personnelles que le temps nécessaire à la finalité pour laquelle elles ont été collectées :",
@@ -2042,6 +2053,43 @@
       "phone": "Fonds pour mobile",
       "tablet": "Fonds pour tablette",
       "desktop": "Fonds pour ordinateur"
-    }
+    },
+    "night": {
+      "title": "Fonds d’écran de nuit",
+      "metaTitle": "Fonds d’écran de nuit gratuits pour mobile et PC",
+      "intro": "Lacs au clair de lune, ciels étoilés et villes de nuit. Choisissez un fond d’écran adapté à votre appareil et téléchargez l’original gratuitement sans compte.",
+      "metaDescription": "Lacs au clair de lune, ciels étoilés et villes de nuit. Choisissez un fond d’écran adapté à votre appareil et téléchargez l’original gratuitement sans compte."
+    },
+    "resize": "Redimensionner un fond d’écran"
+  },
+  "sharing": {
+    "share": "Partager",
+    "copied": "Lien copié",
+    "manual": "Copier ce lien"
+  },
+  "resizer": {
+    "title": "Redimensionner un fond d’écran et simuler le verrouillage",
+    "intro": "Recadrez gratuitement une photo et vérifiez la position de l’horloge. Votre photo reste dans le navigateur. Aucun compte ni crédit requis.",
+    "choose": "Choisir une photo",
+    "original": "Original",
+    "view": "Voir le fond d’écran",
+    "restore": "Revenir au fond d’écran",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "zoom": "Zoom",
+    "horizontal": "Horizontal",
+    "vertical": "Vertical",
+    "reset": "Recentrer et réinitialiser le zoom",
+    "clock": "Afficher l’horloge de l’écran verrouillé",
+    "upscale": "Cet agrandissement peut rendre certains détails moins nets.",
+    "invalidFile": "Choisissez un fichier JPG, PNG ou WebP valide de 20 Mo et 40 mégapixels maximum.",
+    "limits": "Saisissez des entiers de 64 à 4096 px par côté, sans dépasser 12 mégapixels.",
+    "error": "Échec de l’export. Essayez une taille inférieure.",
+    "loading": "Préparation…",
+    "save": "Télécharger le JPG",
+    "started": "Téléchargement lancé.",
+    "preview": "Aperçu du recadrage",
+    "guideTitle": "Adapter la photo à votre écran",
+    "guide": "Sélectionnez la résolution ou renseignez la largeur et la hauteur en pixels. Ajustez le zoom et la position pour dégager l’horloge. Celle-ci apparaît uniquement dans l’aperçu en mode portrait. Le JPG inclut seulement la photo recadrée. Les zones transparentes sont noires."
   }
 }

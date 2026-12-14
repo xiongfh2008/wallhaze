@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import {
   WALLPAPER_COLLECTIONS,
   getCollection,
+  getCollectionWallpapers,
   collectionGroups,
 } from "@/lib/collections";
 import {
@@ -15,6 +16,8 @@ import {
   OG_LOCALE,
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
+import SharePage from "@/components/SharePage";
+import { shareImages } from "@/lib/share-metadata";
 import Header from "@/components/Header";
 import { WallpaperLinkCard } from "@/components/FeaturedWallpapers";
 
@@ -59,6 +62,7 @@ export async function generateMetadata({
 
   const path = `/wallpapers/collections/${collection.slug}`;
 
+  const cover = shareImages(collection.coverId, getCollectionWallpapers(collection));
   return {
     title,
     description,
@@ -67,6 +71,7 @@ export async function generateMetadata({
       languages: languageAlternates(path),
     },
     openGraph: {
+      ...cover,
       type: "website",
       locale: OG_LOCALE[locale],
       url: absoluteLocaleUrl(locale, path),
@@ -75,6 +80,7 @@ export async function generateMetadata({
       description,
     },
     twitter: {
+      ...cover,
       card: "summary_large_image",
       title,
       description,
@@ -217,6 +223,8 @@ export default async function WallpaperCollectionPage({
               {heading} · {works.length}
             </a>
           ))}
+          <SharePage surface="collection" title={title}
+            url={absoluteLocaleUrl(locale, `/wallpapers/collections/${collection.slug}`)} />
         </nav>
         {groups.map(({ id, heading, works }, groupIndex) => (
           <section key={id} id={id} className="mt-10 scroll-mt-24" aria-labelledby={`heading-${id}`}>

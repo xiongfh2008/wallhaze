@@ -26,3 +26,9 @@ export function webpSrcSet(src: string): string | undefined {
 function variantUrl(src: string, width: number): string {
   return src.replace(/\.(jpe?g|png|webp)$/i, `-${width}.webp`);
 }
+
+/** Smallest existing derivative for compact recommendation cards. */
+export function thumbnailUrl(src: string): string {
+  const width = IMAGE_VARIANTS[src]?.widths[0];
+  return width ? variantUrl(src, width) : src;
+}

@@ -18,6 +18,8 @@ import {
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { thumbnailUrl } from "@/lib/images";
+import SharePage from "@/components/SharePage";
 import WallpaperDownloadButton from "@/components/WallpaperDownloadButton";
 import { CREATE_SIMILAR_VARIANTS } from "@/lib/wallpapers";
 import { buildCreateSimilarHref } from "@/lib/studio/restore";
@@ -345,13 +347,13 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
           {t("backToGallery")}
         </Link>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
           {/* The stage uses the file's real width/height, so a portrait
               artwork is genuinely portrait — no 3:4 box, bars or crop. */}
           <div className="flex w-full justify-center lg:sticky lg:top-28 lg:self-start">
             <div
               className={`relative w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50 ${
-                portrait ? "max-w-[26rem]" : ""
+                portrait ? "max-w-[min(30svh,26rem)] lg:max-w-[26rem]" : ""
               }`}
               style={{ aspectRatio: `${wallpaper.width} / ${wallpaper.height}` }}
             >
@@ -388,6 +390,39 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
               {editorial?.title ?? title}
             </h1>
             {editorial && <p className="mt-2 text-lg text-zinc-400">{title}</p>}
+            {wallpaper.canOfferDownload && wallpaper.image ? (
+              <div className="mt-5 space-y-3">
+                <WallpaperDownloadButton
+                  key={wallpaper.id}
+                  wallpaperId={wallpaper.id}
+                  dimensions={`${wallpaper.width} × ${wallpaper.height}`}
+                  device={wallpaper.nativeDevices[0]}
+                  title={title}
+                  image={wallpaper.image}
+                  create={{ href: faithfulHref ?? `/studio?style=${wallpaper.styleId}`, mode: faithfulHref ? "similar" : "style" }}
+                  related={related.filter((item) => item.canOfferDownload && item.image)
+                    .slice(0, 2).map((item) => ({
+                      id: item.id, thumb: thumbnailUrl(item.image!),
+                      title: tWallpapers.has(`${item.id}.title`) ? tWallpapers(`${item.id}.title`) : item.title,
+                    }))}
+                />
+                <p className="text-xs leading-relaxed text-zinc-400">
+                  {t("downloadOriginalNote", { width: wallpaper.width, height: wallpaper.height })}
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link href={`/wallpaper-resizer?art=${wallpaper.id}`} prefetch={false}
+                    className="inline-flex min-h-10 items-center rounded-full border border-violet-400/30 bg-violet-400/5 px-4 text-sm text-violet-200 hover:border-violet-300">
+                    {t("resize")}
+                  </Link>
+                  <SharePage key={wallpaper.id} title={title} surface="detail" wallpaperId={wallpaper.id}
+                    url={absoluteLocaleUrl(locale, `/wallpapers/${wallpaper.id}`)} />
+                </div>
+              </div>
+            ) : (
+              <p className="mt-5 max-w-xs text-xs leading-relaxed text-amber-200/80">
+                {t("downloadRestricted")}
+              </p>
+            )}
             {collections.length > 0 && (
               <nav className="mt-4 flex flex-wrap gap-3 text-sm" aria-label={tCollections("browseLabel")}>
                 {collections.map((collection) => (
@@ -490,7 +525,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                     !record || record.aiGenerated === "unknown"
                       ? null
                       : record.aiGenerated === true
-                        ? "AI-generated original — no copyright claim asserted"
+                        ? t("aiOriginal")
                         : "© WallHaze";
                   return label ? (
                     <p className="mt-2 text-xs leading-relaxed text-zinc-400">
@@ -514,29 +549,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
               ) : null}
             </div>
 
-            {wallpaper.canOfferDownload ? (
-              <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-                {t("downloadOriginalNote", {
-                  width: wallpaper.width,
-                  height: wallpaper.height,
-                })}
-              </p>
-            ) : null}
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {wallpaper.canOfferDownload && wallpaper.image ? (
-                <WallpaperDownloadButton
-                  wallpaperId={wallpaper.id}
-                  dimensions={`${wallpaper.width} × ${wallpaper.height}`}
-                  device={wallpaper.nativeDevices[0]}
-                  title={title}
-                  image={wallpaper.image}
-                />
-              ) : (
-                <p className="max-w-xs text-xs leading-relaxed text-amber-200/80">
-                  {t("downloadRestricted")}
-                </p>
-              )}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               {wallpaper.canOfferDownload && wallpaper.image && (
                 <Link
                   href={faithfulHref ?? `/studio?style=${wallpaper.styleId}`}

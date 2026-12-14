@@ -36,6 +36,9 @@ export default function CollectionLinks({ showDevices = false }: { showDevices?:
           <Link href="/wallpapers?q=1920x1080" prefetch={false} className="text-violet-300 hover:underline">
             1920 × 1080
           </Link>
+          <Link href="/wallpaper-resizer" prefetch={false} className="text-violet-300 hover:underline">
+            {t("resize")}
+          </Link>
         </div>
       )}
     </nav>

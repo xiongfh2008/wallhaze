@@ -1315,13 +1315,16 @@ export function getRelatedWallpapers(
   if (!current) return [];
   const category = styleCategoryOf(current.styleId);
   if (!category) return [];
+  const score = (item: PresetWallpaper) =>
+    Number(item.styleId === current.styleId) * 2 +
+    Number(item.nativeDevices[0] === current.nativeDevices[0]);
   // Related picks come from the public list only — a review-pending preset
   // must never surface as a recommendation card.
   return PUBLIC_WALLPAPERS.filter(
     (wallpaper) =>
       wallpaper.id !== slug &&
       styleCategoryOf(wallpaper.styleId) === category
-  ).slice(0, limit);
+  ).sort((a, b) => score(b) - score(a)).slice(0, limit);
 }
 
 /**
