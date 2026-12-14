@@ -175,7 +175,7 @@ try {
   await page.getByRole("link", {name:"Haunted Manor",exact:true}).click();
   await page.waitForURL("**/live-wallpapers/haunted-manor");
   await page.getByRole("heading",{level:1,name:/Haunted Manor/}).waitFor();
-  assert.equal(await page.locator(\'head link[rel="canonical"]\').getAttribute("href"),"https://wallhaze.com/live-wallpapers/haunted-manor");
+  assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"),"https://wallhaze.com/live-wallpapers/haunted-manor");
   assert.equal(await page.locator("main video").count(),1);
   await page.getByRole("link",{name:"How to set a live wallpaper",exact:true}).first().click();
   await page.waitForURL("**/live-wallpaper-guide");
@@ -189,8 +189,8 @@ try {
       step=locale+route;
       await open(prefix+route);
       assert.equal((await page.locator("main h1").first().innerText()).trim(),title);
-      assert.equal(await page.locator(\'head link[rel="canonical"]\').getAttribute("href"),"https://wallhaze.com"+prefix+route);
-      assert.equal(await page.locator(\'head link[rel="alternate"][hreflang]\').count(),8);
+      assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"),"https://wallhaze.com"+prefix+route);
+      assert.equal(await page.locator('head link[rel="alternate"][hreflang]').count(),8);
     }
   }
   console.log("PASS seven-language detail and guide metadata");
