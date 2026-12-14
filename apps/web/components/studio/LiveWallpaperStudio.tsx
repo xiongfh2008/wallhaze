@@ -30,6 +30,7 @@ import {
   type VideoGenerateOutcome,
 } from "@/lib/studio/video-executor";
 import { generationErrorKey } from "@/lib/studio/generation-error";
+import { readVideoCreditsDraft, saveVideoCreditsDraft } from "@/lib/studio/credits-resume";
 import { readStudioDraft, STUDIO_MODE_EVENT } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
 import StylePicker from "@/components/StylePicker";
@@ -300,6 +301,30 @@ export default function LiveWallpaperStudio() {
     })();
     return () => controller.abort();
   }, [tGen]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Restore only on an explicit Credits return. Images must be chosen again.
+  /* eslint-disable react-hooks/set-state-in-effect -- browser-only one-shot restore */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("media") !== "video" || params.get("resume") !== "credits") return;
+    try {
+      const saved = readVideoCreditsDraft(window.sessionStorage, true);
+      if (!saved) return;
+      publicLoad.current?.abort();
+      publicHandoff.current = true;
+      setPrompt(saved.prompt);
+      setMotionPrompt(saved.motionPrompt);
+      setStyleId(saved.styleId ? findStyle(saved.styleId)?.id ?? null : null);
+      setDevice(saved.device);
+      setRatio(saved.ratio);
+      setDuration(saved.duration);
+      setDeviceMode("manual");
+      setSourceMode(saved.sourceMode);
+      setRefImage(null);
+      setSourceCreationId(null);
+    } catch { /* no storage */ }
+  }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // Automatic device fit. The recommendation is limited to ratios the current
@@ -1053,6 +1078,9 @@ export default function LiveWallpaperStudio() {
               priceCredits={price}
               balance={walletCredits}
               mock={videoPricing?.mock === true}
+              onTopUp={() => {
+                try { saveVideoCreditsDraft({prompt,motionPrompt,styleId,device,ratio:effectiveRatio,duration:effectiveDuration,sourceMode},window.sessionStorage); } catch { /* storage unavailable */ }
+              }}
             />
 
             <button

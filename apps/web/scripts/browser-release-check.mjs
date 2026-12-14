@@ -176,11 +176,12 @@ try {
   await page.waitForURL("**/live-wallpapers/haunted-manor");
   await page.getByRole("heading",{level:1,name:/Haunted Manor/}).waitFor();
   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"),"https://wallhaze.com/live-wallpapers/haunted-manor");
+  await page.waitForFunction(() => document.querySelectorAll("main video").length === 1);
   assert.equal(await page.locator("main video").count(),1);
   await page.getByRole("link",{name:"How to set a live wallpaper",exact:true}).first().click();
   await page.waitForURL("**/live-wallpaper-guide");
   await page.getByRole("heading",{level:1,name:"How to set a live wallpaper"}).waitFor();
-  for (const id of ["windows","mac","android","ios"]) assert.equal(await page.locator("#"+id+" a").count(),1);
+  for (const id of ["windows","mac","android","ios"]) { await page.locator("#"+id+" a").waitFor(); assert.equal(await page.locator("#"+id+" a").count(),1); }
   console.log("PASS live detail and platform setup guide");
   for (const locale of ["en","zh","ja","ko","es","fr","de"]) {
     const prefix=locale==="en"?"":"/"+locale;

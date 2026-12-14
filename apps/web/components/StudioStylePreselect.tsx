@@ -28,6 +28,7 @@ export default function StudioStylePreselect() {
     // Unknown/illegal ids degrade to null — the studio simply starts
     // unstyled, it never crashes on a hand-edited URL.
     const resume = searchParams.get("resume") === "credits";
+    if (resume && searchParams.get("media") === "video") return;
     if (!resume && !hasRestore(parseStudioRestore(searchParams))) return;
     // The generator registers its listeners in its own mount effect; a
     // macrotask delay guarantees this dispatch happens after those
