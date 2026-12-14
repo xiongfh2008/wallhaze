@@ -21,7 +21,7 @@ env:
 jobs:
   checks:
     name: Typecheck, lint, tests and rights
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
     name: Cloudflare build and local SEO audit
     env:
       NEXT_PUBLIC_API_BASE_URL: https://api.wallhaze.invalid
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
