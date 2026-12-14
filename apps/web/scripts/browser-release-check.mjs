@@ -10,7 +10,7 @@ const base = "http://127.0.0.1:3100";
 const evidence = process.env.WALLHAZE_BROWSER_EVIDENCE || join(tmpdir(), "wallhaze-browser-evidence");
 await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: "block" });
+const context = await browser.newContext({ locale: "en-US", viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: "block" });
 await context.route("**/*", route => {
   const url = new URL(route.request().url());
   return url.origin === base || ["blob:", "data:"].includes(url.protocol) ? route.continue() : route.abort();
@@ -62,8 +62,11 @@ try {
     }
     console.log("PASS localized pages", locale);
   }
+  // Locale negotiation uses the previous locale cookie. Reset it before English-only interactions.
+  await context.clearCookies();
   step = "solid export and input validation";
   await open("/solid-color-wallpaper-generator");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
   const hex = page.locator('main input[type="text"][maxlength="7"]').first();
   const pngButton = page.getByRole("button", { name: "Download PNG", exact: true });
   await hex.fill("bad");
