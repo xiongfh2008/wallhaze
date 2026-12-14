@@ -17,6 +17,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { internalUrl,isInternalPage } from "./seo-url-identity.mjs";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -42,15 +43,8 @@ const FETCH_TIMEOUT_MS = Number(args["timeout"] ?? 120_000);
 
 // ---- helpers -------------------------------------------------------------
 
-/** Map any URL to "production space" so the link graph is stable. */
-function toProdSpace(url) {
-  try {
-    const u = new URL(url, BASE_URL);
-    u.hash = "";
-    return PROD_ORIGIN + u.pathname + u.search;
-  } catch {
-    return null;
-  }
+function toProdSpace(url,documentUrl=BASE_URL) {
+ return internalUrl(url,{base:BASE_URL,origin:PROD_ORIGIN,documentUrl});
 }
 
 function prodLocaleUrl(locale, prodPath) {
@@ -68,12 +62,7 @@ function prodPathOf(prodUrl) {
   return m ? prodUrl.pathname.slice(3) || "/" : prodUrl.pathname || "/";
 }
 
-const NON_PAGE_EXT = /\.(png|jpe?g|webp|avif|gif|svg|ico|css|js|mjs|json|xml|txt|webmanifest|mp4|webm|mov|zip|woff2?|ttf)$/i;
-const NON_PAGE_PREFIX = /^\/(api|_next|assets|media|fonts|images|favicons)\//i;
-
-function isPageLink(prodUrl) {
-  return !NON_PAGE_EXT.test(prodUrl.pathname) && !NON_PAGE_PREFIX.test(prodUrl.pathname);
-}
+function isPageLink(prodUrl) { return isInternalPage(prodUrl); }
 
 function decodeEntities(s) {
   return s
@@ -132,7 +121,7 @@ async function pool(items, worker, concurrency = CONCURRENCY) {
 
 // ---- HTML parsing ----------------------------------------------------------
 
-function parseHtml(html) {
+function parseHtml(html,documentUrl) {
   const doc = {
     title: "",
     description: "",
@@ -184,10 +173,10 @@ function parseHtml(html) {
   }
 
   for (const m of html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const raw = m[1];
+    const raw = decodeEntities(m[1]);
     const anchor = stripTags(m[2]);
     if (/^(mailto:|tel:|javascript:|#)/i.test(raw)) continue;
-    doc.links.push({ href: raw, anchor, prod: toProdSpace(raw) });
+    doc.links.push({ href: raw, anchor, prod: toProdSpace(raw,documentUrl) });
   }
 
   return doc;
@@ -223,9 +212,9 @@ console.log(`[seo-audit] sitemap locs=${sitemapLocs.length} alternates=${sitemap
 // 2. Fetch + parse every URL
 const pages = await pool(urls, async (prodUrl) => {
   const local = prodUrl.replace(PROD_ORIGIN, BASE_URL);
-  const { status, body, error } = await fetchText(local);
-  const parsed = status === 200 ? parseHtml(body) : null;
-  return { prodUrl, status, error, parsed };
+  const { status, body, error, finalUrl } = await fetchText(local);
+  const parsed = status === 200 ? parseHtml(body,finalUrl) : null;
+  return { prodUrl, status, error, finalUrl, parsed };
 });
 
 const pageMap = new Map(pages.map((p) => [p.prodUrl, p]));
@@ -320,6 +309,7 @@ for (const p of pages) {
     continue;
   }
 
+  if (toProdSpace(p.finalUrl) !== prodUrl) addIssue("P1",prodUrl,locale,"redirect",p.finalUrl,"Sitemap URL redirects to a different page","Use the final canonical URL in the sitemap","app/sitemap.ts");
   const title = parsed.title;
   const desc = parsed.description;
 
@@ -390,7 +380,7 @@ for (const p of pages) {
 const orphans = urls.filter((u) => {
   const p = pageMap.get(u);
   if (!p || p.status !== 200) return false;
-  return inlinks.get(u) === 0 && u !== prodLocaleUrl("en", "/");
+  return inlinks.get(u) === 0 && u !== toProdSpace(PROD_ORIGIN);
 });
 
 // broken internal links among known pages
@@ -502,7 +492,13 @@ writeCsv(
 
 // robots.txt check
 const robotsRes = await fetchText(`${BASE_URL}/robots.txt`);
-const robotsHasSitemap = /sitemap:/i.test(robotsRes.body);
+const robotsHasSitemap = robotsRes.status===200 && /^sitemap:\s*https:\/\/wallhaze\.com\/sitemap\.xml\s*$/im.test(robotsRes.body);
+const videoSitemapRes=await fetchText(BASE_URL+"/video-sitemap.xml");
+const videoDeclared=robotsRes.status===200&&/^sitemap:\s*https:\/\/wallhaze\.com\/video-sitemap\.xml\s*$/im.test(robotsRes.body);
+const videoRows=[...videoSitemapRes.body.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map(m=>decodeEntities(m[1].trim()));
+const videoFailures=videoRows.filter(u=>!pageMap.has(toProdSpace(u))||!pageMap.get(toProdSpace(u))?.parsed?.jsonldTypes.includes("VideoObject"));
+if(!robotsHasSitemap)addIssue("P1",PROD_ORIGIN+"/robots.txt","en","robots",""+robotsRes.status,"Main sitemap declaration missing or unavailable","Verify robots response","app/robots.ts");
+if(!videoDeclared||videoSitemapRes.status!==200||!videoRows.length||videoFailures.length)addIssue("P1",PROD_ORIGIN+"/video-sitemap.xml","en","video-sitemap",String(videoSitemapRes.status),"Video sitemap unavailable, empty or contains pages without VideoObject","Verify declared video URLs and metadata","app/video-sitemap.xml/route.ts");
 
 // markdown summary
 const counts = { P1: 0, P2: 0, P3: 0 };
@@ -515,6 +511,7 @@ const md = [
   `- Audited URL universe: ${urls.length}`,
   `- Fetched OK: ${pages.filter((p) => p.status === 200).length}`,
   `- Robots.txt sitemap declared: ${robotsHasSitemap ? "yes" : "NO"}`,
+  `- Video sitemap: HTTP ${videoSitemapRes.status}; ${videoRows.length} entries; ${videoFailures.length} unmatched VideoObject pages`,
   `- Issues: P1=${counts.P1} P2=${counts.P2} P3=${counts.P3}`,
   `- Orphan indexable pages: ${orphans.length}`,
   `- Broken link targets (non-200): ${brokenKnown.length} known + ${unknownBroken.size} unknown`,
@@ -536,5 +533,9 @@ writeFileSync(path.join(OUT_DIR, `seo-report-${LABEL}.md`), md, "utf8");
 
 console.log(`[seo-audit] done: P1=${counts.P1} P2=${counts.P2} P3=${counts.P3} orphans=${orphans.length} brokenKnown=${brokenKnown.length} brokenUnknown=${unknownBroken.size}`);
 console.log(`[seo-audit] output → ${OUT_DIR}`);
+// Emit exact actionable findings in job logs, not only ZIP artifacts.
+for(const i of issues)console.log(`[seo-issue] ${i.severity} ${i.url} ${i.field}: ${i.problem}`);
+for(const u of orphans)console.log(`[seo-orphan] ${u}`);
+for(const [u,s] of unknownBroken)console.log(`[seo-link] ${s} ${u}`);
 
 process.exit(counts.P1 > 0 ? 1 : 0);
