@@ -130,7 +130,7 @@ try {
   await page.screenshot({ path: evidence + "/detail-desktop.png", fullPage: true });
   await studioLink.click();
   await page.waitForURL("**/studio?**");
-  await page.locator("main").waitFor();
+  await page.locator("#ai-coming-soon-title").waitFor({ state: "visible" });
   console.log("PASS original download and Studio navigation");
 } catch (error) {
   console.error("FAIL", step, error);

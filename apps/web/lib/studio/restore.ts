@@ -12,7 +12,11 @@ import { isHistoryDevice, isRatioAllowedForDevice } from "@/lib/sizes";
 import { findSizePreset } from "@/lib/sizes";
 import type { StyleId } from "@/lib/styles";
 import { STUDIO_PROMPT_MAX_LENGTH, resolveStylePreselect } from "./form";
-import { resolveCreateSimilarVariant } from "@/lib/wallpapers";
+import { PUBLIC_WALLPAPERS, publicGalleryReference, resolveCreateSimilarVariant } from "@/lib/wallpapers";
+
+function approvedReference(path: string | null | undefined): string | null {
+  return path && PUBLIC_WALLPAPERS.some(w => w.image === path && publicGalleryReference(w.id)) ? path : null;
+}
 
 /** Dispatched by StudioStylePreselect once the params are parsed. */
 export const STUDIO_RESTORE_EVENT = "wallhaze:studio:restore";
@@ -82,10 +86,7 @@ export function parseStudioRestore(
   // Reference image: ONLY site-internal wallpaper paths are accepted, so a
   // hand-edited URL can never make the Studio fetch arbitrary origins.
   const rawRef = searchParams.get("ref");
-  const ref =
-    typeof rawRef === "string" && rawRef.startsWith("/images/wallpapers/")
-      ? rawRef
-      : null;
+  const ref = approvedReference(rawRef);
 
   // "Create similar": structured wallpaper+variant ids. Both must resolve
   // through the CREATE_SIMILAR_VARIANTS whitelist — anything else (unknown
@@ -109,7 +110,7 @@ export function parseStudioRestore(
     device,
     ratio,
     presetId,
-    ref,
+    ref: createSimilar ? publicGalleryReference(createSimilar.wallpaperId)?.image ?? null : ref,
     createSimilar,
   };
 }
@@ -158,7 +159,7 @@ export function buildStudioRestoreHref(entry: {
   }
   if (
     entry.ref &&
-    entry.ref.startsWith("/images/wallpapers/") &&
+    approvedReference(entry.ref) &&
     entry.ref.length <= 200
   ) {
     params.set("ref", entry.ref);
@@ -183,7 +184,8 @@ export function buildCreateSimilarHref(input: {
   /** Same-origin public wallpaper path used as the reference image. */
   ref: string;
 }): string | null {
-  if (!resolveCreateSimilarVariant(input.wallpaperId, input.variantId)) {
+  const work = publicGalleryReference(input.wallpaperId);
+  if (!work || input.ref !== work.image || !resolveCreateSimilarVariant(input.wallpaperId, input.variantId)) {
     return null;
   }
   if (!isHistoryDevice(input.device)) return null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PUBLIC_WALLPAPERS, CREATE_SIMILAR_VARIANTS } from "@/lib/wallpapers";
+import { PUBLIC_WALLPAPERS, CREATE_SIMILAR_VARIANTS, GENERIC_REFERENCE_VARIANT, publicGalleryReference } from "@/lib/wallpapers";
 import { DEVICE_PRESET_RATIO, type HistoryDevice } from "@/lib/sizes";
 import { deviceCreationHref } from "@/lib/studio/device-creation";
 import { parseStudioRestore } from "@/lib/studio/restore";
@@ -17,9 +17,10 @@ describe("device creation entry", () => {
       expect(request.device).toBe(device);
       expect(request.ratio).toBe(DEVICE_PRESET_RATIO[device]);
       expect(request.prompt).toBeNull();
+      if (publicGalleryReference(work.id)) expect(target!.mode).toBe("similar");
       if (target!.mode === "similar") {
         expect(request.createSimilar?.wallpaperId).toBe(work.id);
-        expect(request.createSimilar?.variantId).toBe(CREATE_SIMILAR_VARIANTS[work.id][0].id);
+        expect(request.createSimilar?.variantId).toBe((CREATE_SIMILAR_VARIANTS[work.id]?.[0] ?? GENERIC_REFERENCE_VARIANT).id);
         expect(request.ref).toBe(work.image);
       } else {
         expect(request.styleId).toBe(work.styleId);

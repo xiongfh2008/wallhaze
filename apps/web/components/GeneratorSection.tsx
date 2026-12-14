@@ -319,6 +319,7 @@ const PRESET_LABEL_KEYS: Record<string, string> = {
  *  detail-page concern and is never shown inside the Studio. */
 const VARIANT_TYPE_LABEL_KEYS: Record<string, string> = {
   faithful: "variantFaithful",
+  reference: "variantFaithful",
   remix: "variantRemix",
   minimal: "variantMinimal",
   variation: "variantVariation",
@@ -1104,6 +1105,11 @@ export default function GeneratorSection({
   const handleGenerate = () => {
     if (status === "generating" || submitting) return;
     cancelPendingExample();
+    if (createSimilar?.variantId === "reference" && !refImage) {
+      setErrorMessage(t("refReadFailed"));
+      setStatus("error");
+      return;
+    }
     // Create similar: an over-budget supplement is refused with an explicit
     // shorten message — never silently truncated, and the failure must not
     // be misread as an empty-prompt case (the internal template always
