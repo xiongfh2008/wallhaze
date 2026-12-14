@@ -26,10 +26,9 @@ export function parseRecordFilter(kind:RecordKind,raw:unknown):RecordFilter{
 export function recordStatuses(kind:RecordKind):readonly string[]{return choices[kind];}
 type Spec={headers:string[];sql:string;userColumn:string;idColumn:string;statusColumn:string;sort:string;fields:string[]};
 const specs:Record<RecordKind,Spec>={
- users:{headers:["用户 ID","账号状态","语言","注册时间（UTC）","Google 已绑定","密码已设置"],sql:`SELECT u.id,u.status,u.locale,u.created_at,
- EXISTS(SELECT 1 FROM auth_accounts a WHERE a.user_id=u.id AND a.provider='google') AS google,
- EXISTS(SELECT 1 FROM auth_accounts a WHERE a.user_id=u.id AND a.provider='password') AS password
- FROM users u`,userColumn:"u.id",idColumn:"u.id",statusColumn:"u.status",sort:"u.created_at DESC,u.id DESC",fields:["id","status","locale","created_at","google","password"]},
+ users:{headers:["用户 ID","账号状态","语言","注册时间（UTC）","Google 已绑定"],sql:`SELECT u.id,u.status,u.locale,u.created_at,
+ EXISTS(SELECT 1 FROM auth_accounts a WHERE a.user_id=u.id AND a.provider='google') AS google
+ FROM users u`,userColumn:"u.id",idColumn:"u.id",statusColumn:"u.status",sort:"u.created_at DESC,u.id DESC",fields:["id","status","locale","created_at","google"]},
  wallets:{headers:["用户 ID","账面余额","冻结积分","可用体验积分","可用非赠送积分","债务","体验积分到期（UTC）"],sql:`SELECT w.user_id,w.balance,w.reserved,w.debt,w.welcome_expires_at,
  CASE WHEN w.welcome_expires_at>now() THEN w.welcome_balance-w.welcome_reserved ELSE 0 END AS welcome_available,
  w.balance-w.reserved-(w.welcome_balance-w.welcome_reserved) AS paid_available FROM credit_wallets w`,userColumn:"w.user_id",idColumn:"w.user_id",statusColumn:"",sort:"w.updated_at DESC,w.user_id DESC",fields:["user_id","balance","reserved","welcome_available","paid_available","debt","welcome_expires_at"]},

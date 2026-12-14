@@ -83,3 +83,16 @@ it("paginates records and escapes persisted data",async()=>{
  const second=await a.inject({url:"/ops/records/users?page=2",headers});
  expect(second.statusCode).toBe(200);expect(second.body).toContain("本页 3 条");expect(second.body).toContain("上一页");expect(second.body).not.toContain("下一页");
 });
+
+it("shows only safe order and job fields and preserves the ledger",async()=>{
+ const a=await boot("1",admin.id);
+ const pkg=(await db.query("SELECT id FROM credit_packages LIMIT 1")).rows[0].id;
+ await db.query("INSERT INTO payment_orders(id,user_id,package_id,provider,provider_checkout_id,provider_checkout_url,amount_minor,currency,credits,idempotency_key,status) VALUES('order-1',$1,$2,'waffo','private-checkout','https://private.example/secret',999,'USD',100,'private-idempotency','paid')",[normal.id,pkg]);
+ await db.query("INSERT INTO generation_jobs(id,user_id,request,idempotency_key,credits,cost_micros,status) VALUES('job-1',$1,$2::jsonb,'private-job-key',10,50000,'failed')",[normal.id,JSON.stringify({prompt:"private-prompt",refImage:"private-image"})]);
+ const headers=cookie(admin.token);
+ const orders=await a.inject({url:"/ops/records/orders?userId="+normal.id+"&status=paid",headers});
+ expect(orders.statusCode).toBe(200);expect(orders.body).toContain("order-1");expect(orders.body).not.toContain("private-checkout");expect(orders.body).not.toContain("private.example");expect(orders.body).not.toContain("private-idempotency");
+ const jobs=await a.inject({url:"/ops/records/jobs?id=job-1",headers});
+ expect(jobs.statusCode).toBe(200);expect(jobs.body).toContain("job-1");expect(jobs.body).not.toContain("private-prompt");expect(jobs.body).not.toContain("private-image");expect(jobs.body).not.toContain("private-job-key");
+ expect((await db.query("SELECT COUNT(*)::int AS n FROM credit_ledger")).rows[0].n).toBe(0);
+});
