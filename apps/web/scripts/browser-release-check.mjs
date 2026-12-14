@@ -51,6 +51,7 @@ try {
       ["/solid-color-wallpaper-generator", messages.wallpaperTools.solidTitle],
       ["/gradient-wallpaper-generator", messages.wallpaperTools.gradientTitle],
       ["/wallpaper-resizer", messages.resizer.title],
+      ["/live-wallpapers", messages.liveGallery.title],
     ]) {
       step = locale + path;
       await open(prefix + path);
@@ -114,6 +115,20 @@ try {
   await page.waitForURL("**/studio?**");
   await page.locator("main").waitFor();
   console.log("PASS original download and Studio navigation");
+  step = "live wallpaper gallery playback and MP4 download";
+  await open("/live-wallpapers");
+  assert.equal(await page.locator("main article").count(), 6);
+  assert.equal(await page.locator("main video").count(), 6);
+  const video = page.locator("main video").first();
+  assert.equal(await video.evaluate(v => v.paused), true);
+  await page.getByRole("button", { name: "Play video", exact: true }).first().click();
+  await page.waitForFunction(() => { const v = document.querySelector("main video"); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 20000 });
+  await page.getByRole("button", { name: "Pause video", exact: true }).first().click();
+  const mp4 = await download(page.getByRole("link", { name: "Download MP4", exact: true }).first());
+  assert.ok(mp4.length > 100000);
+  assert.equal(mp4.subarray(4, 8).toString("ascii"), "ftyp");
+  await page.screenshot({ path: evidence + "/live-desktop.png", fullPage: true });
+  console.log("PASS live wallpaper playback and real MP4");
 } catch (error) {
   console.error("FAIL", step, error);
   await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});
