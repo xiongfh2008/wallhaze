@@ -22,6 +22,15 @@ export interface WallpaperCollection {
 const candidates: readonly WallpaperCollection[] = [
   { slug: "phone", device: "phone" },
   { slug: "desktop", device: "desktop" },
+  {
+    slug: "nature", coverId: "forest-rays",
+    styleIds: ["nature", "mountain-lake", "deep-ocean", "aurora-nights", "macro-nature"],
+    relatedIds: ["dawn-lake", "poppy-field"],
+  },
+  {
+    slug: "dark", coverId: "gothic-castle-moonlight",
+    styleIds: ["dark", "gothic-horror", "dark-fantasy", "supernatural-horror"],
+  },
   { slug: "dreamcore", coverId: "b2-magic-forest-clearing", styleIds: ["dreamcore"] },
   { slug: "anime", coverId: "b2-anime-festival-night", styleFamilies: ["anime"] },
   { slug: "sci-fi", coverId: "b2-galaxy-river-mountain", styleIds: ["sci-fi"] },

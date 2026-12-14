@@ -1,5 +1,6 @@
 {
   "liveGallery": {
+    "browseAll": "浏览全部 {count} 张动态壁纸",
     "categories": "分类",
     "fantasy": "奇幻与哥特",
     "anime": "动漫与机甲",
@@ -170,6 +171,7 @@
     "detailTitleSuffix": "免费壁纸"
   },
   "nav": {
+    "liveWallpapers": "动态壁纸",
     "tools": "工具",
     "mainAria": "主导航",
     "mobileAria": "移动端导航",
@@ -2152,6 +2154,18 @@
     "recommendationReset": "推荐设置已恢复。"
   },
   "collections": {
+    "nature": {
+      "title": "自然风景壁纸",
+      "metaTitle": "免费自然风景壁纸｜手机与电脑",
+      "intro": "探索森林、山峦、湖泊、海底世界和极光壁纸。查看原图尺寸，免费下载安装，无需注册。",
+      "metaDescription": "探索森林、山峦、湖泊、海底世界和极光壁纸。查看原图尺寸，免费下载安装，无需注册。"
+    },
+    "dark": {
+      "title": "暗黑风格壁纸",
+      "metaTitle": "免费暗黑风格壁纸｜手机与电脑",
+      "intro": "探索暗色山景、哥特城堡、暗黑奇幻和深色抽象艺术。按设备选择合适比例，免费下载原图。",
+      "metaDescription": "探索暗色山景、哥特城堡、暗黑奇幻和深色抽象艺术。按设备选择合适比例，免费下载原图。"
+    },
     "phone": {
       "title": "免费手机壁纸",
       "metaTitle": "免费手机壁纸",

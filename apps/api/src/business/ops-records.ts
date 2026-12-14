@@ -3,13 +3,13 @@ import {AppError} from "../errors/app-error.js";
 
 export const PAGE_SIZE=30;
 export type RecordKind="users"|"wallets"|"ledger"|"orders"|"jobs";
-const choices={
+const choices:Record<RecordKind,readonly string[]>={
   users:["active","suspended","deletion_requested"],
   wallets:[],
   ledger:["purchase","refund","generation.captured","generation.reserved","generation.released","generation.mock","welcome.granted","welcome.expired","ops.grant"],
   orders:["pending","paid","failed","canceled","refunded","disputed"],
   jobs:["queued","running","succeeded","failed"]
-} satisfies Record<RecordKind,string[]>;
+};
 export const RECORD_LABELS:Record<RecordKind,string>={users:"用户管理",wallets:"积分余额",ledger:"积分流水",orders:"支付订单",jobs:"AI 创作订单"};
 export function isRecordKind(value:unknown):value is RecordKind{
   return typeof value==="string"&&Object.hasOwn(RECORD_LABELS,value);

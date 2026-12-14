@@ -1,5 +1,6 @@
 {
   "liveGallery": {
+    "browseAll": "Voir les {count} fonds animés",
     "categories": "Catégories",
     "fantasy": "Fantaisie et gothique",
     "anime": "Anime et mecha",
@@ -170,6 +171,7 @@
     "detailTitleSuffix": "Fond d'écran"
   },
   "nav": {
+    "liveWallpapers": "Fonds animés",
     "tools": "Outils",
     "mainAria": "Principal",
     "mobileAria": "Mobile",
@@ -2152,6 +2154,18 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "nature": {
+      "title": "Fonds d’écran nature",
+      "metaTitle": "Fonds d’écran nature gratuits pour mobile et PC",
+      "intro": "Découvrez des forêts, montagnes, lacs, paysages sous-marins et aurores. Vérifiez les dimensions originales et téléchargez les images disponibles gratuitement, sans inscription.",
+      "metaDescription": "Découvrez des forêts, montagnes, lacs, paysages sous-marins et aurores. Vérifiez les dimensions originales et téléchargez les images disponibles gratuitement, sans inscription."
+    },
+    "dark": {
+      "title": "Fonds d’écran sombres",
+      "metaTitle": "Fonds d’écran sombres gratuits pour mobile et PC",
+      "intro": "Découvrez des montagnes sombres, châteaux gothiques, univers de dark fantasy et œuvres abstraites aux teintes profondes. Choisissez le format de votre écran et téléchargez l’original gratuitement.",
+      "metaDescription": "Découvrez des montagnes sombres, châteaux gothiques, univers de dark fantasy et œuvres abstraites aux teintes profondes. Choisissez le format de votre écran et téléchargez l’original gratuitement."
+    },
     "phone": {
       "title": "Fonds d’écran gratuits pour téléphone",
       "metaTitle": "Fonds d’écran gratuits pour téléphone",

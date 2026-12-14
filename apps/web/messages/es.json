@@ -1,5 +1,6 @@
 {
   "liveGallery": {
+    "browseAll": "Ver los {count} fondos animados",
     "categories": "Categorías",
     "fantasy": "Fantasía y gótico",
     "anime": "Anime y mecha",
@@ -170,6 +171,7 @@
     "detailTitleSuffix": "Fondo de pantalla"
   },
   "nav": {
+    "liveWallpapers": "Fondos animados",
     "tools": "Herramientas",
     "mainAria": "Principal",
     "mobileAria": "Móvil",
@@ -2152,6 +2154,18 @@
     "recommendationReset": "Se restauraron los ajustes recomendados."
   },
   "collections": {
+    "nature": {
+      "title": "Fondos de naturaleza",
+      "metaTitle": "Fondos de naturaleza gratis para móvil y PC",
+      "intro": "Explora bosques, montañas, lagos, paisajes submarinos y auroras. Comprueba el tamaño original y descarga las imágenes disponibles gratis, sin registro.",
+      "metaDescription": "Explora bosques, montañas, lagos, paisajes submarinos y auroras. Comprueba el tamaño original y descarga las imágenes disponibles gratis, sin registro."
+    },
+    "dark": {
+      "title": "Fondos oscuros",
+      "metaTitle": "Fondos oscuros gratis para móvil y PC",
+      "intro": "Descubre montañas sombrías, castillos góticos, fantasía oscura y arte abstracto de tonos profundos. Elige la proporción de tu pantalla y descarga el original gratis.",
+      "metaDescription": "Descubre montañas sombrías, castillos góticos, fantasía oscura y arte abstracto de tonos profundos. Elige la proporción de tu pantalla y descarga el original gratis."
+    },
     "phone": {
       "title": "Fondos de pantalla para móvil gratis",
       "metaTitle": "Fondos de pantalla para móvil gratis",

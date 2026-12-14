@@ -85,7 +85,7 @@ export function readVideoCreditsDraft(storage: DraftStorage, consume = false, no
     const d = value.draft;
     if (!d || typeof d.prompt !== "string" || d.prompt.length > 800 || typeof d.motionPrompt !== "string" || d.motionPrompt.length > 500
       || !isHistoryDevice(d.device) || !ASPECT_RATIOS.some(r=>r.id===d.ratio)
-      || (d.duration !== 3 && d.duration !== 5) || (d.sourceMode !== "text" && d.sourceMode !== "image")
+      || (d.duration !== 3 && d.duration !== 4 && d.duration !== 5) || (d.sourceMode !== "text" && d.sourceMode !== "image")
       || (d.styleId !== null && (typeof d.styleId !== "string" || !findStyle(d.styleId)))) return null;
     if (consume) storage.removeItem(KEY);
     return {prompt:d.prompt,motionPrompt:d.motionPrompt,styleId:d.styleId,device:d.device,ratio:d.ratio,duration:d.duration,sourceMode:d.sourceMode};

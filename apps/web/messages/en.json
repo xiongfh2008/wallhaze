@@ -1,5 +1,6 @@
 {
   "liveGallery": {
+    "browseAll": "Browse all {count} live wallpapers",
     "categories": "Categories",
     "fantasy": "Fantasy & gothic",
     "anime": "Anime & mecha",
@@ -170,6 +171,7 @@
     "detailTitleSuffix": "Free Wallpaper"
   },
   "nav": {
+    "liveWallpapers": "Live Wallpapers",
     "tools": "Tools",
     "mainAria": "Main",
     "mobileAria": "Mobile",
@@ -2152,6 +2154,18 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "nature": {
+      "title": "Nature Wallpapers",
+      "metaTitle": "Free Nature Wallpapers for Phone & Desktop",
+      "intro": "Browse tranquil forests, mountains, lakes, underwater scenes and northern lights. Check the original dimensions and download eligible images free, without signing up.",
+      "metaDescription": "Browse tranquil forests, mountains, lakes, underwater scenes and northern lights. Check the original dimensions and download eligible images free, without signing up."
+    },
+    "dark": {
+      "title": "Dark Wallpapers",
+      "metaTitle": "Free Dark Wallpapers for Phone & Desktop",
+      "intro": "Discover moody mountain landscapes, gothic castles, dark fantasy and deep-toned abstract art. Choose a native screen ratio and download the original for free.",
+      "metaDescription": "Discover moody mountain landscapes, gothic castles, dark fantasy and deep-toned abstract art. Choose a native screen ratio and download the original for free."
+    },
     "phone": {
       "title": "Free Phone Wallpapers",
       "metaTitle": "Free Phone Wallpapers",

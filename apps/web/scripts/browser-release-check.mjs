@@ -53,6 +53,8 @@ try {
       ["/gradient-wallpaper-generator", messages.wallpaperTools.gradientTitle],
       ["/wallpaper-resizer", messages.resizer.title],
       ["/live-wallpapers", messages.liveGallery.title],
+      ["/wallpapers/collections/nature", messages.collections.nature.title],
+      ["/wallpapers/collections/dark", messages.collections.dark.title],
     ]) {
       step = locale + path;
       await open(prefix + path);
@@ -65,6 +67,14 @@ try {
   }
   // Locale negotiation uses the previous locale cookie. Reset it before English-only interactions.
   await context.clearCookies();
+  step = "homepage discovery links";
+  await open("/");
+  const liveSection=page.locator("main #featured-live");
+  await liveSection.waitFor();
+  assert.ok(await liveSection.locator('a[href="/live-wallpapers"]').count()>=1);
+  assert.equal(await liveSection.locator("video").count(),0);
+  for(const slug of ["nature","dark"]) assert.ok(await page.locator('main a[href="/wallpapers/collections/'+slug+'"]').count()>=1);
+  console.log("PASS homepage curated and live gallery entry points");
   step = "solid export and input validation";
   await open("/solid-color-wallpaper-generator");
   assert.equal(await page.locator("html").getAttribute("lang"), "en");

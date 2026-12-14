@@ -376,6 +376,7 @@ export default function Header({
 
   const navLinks: NavLink[] = [
     { label: t("explore"), href: "/wallpapers" },
+    { label: t("liveWallpapers"), href: "/live-wallpapers" },
     { label: t("tools"), href: "/wallpaper-tools" },
     { label: t("studio"), href: "/studio" },
     { label: t("pricing"), href: "/pricing" },

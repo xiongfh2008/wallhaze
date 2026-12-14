@@ -6,6 +6,7 @@ import { HTML_LANG, routing } from "@/i18n/routing";
 import { absoluteLocaleUrl, languageAlternates, OG_LOCALE, SITE_URL } from "@/lib/seo";
 import CollectionLinks from "@/components/CollectionLinks";
 import CtaSection from "@/components/CtaSection";
+import FeaturedLiveWallpapers from "@/components/FeaturedLiveWallpapers";
 import FeaturedWallpapers from "@/components/FeaturedWallpapers";
 import Footer from "@/components/Footer";
 import SharePage from "@/components/SharePage";
@@ -121,6 +122,7 @@ export default async function Home({
         </div>
         <TrendingMarquee />
         <FeaturedWallpapers />
+        <FeaturedLiveWallpapers />
         <section className="mx-auto max-w-6xl px-6 py-10"><WallpaperToolLinks /></section>
         <StudioIntro />
         <PopularStyles />

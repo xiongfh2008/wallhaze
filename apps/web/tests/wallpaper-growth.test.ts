@@ -51,3 +51,18 @@ describe("wallpaper growth tools", () => {
     }
   });
 });
+
+describe("curated search landing pages",()=>{
+  it("publishes substantial, rights-cleared nature and dark collections in all seven languages",()=>{
+    const urls=new Set(sitemap().map(x=>x.url));
+    for(const slug of ["nature","dark"]){
+      const collection=getCollection(slug);
+      expect(collection,slug).not.toBeNull();
+      const works=getCollectionWallpapers(collection!);
+      expect(works.length,slug).toBeGreaterThanOrEqual(8);
+      expect(works.some(w=>w.id===collection!.coverId)).toBe(true);
+      expect(works.every(w=>w.canPubliclyDisplay&&w.canOfferDownload&&!!w.image)).toBe(true);
+      for(const locale of routing.locales)expect(urls.has(absoluteLocaleUrl(locale,"/wallpapers/collections/"+slug))).toBe(true);
+    }
+  });
+});

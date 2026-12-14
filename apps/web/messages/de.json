@@ -1,5 +1,6 @@
 {
   "liveGallery": {
+    "browseAll": "Alle {count} Live-Wallpaper ansehen",
     "categories": "Kategorien",
     "fantasy": "Fantasy und Gothic",
     "anime": "Anime und Mecha",
@@ -170,6 +171,7 @@
     "detailTitleSuffix": "Gratis Wallpaper"
   },
   "nav": {
+    "liveWallpapers": "Live-Wallpaper",
     "tools": "Tools",
     "mainAria": "Hauptnavigation",
     "mobileAria": "Mobil",
@@ -2152,6 +2154,18 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "nature": {
+      "title": "Natur-Wallpaper",
+      "metaTitle": "Kostenlose Natur-Wallpaper für Handy und PC",
+      "intro": "Entdecke Wälder, Berge, Seen, Unterwasserwelten und Polarlichter. Prüfe die Originalmaße und lade freigegebene Bilder kostenlos ohne Anmeldung herunter.",
+      "metaDescription": "Entdecke Wälder, Berge, Seen, Unterwasserwelten und Polarlichter. Prüfe die Originalmaße und lade freigegebene Bilder kostenlos ohne Anmeldung herunter."
+    },
+    "dark": {
+      "title": "Dunkle Wallpaper",
+      "metaTitle": "Kostenlose dunkle Wallpaper für Handy und PC",
+      "intro": "Entdecke düstere Berglandschaften, gotische Schlösser, Dark Fantasy und abstrakte Kunst in dunklen Farbtönen. Wähle ein passendes Seitenverhältnis und lade das Original kostenlos herunter.",
+      "metaDescription": "Entdecke düstere Berglandschaften, gotische Schlösser, Dark Fantasy und abstrakte Kunst in dunklen Farbtönen. Wähle ein passendes Seitenverhältnis und lade das Original kostenlos herunter."
+    },
     "phone": {
       "title": "Kostenlose Handy-Hintergrundbilder",
       "metaTitle": "Kostenlose Handy-Hintergrundbilder",

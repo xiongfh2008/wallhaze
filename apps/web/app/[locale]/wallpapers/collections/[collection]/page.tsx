@@ -52,7 +52,7 @@ export async function generateMetadata({
   if (!hasLocale(routing.locales, locale)) return {};
   const collection = getCollection(slug);
   if (!collection) return {};
-  const t = await getTranslations("collections");
+  const t = await getTranslations({ locale, namespace: "collections" });
   const metaTitleKey = `${collection.slug}.metaTitle`;
   const metaDescriptionKey = `${collection.slug}.metaDescription`;
   const title = t.has(metaTitleKey) ? t(metaTitleKey) : t(`${collection.slug}.title`);
