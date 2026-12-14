@@ -346,6 +346,12 @@
     "resize": "サイズ調整とプレビュー"
   },
   "detail": {
+    "fileFacts": "画像情報",
+    "fileSummary": "{title} は {width} × {height} の {format} 壁紙です。対応形式：{devices}。",
+    "fileSize": "元ファイルサイズ：{size} KiB。",
+    "freePersonal": "許可された個人利用向けに登録不要で無料ダウンロードできます。",
+    "displayOnly": "閲覧のみ。元画像のダウンロードはできません。",
+    "setupGuide": "壁紙の設定ガイド",
     "backToGallery": "ギャラリーに戻る",
     "download": "ダウンロード",
     "downloading": "ダウンロード中…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "推奨設定に戻しました。"
   },
   "collections": {
+    "relatedCollections": "関連コレクション",
+    "sharedWallpapers": "共通の壁紙 {count} 枚",
     "tablet": {
       "title": "無料タブレット壁紙",
       "metaTitle": "iPad・Android タブレット向け無料壁紙",

@@ -104,10 +104,21 @@ try {
   console.log("PASS actual PNG pixels and invalid input");
   step = "gradient export";
   await open("/gradient-wallpaper-generator");
-  await page.locator('main input[type="text"][maxlength="7"]').nth(0).fill("#ff0000");
-  await page.locator('main input[type="text"][maxlength="7"]').nth(1).fill("#0000ff");
-  await page.locator('main input[type="number"]').nth(0).fill("128");
-  await page.locator('main input[type="number"]').nth(1).fill("192");
+  const colors=page.locator('main input[type="text"][maxlength="7"]');
+  const sizes=page.locator('main input[type="number"]');
+  // Controlled invalid state proves hydration before submitting export.
+  let hydrated=false;
+  for(let attempt=0;attempt<3&&!hydrated;attempt++){
+    await colors.nth(0).fill("#ff0000");
+    await colors.nth(0).fill("bad");
+    hydrated=await page.waitForFunction(()=>document.querySelector('main input[type="text"][maxlength="7"]')?.getAttribute("aria-invalid")==="true",null,{timeout:3000}).then(()=>true,()=>false);
+  }
+  assert.equal(hydrated,true,"Gradient input must hydrate");
+  await colors.nth(0).fill("#ff0000");
+  await colors.nth(1).fill("#0000ff");
+  await sizes.nth(0).fill("128");
+  await sizes.nth(1).fill("192");
+  await page.waitForFunction(()=>{const n=[...document.querySelectorAll('main input[type="number"]')];return n[0]?.value==="128"&&n[1]?.value==="192";});
   const gradient = await decode(await download(page.getByRole("button", { name: "Download PNG", exact: true })));
   assert.equal(gradient.width, 128); assert.equal(gradient.height, 192);
   assert.notDeepEqual(gradient.left, gradient.right);
@@ -135,6 +146,12 @@ try {
   assert.equal(originalBytes.length, 250074);
   assert.equal(createHash("sha256").update(originalBytes).digest("hex"), "e759ea1e55ec110ddbf8527038e47f01d95ee5e8b05310d65e2faa6af0b0744d");
   console.log("PASS exact original file SHA256");
+  await page.locator("#file-facts-title").waitFor();
+  const facts=await page.locator("#file-facts-title").locator("..").innerText();
+  assert.ok(facts.includes("PNG")||facts.includes("JPEG")||facts.includes("WebP"));
+  const nodes=await page.locator('script[type="application/ld+json"]').evaluateAll(elements=>elements.flatMap(e=>{try{return [JSON.parse(e.textContent||"")].flat();}catch{return [];}}));
+  const image=nodes.find(n=>n["@type"]==="ImageObject");assert.ok(image&&image.encodingFormat&&image.contentUrl);
+  console.log("PASS public image file facts and structured metadata");
   step = "device creation links and unavailable price";
   for (const [label, device, ratio] of [["Phone", "phone", "9:16"], ["Tablet", "tablet", "3:4"], ["Desktop", "desktop", "16:9"]]) {
     const link = page.locator("main a[data-create-mode]").filter({ hasText: new RegExp("^" + label + "$") });

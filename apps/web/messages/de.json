@@ -346,6 +346,12 @@
     "resize": "Größe und Vorschau"
   },
   "detail": {
+    "fileFacts": "Dateiinformationen",
+    "fileSummary": "{title} ist ein {format}-Wallpaper mit {width} × {height} Pixeln. Natives Format: {devices}.",
+    "fileSize": "Originaldateigröße: {size} KiB.",
+    "freePersonal": "Kostenloser Originaldownload für erlaubte private Nutzung, ohne Anmeldung.",
+    "displayOnly": "Nur zur Ansicht; kein Originaldownload verfügbar.",
+    "setupGuide": "Wallpaper-Einrichtungsratgeber",
     "backToGallery": "Zurück zur Galerie",
     "download": "Herunterladen",
     "downloading": "Wird heruntergeladen…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "relatedCollections": "Verwandte Sammlungen entdecken",
+    "sharedWallpapers": "{count} gemeinsame Wallpaper",
     "tablet": {
       "title": "Kostenlose Tablet-Wallpaper",
       "metaTitle": "Kostenlose Wallpaper für iPad und Android-Tablets",

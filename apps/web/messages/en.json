@@ -346,6 +346,12 @@
     "resize": "Resize & preview"
   },
   "detail": {
+    "fileFacts": "File facts",
+    "fileSummary": "{title} is a {width} × {height} {format} wallpaper. Native format: {devices}.",
+    "fileSize": "Original file size: {size} KiB.",
+    "freePersonal": "Free original download for permitted personal use; no registration required.",
+    "displayOnly": "Available to view only; original download is not offered.",
+    "setupGuide": "Wallpaper setup guide",
     "backToGallery": "Back to Gallery",
     "download": "Download",
     "downloading": "Downloading…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "relatedCollections": "Explore related collections",
+    "sharedWallpapers": "{count} shared wallpapers",
     "tablet": {
       "title": "Free Tablet Wallpapers",
       "metaTitle": "Free Tablet Wallpapers for iPad & Android Tablets",

@@ -9,6 +9,7 @@ import {
   getCollection,
   getCollectionWallpapers,
   collectionGroups,
+  relatedCollections,
 } from "@/lib/collections";
 import {
   absoluteLocaleUrl,
@@ -116,7 +117,8 @@ export default async function WallpaperCollectionPage({
     ...group,
     heading: t(`${headings}.${group.id}`),
   }));
-  const ordered = groups.flatMap((group) => group.works);
+  const ordered = Array.from(new Map(groups.flatMap((group) => group.works).map(w=>[w.id,w])).values());
+  const neighbors=relatedCollections(collection);
   const phone = groups.find((group) => group.id === "phone");
   const desktop = groups.find((group) => group.id === "desktop");
   // Don't publish stale counts or a link to a withdrawn original.
@@ -257,6 +259,10 @@ export default async function WallpaperCollectionPage({
             </div>
           </section>
         ))}
+        {neighbors.length>0 && <section className="mt-12 border-t border-white/10 pt-6" aria-labelledby="related-collections-title">
+          <h2 id="related-collections-title" className="text-xl font-semibold">{t("relatedCollections")}</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{neighbors.map(({collection:other,shared})=><li key={other.slug}><Link href={`/wallpapers/collections/${other.slug}`} className="block rounded-xl border border-white/10 p-4 hover:border-violet-400/50"><span className="font-medium">{t(`${other.slug}.title`)}</span><span className="mt-1 block text-sm text-zinc-400">{t("sharedWallpapers",{count:shared})}</span></Link></li>)}</ul>
+        </section>}
       </main>
       <Footer />
       <script

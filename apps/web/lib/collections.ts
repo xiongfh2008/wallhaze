@@ -103,3 +103,9 @@ export function collectionGroups(collection: WallpaperCollection) {
     works: items.filter((item) => item.nativeDevices.includes(device)),
   })).filter((group) => group.works.length > 0);
 }
+
+/** Rank related collections by real shared downloadable works, excluding self. */
+export function relatedCollections(collection:WallpaperCollection,limit=4){
+ const ids=new Set(getCollectionWallpapers(collection).map(w=>w.id));
+ return WALLPAPER_COLLECTIONS.filter(x=>x.slug!==collection.slug).map(x=>({collection:x,shared:getCollectionWallpapers(x).filter(w=>ids.has(w.id)).length})).filter(x=>x.shared>0).sort((a,b)=>b.shared-a.shared).slice(0,limit);
+}

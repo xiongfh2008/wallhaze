@@ -346,6 +346,12 @@
     "resize": "크기 조절 및 미리보기"
   },
   "detail": {
+    "fileFacts": "원본 파일 정보",
+    "fileSummary": "{title}은(는) {width} × {height} {format} 배경화면입니다. 기본 형식: {devices}.",
+    "fileSize": "원본 파일 크기: {size} KiB.",
+    "freePersonal": "허용된 개인 용도로 가입 없이 무료 원본 다운로드가 가능합니다.",
+    "displayOnly": "보기 전용이며 원본 다운로드는 제공되지 않습니다.",
+    "setupGuide": "배경화면 설정 가이드",
     "backToGallery": "갤러리로 돌아가기",
     "download": "다운로드",
     "downloading": "다운로드 중…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "추천 설정으로 복원했습니다."
   },
   "collections": {
+    "relatedCollections": "관련 컬렉션",
+    "sharedWallpapers": "공통 배경화면 {count}개",
     "tablet": {
       "title": "무료 태블릿 배경화면",
       "metaTitle": "iPad 및 Android 태블릿용 무료 배경화면",

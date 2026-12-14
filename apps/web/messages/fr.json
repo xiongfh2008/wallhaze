@@ -346,6 +346,12 @@
     "resize": "Recadrer et prévisualiser"
   },
   "detail": {
+    "fileFacts": "Informations du fichier",
+    "fileSummary": "{title} est un fond {format} de {width} × {height}. Format natif : {devices}.",
+    "fileSize": "Taille du fichier original : {size} KiB.",
+    "freePersonal": "Téléchargement original gratuit pour un usage personnel autorisé, sans inscription.",
+    "displayOnly": "Consultation uniquement ; téléchargement original indisponible.",
+    "setupGuide": "Guide de configuration",
     "backToGallery": "Retour à la galerie",
     "download": "Télécharger",
     "downloading": "Téléchargement…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "relatedCollections": "Collections associées",
+    "sharedWallpapers": "{count} fonds en commun",
     "tablet": {
       "title": "Fonds gratuits pour tablette",
       "metaTitle": "Fonds d’écran gratuits pour iPad et tablettes Android",

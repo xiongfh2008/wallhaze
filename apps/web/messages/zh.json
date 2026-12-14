@@ -346,6 +346,12 @@
     "resize": "调整尺寸与预览"
   },
   "detail": {
+    "fileFacts": "原图信息",
+    "fileSummary": "{title} 为 {width} × {height} 像素的 {format} 壁纸，原生适配类型：{devices}。",
+    "fileSize": "原图文件大小：{size} KiB。",
+    "freePersonal": "允许的个人用途可免费下载原图，无需注册。",
+    "displayOnly": "仅供浏览，不提供原图下载。",
+    "setupGuide": "壁纸设置教程",
     "backToGallery": "返回画廊",
     "download": "下载",
     "downloading": "下载中…",
@@ -2154,6 +2160,8 @@
     "recommendationReset": "推荐设置已恢复。"
   },
   "collections": {
+    "relatedCollections": "探索相关壁纸合集",
+    "sharedWallpapers": "{count} 张共有壁纸",
     "tablet": {
       "title": "免费平板壁纸",
       "metaTitle": "免费平板壁纸｜iPad 与安卓平板",
