@@ -42,6 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/wallpapers", priority: 0.9, changeFrequency: "weekly" },
     ...(publicLiveWallpapers().length ? [{ path: "/live-wallpapers", priority: 0.7, changeFrequency: "monthly" as const }] : []),
+    { path: "/live-wallpaper-guide", priority: 0.6, changeFrequency: "monthly" },
+    ...publicLiveWallpapers().map(item => ({path: "/live-wallpapers/" + item.id, priority: 0.6, changeFrequency: "monthly" as const, image: item.poster})),
     // Curated thematic collections (Dreamcore, Anime) — only slugs defined
     // in lib/collections.ts; membership comes from the cleared public list.
     ...WALLPAPER_COLLECTIONS.map((collection) => ({

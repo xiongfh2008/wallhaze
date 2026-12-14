@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { publicLiveWallpapers } from "@/lib/public-live-wallpapers";
+import { publicLiveWallpapers, LIVE_GROUPS, liveGroup } from "@/lib/public-live-wallpapers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
@@ -31,22 +31,34 @@ export default async function LiveGallery({ params }: Props) {
       <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">{t("title")}</h1>
       <p className="mt-3 max-w-3xl text-zinc-300">{t("intro")}</p>
       <Link href="/wallpapers" className="mt-4 inline-block text-sm text-violet-300 hover:underline">{t("staticLink")}</Link>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map(item => <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
+      <nav aria-label={t("categories")} className="mt-6 flex flex-wrap gap-3">
+        {LIVE_GROUPS.filter(group => items.some(item => liveGroup(item.id) === group)).map(group => <a key={group} href={"#" + group} className="rounded-full border border-white/15 px-4 py-2 text-sm">{t(group)}</a>)}
+        <Link href="/live-wallpaper-guide" className="rounded-full border border-violet-400/30 px-4 py-2 text-sm text-violet-200">{t("guideTitle")}</Link>
+      </nav>
+      {LIVE_GROUPS.map(group => {
+        const members = items.filter(item => liveGroup(item.id) === group);
+        if (!members.length) return null;
+        return <section key={group} id={group} className="mt-8 scroll-mt-24">
+          <h2 className="mb-4 text-xl font-semibold">{t(group)}</h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {members.map(item => <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
           <div style={{aspectRatio: item.width + "/" + item.height}}>
             <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds} label={t(item.id)} />
           </div>
           <div className="space-y-3 p-4">
-            <h2 className="text-lg font-medium">{t(item.id)}</h2>
+            <h3 className="text-lg font-medium"><Link href={`/live-wallpapers/${item.id}`} className="hover:underline">{t(item.id)}</Link></h3>
             <p className="text-xs text-zinc-400">{item.width} × {item.height} · {item.durationSeconds}s · {item.devices.map(device => d(device)).join(" / ")}</p>
             <a href={item.video} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-4 text-sm font-medium text-white">{live("downloadMp4")}</a>
           </div>
         </article>)}
-      </div>
+          </div>
+        </section>;
+      })}
       <section className="mt-10 space-y-3 rounded-2xl border border-white/10 p-5 text-sm leading-relaxed text-zinc-300">
         <h2 className="text-xl font-semibold text-white">{t("setupTitle")}</h2>
         <p>{t("note")}</p>
         <p>{live("platformNote")}</p>
+        <Link href="/live-wallpaper-guide" className="block text-violet-300 hover:underline">{t("guideTitle")}</Link>
         <Link href="/studio?media=video" prefetch={false} className="inline-block text-violet-300 hover:underline">{t("create")}</Link>
       </section>
     </main>

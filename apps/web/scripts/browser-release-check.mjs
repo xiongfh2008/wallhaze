@@ -161,6 +161,17 @@ try {
   assert.equal(mp4.subarray(4, 8).toString("ascii"), "ftyp");
   await page.screenshot({ path: evidence + "/live-desktop.png", fullPage: true });
   console.log("PASS live wallpaper playback and real MP4");
+  step = "live detail and setup guide";
+  await page.getByRole("link", {name:"Haunted Manor",exact:true}).click();
+  await page.waitForURL("**/live-wallpapers/haunted-manor");
+  await page.getByRole("heading",{level:1,name:/Haunted Manor/}).waitFor();
+  assert.equal(await page.locator(\'head link[rel="canonical"]\').getAttribute("href"),"https://wallhaze.com/live-wallpapers/haunted-manor");
+  assert.equal(await page.locator("main video").count(),1);
+  await page.getByRole("link",{name:"How to set a live wallpaper",exact:true}).first().click();
+  await page.waitForURL("**/live-wallpaper-guide");
+  await page.getByRole("heading",{level:1,name:"How to set a live wallpaper"}).waitFor();
+  for (const id of ["windows","mac","android","ios"]) assert.equal(await page.locator("#"+id+" a").count(),1);
+  console.log("PASS live detail and platform setup guide");
 } catch (error) {
   console.error("FAIL", step, error);
   await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});

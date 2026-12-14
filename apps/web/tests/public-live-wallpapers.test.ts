@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { publicLiveWallpapers } from "@/lib/public-live-wallpapers";
+import { publicLiveWallpapers, getPublicLiveWallpaper, liveGroup, LIVE_GROUPS } from "@/lib/public-live-wallpapers";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
 import { LIVE_DEMOS, ARCHIVED_LIVE_DEMOS } from "@/lib/live-demos";
 import { routing } from "@/i18n/routing";
@@ -24,8 +24,21 @@ describe("live wallpaper gallery", () => {
     }
     expect(publicLiveWallpapers([])).toEqual([]);
   });
+  it("resolves only approved details and groups all current videos", () => {
+    for (const item of publicLiveWallpapers()) {
+      expect(getPublicLiveWallpaper(item.id)?.id).toBe(item.id);
+      expect(LIVE_GROUPS).toContain(liveGroup(item.id));
+      expect(getPublicLiveWallpaper(item.id, [])).toBeNull();
+    }
+    for (const item of ARCHIVED_LIVE_DEMOS) expect(getPublicLiveWallpaper(item.id)).toBeNull();
+    expect(getPublicLiveWallpaper("not-a-video")).toBeNull();
+  });
   it("publishes the gallery in each language sitemap", () => {
     const urls = new Set(sitemap().map(x => x.url));
-    for (const locale of routing.locales) expect(urls.has(absoluteLocaleUrl(locale, "/live-wallpapers"))).toBe(true);
+    for (const locale of routing.locales) {
+      expect(urls.has(absoluteLocaleUrl(locale, "/live-wallpapers"))).toBe(true);
+      expect(urls.has(absoluteLocaleUrl(locale, "/live-wallpaper-guide"))).toBe(true);
+      for (const item of publicLiveWallpapers()) expect(urls.has(absoluteLocaleUrl(locale, "/live-wallpapers/" + item.id))).toBe(true);
+    }
   });
 });
