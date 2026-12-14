@@ -1,5 +1,6 @@
 // Real Chromium release checks. Only local preview traffic; no production API.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -107,8 +108,11 @@ try {
   step = "desktop detail original and Studio link";
   await page.setViewportSize({ width: 1440, height: 900 });
   await open("/wallpapers/b2-magic-forest-well");
-  const original = page.getByRole("button", { name: /Original.*×/ }).first();
-  assert.ok((await download(original)).length > 1000);
+  const original = page.getByRole("button", { name: /^Download original · \d+ × \d+$/ });
+  const originalBytes = await download(original);
+  assert.equal(originalBytes.length, 250074);
+  assert.equal(createHash("sha256").update(originalBytes).digest("hex"), "e759ea1e55ec110ddbf8527038e47f01d95ee5e8b05310d65e2faa6af0b0744d");
+  console.log("PASS exact original file SHA256");
   const studioLink = page.locator("main a[data-create-mode]").first();
   const href = await studioLink.getAttribute("href");
   assert.ok(href?.startsWith("/studio?"), "Expected Studio handoff");
