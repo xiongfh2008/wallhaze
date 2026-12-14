@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "無料ライブ壁紙",
+    "intro": "デスクトップ向けのオリジナル無音 MP4 ループをプレビューしてダウンロード。ダウンロードにアカウントや AI クレジットは不要です。",
+    "staticLink": "静止画の壁紙を見る",
+    "setupTitle": "ライブ壁紙の設定",
+    "create": "自分のライブ壁紙を作成 · クレジットが必要",
+    "note": "既存の AI 生成動画です。新たに生成することはありません。対応する壁紙アプリや OS の機能を利用してください。MP4 だけでは壁紙に設定されません。",
+    "haunted-manor": "幽霊屋敷",
+    "sakura-night-anime": "桜の夜",
+    "seoul-neon-rain": "ソウルのネオン雨",
+    "mecha-awakening": "メカの覚醒",
+    "interstellar-frontier": "星間のフロンティア",
+    "dragon-realm": "ドラゴンの領域"
+  },
   "wallpaperDiscovery": {
     "color": "色",
     "scene": "場面・モチーフ",

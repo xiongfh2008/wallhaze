@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "Fonds d’écran animés gratuits",
+    "intro": "Prévisualisez et téléchargez des boucles MP4 originales et silencieuses pour ordinateur. Aucun compte ni crédit IA n’est requis pour ces téléchargements.",
+    "staticLink": "Voir les fonds statiques",
+    "setupTitle": "Configurer un fond animé",
+    "create": "Créez votre fond animé · Crédits requis",
+    "note": "Ces vidéos IA existent déjà : aucune nouvelle génération. Utilisez une application ou fonction système compatible. Le fichier MP4 n’installe pas le fond automatiquement.",
+    "haunted-manor": "Manoir hanté",
+    "sakura-night-anime": "Nuit de sakura",
+    "seoul-neon-rain": "Pluie néon à Séoul",
+    "mecha-awakening": "Réveil du mecha",
+    "interstellar-frontier": "Frontière interstellaire",
+    "dragon-realm": "Royaume du dragon"
+  },
   "wallpaperDiscovery": {
     "color": "Couleur",
     "scene": "Scène / sujet",

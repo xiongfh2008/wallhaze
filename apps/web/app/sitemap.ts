@@ -3,6 +3,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL, absoluteLocaleUrl, languageAlternates } from "@/lib/seo";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
 import { WALLPAPER_COLLECTIONS } from "@/lib/collections";
+import { publicLiveWallpapers } from "@/lib/public-live-wallpapers";
 import { getCommunityWorks } from "@/lib/community";
 
 /**
@@ -40,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/wallpapers", priority: 0.9, changeFrequency: "weekly" },
+    ...(publicLiveWallpapers().length ? [{ path: "/live-wallpapers", priority: 0.7, changeFrequency: "monthly" as const }] : []),
     // Curated thematic collections (Dreamcore, Anime) — only slugs defined
     // in lib/collections.ts; membership comes from the cleared public list.
     ...WALLPAPER_COLLECTIONS.map((collection) => ({

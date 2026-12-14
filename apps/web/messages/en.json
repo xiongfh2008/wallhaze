@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "Free Live Wallpapers",
+    "intro": "Preview and download original silent MP4 loops for desktop screens. No account or AI credits required for these downloads.",
+    "staticLink": "Browse static wallpapers",
+    "setupTitle": "Set a live wallpaper",
+    "create": "Create your own live wallpaper · Credits required",
+    "note": "These are existing AI-generated videos, not new generations. Use a compatible wallpaper application or operating system feature; the MP4 itself does not install a wallpaper.",
+    "haunted-manor": "Haunted Manor",
+    "sakura-night-anime": "Sakura Night",
+    "seoul-neon-rain": "Seoul Neon Rain",
+    "mecha-awakening": "Mecha Awakening",
+    "interstellar-frontier": "Interstellar Frontier",
+    "dragon-realm": "Dragon Realm"
+  },
   "wallpaperDiscovery": {
     "color": "Color",
     "scene": "Scene / subject",

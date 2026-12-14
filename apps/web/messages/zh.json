@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "免费动态壁纸",
+    "intro": "预览并下载适合电脑屏幕的原创无声 MP4 循环视频。下载无需注册或消耗 AI 积分。",
+    "staticLink": "浏览静态壁纸",
+    "setupTitle": "设置动态壁纸",
+    "create": "创作自己的动态壁纸 · 需要积分",
+    "note": "这些是已经生成的 AI 视频，不会发起新生成。请使用设备支持的壁纸应用或系统功能；MP4 文件本身不会自动设置壁纸。",
+    "haunted-manor": "幽灵庄园",
+    "sakura-night-anime": "樱花之夜",
+    "seoul-neon-rain": "首尔霓虹雨",
+    "mecha-awakening": "机甲觉醒",
+    "interstellar-frontier": "星际边境",
+    "dragon-realm": "巨龙领域"
+  },
   "wallpaperDiscovery": {
     "color": "色彩",
     "scene": "场景 / 主体",

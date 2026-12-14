@@ -21,12 +21,14 @@ export default function Footer() {
   const t = useTranslations("footer");
   const tCommon = useTranslations("common");
   const tools = useTranslations("wallpaperTools");
+  const live = useTranslations("liveGallery");
 
   const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
     {
       title: t("product"),
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
+        { label: live("title"), href: "/live-wallpapers" },
         { label: tools("hubTitle"), href: "/wallpaper-tools" },
         { label: t("resizer"), href: "/wallpaper-resizer" },
         { label: tools("sizeTitle"), href: "/wallpaper-size" },

@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "Kostenlose Live-Wallpaper",
+    "intro": "Sieh dir originale stumme MP4-Schleifen für den Desktop an und lade sie herunter. Dafür brauchst du weder Konto noch KI-Credits.",
+    "staticLink": "Statische Wallpaper ansehen",
+    "setupTitle": "Live-Wallpaper einrichten",
+    "create": "Eigenes Live-Wallpaper erstellen · Credits erforderlich",
+    "note": "Diese KI-Videos wurden bereits erstellt; es wird nichts neu generiert. Nutze eine kompatible Wallpaper-App oder Systemfunktion. Die MP4-Datei richtet das Wallpaper nicht automatisch ein.",
+    "haunted-manor": "Spukvilla",
+    "sakura-night-anime": "Sakura-Nacht",
+    "seoul-neon-rain": "Neonregen in Seoul",
+    "mecha-awakening": "Mecha-Erwachen",
+    "interstellar-frontier": "Interstellare Grenze",
+    "dragon-realm": "Drachenreich"
+  },
   "wallpaperDiscovery": {
     "color": "Farbe",
     "scene": "Szene / Motiv",

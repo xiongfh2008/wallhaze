@@ -70,6 +70,7 @@ export default async function WallpapersPage({
     notFound();
   }
   setRequestLocale(locale);
+  const tLive = await getTranslations("liveGallery");
   const tGallery = await getTranslations("gallery");
   const tMeta = await getTranslations("meta");
   const tWallpapers = await getTranslations("galleryWallpapers");
@@ -100,6 +101,7 @@ export default async function WallpapersPage({
             <Link href="/wallpaper-resizer" prefetch={false} className="text-sm text-violet-300 hover:underline">
               {tGallery("resize")}
             </Link>
+            <Link href="/live-wallpapers" prefetch={false} className="text-sm text-violet-300 hover:underline">{tLive("title")}</Link>
             <SharePage surface="gallery" title={tGallery("title")} url={absoluteLocaleUrl(locale, PATH)} />
           </div>
         </div>

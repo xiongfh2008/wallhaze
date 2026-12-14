@@ -100,7 +100,7 @@ export function recordArrival(path: string) {
   if (typeof window === "undefined" || arrivalChecked) return;
   arrivalChecked = true;
   const surface = path === "/" ? "home"
-    : path === "/wallpapers" ? "gallery"
+    : ["/wallpapers", "/live-wallpapers"].includes(path) ? "gallery"
     : path === "/wallpaper-resizer" ? "resizer"
     : ["/wallpaper-tools", "/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator", "/wallpaper-guide"].includes(path) ? "tools"
     : path === "/studio" ? "studio"

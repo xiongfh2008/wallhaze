@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "무료 라이브 배경화면",
+    "intro": "데스크톱용 오리지널 무음 MP4 반복 영상을 미리 보고 다운로드하세요. 다운로드에는 계정이나 AI 크레딧이 필요하지 않습니다.",
+    "staticLink": "정적 배경화면 보기",
+    "setupTitle": "라이브 배경화면 설정",
+    "create": "나만의 라이브 배경화면 만들기 · 크레딧 필요",
+    "note": "이미 제작된 AI 영상이며 새로 생성하지 않습니다. 호환되는 배경화면 앱이나 운영체제 기능을 사용하세요. MP4만으로 배경화면이 자동 설정되지는 않습니다.",
+    "haunted-manor": "유령 저택",
+    "sakura-night-anime": "벚꽃의 밤",
+    "seoul-neon-rain": "서울 네온 빗속",
+    "mecha-awakening": "메카의 각성",
+    "interstellar-frontier": "성간 개척지",
+    "dragon-realm": "용의 영역"
+  },
   "wallpaperDiscovery": {
     "color": "색상",
     "scene": "장면 / 소재",

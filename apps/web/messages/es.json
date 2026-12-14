@@ -1,4 +1,18 @@
 {
+  "liveGallery": {
+    "title": "Fondos de pantalla animados gratis",
+    "intro": "Previsualiza y descarga bucles MP4 originales y silenciosos para escritorio. No necesitas cuenta ni créditos de IA para estas descargas.",
+    "staticLink": "Ver fondos estáticos",
+    "setupTitle": "Configurar un fondo animado",
+    "create": "Crea tu propio fondo animado · Requiere créditos",
+    "note": "Son vídeos de IA ya creados; no se genera nada nuevo. Usa una aplicación o función del sistema compatible. El archivo MP4 no instala el fondo automáticamente.",
+    "haunted-manor": "Mansión encantada",
+    "sakura-night-anime": "Noche de sakura",
+    "seoul-neon-rain": "Lluvia de neón en Seúl",
+    "mecha-awakening": "Despertar mecha",
+    "interstellar-frontier": "Frontera interestelar",
+    "dragon-realm": "Reino del dragón"
+  },
   "wallpaperDiscovery": {
     "color": "Color",
     "scene": "Escena / motivo",
