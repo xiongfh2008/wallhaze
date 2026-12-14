@@ -50,3 +50,36 @@ it("requires an authenticated allowlisted user for both HTML and JSON",async()=>
   await db.query("UPDATE users SET status='suspended' WHERE id=$1",[admin.id]);
   expect((await a.inject({url:"/ops/dashboard",headers:cookie(admin.token)})).statusCode).toBe(401);
 });
+
+it("guards record routes, limits fields, and supports exact linked searches",async()=>{
+ const a=await boot("1",admin.id);
+ const headers=cookie(admin.token);
+ for(const kind of ["users","wallets","ledger","orders","jobs"]){
+   const url="/ops/records/"+kind;
+   expect((await a.inject({url})).statusCode).toBe(401);
+   expect((await a.inject({url,headers:cookie(normal.token)})).statusCode).toBe(403);
+   const res=await a.inject({url,headers});
+   expect(res.statusCode).toBe(200);
+   expect(res.headers["cache-control"]).toContain("no-store");
+   expect(res.body).not.toContain("admin@example.test");
+   expect(res.body).not.toContain("normal@example.test");
+   expect(res.body).not.toContain("<script");
+ }
+ const users=await a.inject({url:"/ops/records/users?id="+normal.id,headers});
+ expect(users.body).toContain(normal.id);expect(users.body).not.toContain(admin.id);
+ expect(users.body).toContain("/ops/records/ledger?userId="+normal.id);
+ expect((await a.inject({url:"/ops/records/users?page=0",headers})).statusCode).toBe(400);
+ expect((await a.inject({url:"/ops/records/orders?status=unknown",headers})).statusCode).toBe(400);
+ expect((await a.inject({url:"/ops/records/not-real",headers})).statusCode).toBe(404);
+ expect((await a.inject({method:"POST",url:"/ops/records/users",headers})).statusCode).toBe(404);
+});
+it("paginates records and escapes persisted data",async()=>{
+ const a=await boot("1",admin.id);
+ for(let i=0;i<31;i++)await db.query("INSERT INTO users(id,email,password_hash,locale) VALUES($1,$2,'not-a-real-hash',$3)",["page-"+i,"page-"+i+"@example.test",i===30?"<script>evil</script>":"en"]);
+ const headers=cookie(admin.token);
+ const first=await a.inject({url:"/ops/records/users",headers});
+ expect(first.statusCode).toBe(200);expect(first.body).toContain("本页 30 条");expect(first.body).toContain("下一页");
+ expect(first.body).not.toContain("<script>evil");expect(first.body).not.toContain("not-a-real-hash");
+ const second=await a.inject({url:"/ops/records/users?page=2",headers});
+ expect(second.statusCode).toBe(200);expect(second.body).toContain("本页 3 条");expect(second.body).toContain("上一页");expect(second.body).not.toContain("下一页");
+});
