@@ -30,6 +30,7 @@ import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
 import { formatAspectRatio } from "@/lib/media";
 import WallpaperSizeLinks from "@/components/WallpaperSizeLinks";
+import DeviceCreationLinks from "@/components/DeviceCreationLinks";
 import { wallpaperSeo } from "@/lib/wallpaper-seo";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
@@ -563,6 +564,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                 </Link>
               )}
             </div>
+            {wallpaper.canOfferDownload && wallpaper.image && <DeviceCreationLinks artwork={wallpaper.id} />}
             {wallpaper.canOfferDownload && variants && variants.length > 1 && wallpaper.image ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">
