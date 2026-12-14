@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { stripServerOnlyNamespaces } from "@/lib/client-messages";
 import { HTML_LANG, routing } from "@/i18n/routing";
-import { absoluteLocaleUrl, languageAlternates, OG_LOCALE } from "@/lib/seo";
+import { absoluteLocaleUrl, languageAlternates, OG_LOCALE, PUBLIC_ROBOTS } from "@/lib/seo";
 import { CLARITY_ENABLED, CLARITY_SNIPPET } from "@/lib/analytics-consent";
 import "../globals.css";
 
@@ -43,6 +43,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL("https://wallhaze.com"),
+    robots: PUBLIC_ROBOTS,
     title: {
       // Subpages append their own title; the homepage keeps the default.
       template: "%s | WallHaze",

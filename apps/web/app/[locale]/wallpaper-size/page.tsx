@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { WALLPAPER_PRESETS, resizerHref } from "@/lib/wallpaper-presets";
 import Header from "@/components/Header";
+import ToolStudioCta from "@/components/ToolStudioCta";
 import Footer from "@/components/Footer";
 import WallpaperScreenEstimate from "@/components/WallpaperScreenEstimate";
 
@@ -50,6 +51,7 @@ export default async function Page({ params }: Props) {
           <Link href="/wallpapers">{c("exploreGallery")}</Link><Link href="/wallpaper-resizer">{t("resize")}</Link>
         </div>
       </section>
+      <ToolStudioCta />
     </main>
     <Footer />
   </div>;

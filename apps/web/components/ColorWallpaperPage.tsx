@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
+import ToolStudioCta from "@/components/ToolStudioCta";
 import Footer from "@/components/Footer";
 import ColorWallpaperGenerator from "@/components/ColorWallpaperGenerator";
 
@@ -40,6 +41,7 @@ export default async function ColorWallpaperPage({ params, mode }: ColorPageProp
           <Link href={paths[other]}>{t(`${other}Title`)}</Link>
         </div>
       </section>
+      <ToolStudioCta />
     </main><Footer />
   </div>;
 }

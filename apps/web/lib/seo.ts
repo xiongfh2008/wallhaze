@@ -11,6 +11,9 @@ import { routing, type Locale } from "@/i18n/routing";
 
 export const SITE_URL = "https://wallhaze.com";
 
+// Public display permission, not a promise of search inclusion or ranking.
+export const PUBLIC_ROBOTS = { index: true, follow: true, "max-image-preview": "large" } as const;
+
 const LOCALE_PREFIX: Record<Locale, string> = {
   en: "",
   zh: "/zh",
@@ -86,7 +89,7 @@ export function pageMetadata({
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: false } } : {}),
+    robots: noindex ? { index: false, follow: false } : PUBLIC_ROBOTS,
     alternates: {
       canonical,
       languages: languageAlternates(path),
