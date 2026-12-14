@@ -2,10 +2,12 @@
 import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.WALLHAZE_PLAYWRIGHT || "playwright");
 const base = "http://127.0.0.1:3100";
-const evidence = "/tmp/wallhaze-browser-evidence";
+const evidence = process.env.WALLHAZE_BROWSER_EVIDENCE || join(tmpdir(), "wallhaze-browser-evidence");
 await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: "block" });
@@ -53,7 +55,7 @@ try {
       step = locale + path;
       await open(prefix + path);
       assert.equal((await page.locator("main h1").first().innerText()).trim(), title);
-      assert.equal(await page.locator("html").getAttribute("lang"), locale);
+      assert.equal(await page.locator("html").getAttribute("lang"), locale === "zh" ? "zh-CN" : locale);
       assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"), "https://wallhaze.com" + prefix + path);
       assert.equal(await page.locator('head link[rel="alternate"][hreflang]').count(), 8);
     }

@@ -2,9 +2,9 @@ name: WallHaze web validation
 
 on:
   pull_request:
-    branches: [master]
+    branches: [master, 'feat/wallpaper-growth-*']
   push:
-    branches: [feat/wallpaper-growth-v1-1-v1-2]
+    branches: ['feat/wallpaper-growth-*']
   workflow_dispatch:
 
 permissions:
