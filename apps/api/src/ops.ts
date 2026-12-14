@@ -14,6 +14,7 @@ import {
   cleanupRetention,
   reconcileAll,
   sweepStaleJobs,
+  sweepExpiredWelcome,
 } from "./business/maintenance.js";
 import { retryReceivedEvents } from "./business/payment.js";
 import {
@@ -37,6 +38,7 @@ import { cleanupExpiredMedia } from "./business/media-lifecycle.js";
  *   npm run ops -- --no-cleanup # keep all retention rows
  *   npm run ops -- --no-media-cleanup # skip expired-media sweep
  *   npm run ops -- --no-replay  # skip webhook replay
+ *   npm run ops -- --no-welcome-expiry # skip promotional expiry posting
  *
  * Expired-media deletion is a DRY RUN unless
  * MEDIA_RETENTION_CLEANUP_ENABLED=1 and STORAGE_DIR is configured.
@@ -135,6 +137,7 @@ async function main(): Promise<void> {
     const replayed = process.argv.includes("--no-replay")
       ? 0
       : await retryReceivedEvents(db, env.PAYMENT_PROVIDER);
+    const welcomeExpiry=process.argv.includes("--no-welcome-expiry")?null:await sweepExpiredWelcome(db);
     const report = await reconcileAll(db);
     console.log(
       JSON.stringify(
@@ -145,6 +148,7 @@ async function main(): Promise<void> {
           cleanedWebhookEvents: cleanup.webhookEvents,
           mediaCleanup,
           replayedWebhookEvents: replayed,
+          welcomeExpiry,
           walletsChecked: report.checked,
           mismatches: report.mismatches,
         },

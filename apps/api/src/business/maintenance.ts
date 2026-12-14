@@ -1,5 +1,5 @@
 import type { Database } from "../db/database.js";
-import { reconcile, release, type ReconcileResult } from "./wallet.js";
+import { reconcile, release, expireWelcomeForUser, type ReconcileResult } from "./wallet.js";
 
 /**
  * Operational maintenance (R04/R05/R08).
@@ -139,4 +139,20 @@ export async function cleanupRetention(
     authAttempts: attempts.length,
     webhookEvents: webhooks.length,
   };
+}
+
+/** Bounded sweep: never delete ledger records, never expire reserved credits.
+ * Each wallet is rechecked under its row lock, so overlapping ops runs are safe.
+ */
+export async function sweepExpiredWelcome(db:Database,limit=100):Promise<{wallets:number;credits:number}> {
+  if (!Number.isSafeInteger(limit)||limit<1||limit>1000) throw new Error("Invalid expiry batch limit");
+  const candidates=(await db.query<{user_id:string}>(
+    "SELECT user_id FROM credit_wallets WHERE welcome_expires_at<=now() AND welcome_balance>welcome_reserved ORDER BY welcome_expires_at,user_id LIMIT $1",[limit]
+  )).rows;
+  let wallets=0,credits=0;
+  for(const row of candidates){
+    const expired=await db.transaction(tx=>expireWelcomeForUser(tx,row.user_id));
+    if(expired>0){wallets++;credits+=expired;}
+  }
+  return {wallets,credits};
 }

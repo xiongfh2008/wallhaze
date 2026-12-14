@@ -1329,6 +1329,8 @@
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Hasta {credits} créditos de bienvenida para cuentas nuevas elegibles",
+    "welcomeOfferTerms": "Solo nuevas cuentas verificadas con Google, sujeto a disponibilidad al registrarse. Válidos durante {days} días desde su emisión, solo para imágenes estáticas. No se requiere compra.",
     "loginTitle": "Inicia sesión en WallHaze",
     "loginSubtitle": "Accede a tu cuenta, créditos y creaciones guardadas.",
     "signupTitle": "Crea tu cuenta de WallHaze",

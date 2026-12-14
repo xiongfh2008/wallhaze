@@ -34,11 +34,25 @@ export async function grantWelcomeCredits(tx: Sql, userId: string, subject: stri
   if (!lock.rows.length) return false;
   const prior=await tx.query("SELECT user_id FROM welcome_credit_grants WHERE user_id=$1 OR identity_hash=$2",[userId,identityHash]);
   if (prior.rows.length) return false;
-  const totals=(await tx.query<{total:string|number;today:string|number}>(
-    "SELECT COALESCE(SUM(credits),0) AS total, COALESCE(SUM(credits) FILTER (WHERE granted_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'),0) AS today FROM welcome_credit_grants"
-  )).rows[0];
-  if (!totals || Number(totals.total)+amount>totalLimit || Number(totals.today)+amount>dailyLimit) return false;
+  if (!(await welcomeBudgetAvailable(tx,policy))) return false;
   await tx.query("INSERT INTO welcome_credit_grants(user_id,identity_hash,credits) VALUES($1,$2,$3)",[userId,identityHash,amount]);
   await creditWelcome(tx,userId,amount,validDays);
   return true;
+}
+
+/** Advisory for marketing; issuance rechecks under the singleton row lock. */
+export async function welcomeBudgetAvailable(tx:Sql,policy:WelcomeCreditPolicy):Promise<boolean> {
+  const {amount,dailyLimit,totalLimit}=policy;
+  const totals=(await tx.query<{total:string|number;today:string|number}>(
+    "SELECT COALESCE(SUM(credits),0) AS total, COALESCE(SUM(credits) FILTER (WHERE granted_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'),0) AS today FROM welcome_credit_grants"
+  )).rows[0];
+  return !!totals && Number(totals.total)+amount<=totalLimit && Number(totals.today)+amount<=dailyLimit;
+}
+
+/** Public snapshot, not a reservation or a promise to any particular user. */
+export async function publicWelcomeOffer(db:Sql,policy:WelcomeCreditPolicy|null|undefined,googleConfigured:boolean):Promise<{credits:number;validDays:number}|null> {
+  if (!policy || !googleConfigured) return null;
+  const control=(await db.query<{paused:boolean}>("SELECT paused FROM generation_control WHERE id=1")).rows[0];
+  if (!control || control.paused || !(await welcomeBudgetAvailable(db,policy))) return null;
+  return {credits:policy.amount,validDays:policy.validDays};
 }

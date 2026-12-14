@@ -1329,6 +1329,8 @@
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Up to {credits} welcome Credits for eligible new accounts",
+    "welcomeOfferTerms": "New verified Google accounts only, subject to remaining offer availability at registration. Valid for {days} days after issue, for still image generation only. No purchase required.",
     "loginTitle": "Sign in to WallHaze",
     "loginSubtitle": "Access your account, Credits and saved creations.",
     "signupTitle": "Create your WallHaze account",

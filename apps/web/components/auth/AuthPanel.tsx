@@ -11,6 +11,7 @@ import {
   AUTH_SERVICES_CONFIGURED,
   authAdapter,
   oauthStartUrl,
+  verifiedWelcomeOffer,
   type AuthSession,
 } from "@/lib/api/auth";
 import { localizePath, safeNextPath } from "@/lib/auth/return-to";
@@ -233,13 +234,14 @@ function DisabledEntries() {
  * endpoint on mount — the button is never enabled on a guess, and a failed
  * request degrades to the honest "not configured" state.
  */
-function GoogleEntry({ returnTo }: { returnTo: string }) {
+function GoogleEntry({ returnTo, showWelcome }: { returnTo: string; showWelcome: boolean }) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [configured, setConfigured] = useState<boolean | null>(
     AUTH_SERVICES_CONFIGURED ? null : false
   );
   const [busy, setBusy] = useState(false);
+  const [offer,setOffer]=useState<ReturnType<typeof verifiedWelcomeOffer>>(null);
 
   useEffect(() => {
     if (!AUTH_SERVICES_CONFIGURED) return;
@@ -247,6 +249,7 @@ function GoogleEntry({ returnTo }: { returnTo: string }) {
     void authAdapter.getOAuthStatus().then((result) => {
       if (!cancelled) {
         setConfigured(result.ok && result.data.google === true);
+        setOffer(result.ok?verifiedWelcomeOffer(result.data):null);
       }
     });
     return () => {
@@ -263,6 +266,7 @@ function GoogleEntry({ returnTo }: { returnTo: string }) {
 
   return (
     <div className="mt-6 space-y-3">
+      {showWelcome && offer && <aside className="rounded-xl border border-violet-400/30 bg-violet-500/10 p-3 text-sm"><p className="font-semibold text-violet-200">{t("welcomeOfferTitle",{credits:offer.credits})}</p><p className="mt-1 text-xs leading-relaxed text-zinc-300">{t("welcomeOfferTerms",{days:offer.validDays})}</p></aside>}
       <Button
         type="button"
         variant="secondary"
@@ -332,7 +336,7 @@ function CredentialForm({ mode, returnTo = "/account" }: AuthPanelProps) {
 
   return (
     <div className="mt-6">
-      <GoogleEntry returnTo={returnTo} />
+      <GoogleEntry returnTo={returnTo} showWelcome={!isLogin} />
       <form
         className="mt-6 space-y-3"
         onSubmit={(event) => void onSubmit(event)}

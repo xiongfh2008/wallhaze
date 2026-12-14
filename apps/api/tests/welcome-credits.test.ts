@@ -1,8 +1,9 @@
 import { beforeEach, afterEach, describe, expect, it } from "vitest";
 import { createMemoryDatabase, type Database } from "../src/db/database.js";
 import { migrate } from "../src/db/migrate.js";
+import { sweepExpiredWelcome } from "../src/business/maintenance.js";
 import { AuthService } from "../src/business/auth.js";
-import { welcomePolicy, grantWelcomeCredits } from "../src/business/welcome-credits.js";
+import { welcomePolicy, grantWelcomeCredits, publicWelcomeOffer } from "../src/business/welcome-credits.js";
 import { credit,reserve,capture,release,refund,reconcile } from "../src/business/wallet.js";
 import type { OAuthIdentity } from "../src/business/oauth.js";
 
@@ -77,6 +78,34 @@ describe("segregated welcome credits",()=>{
     await db.query("UPDATE credit_wallets SET welcome_expires_at=now()-interval '1 second' WHERE user_id=$1",[id]);
     await db.transaction(tx=>capture(tx,id,"held"));
     expect(await snapshot(id)).toMatchObject({balance:0,reserved:0,welcome_balance:0,welcome_reserved:0,debt:1});
+    expect((await db.transaction(tx=>reconcile(tx,id))).matches).toBe(true);
+  });
+});
+
+describe("welcome offer and maintenance",()=>{
+  it("advertises only an open offer with budget left, without reserving anything",async()=>{
+    expect(await publicWelcomeOffer(db,null,true)).toBeNull();
+    expect(await publicWelcomeOffer(db,policy,false)).toBeNull();
+    expect(await publicWelcomeOffer(db,policy,true)).toEqual({credits:3,validDays:7});
+    const auth=new AuthService(db,policy);
+    await auth.signInWithOAuth(identity(20));await auth.signInWithOAuth(identity(21));
+    expect(await publicWelcomeOffer(db,policy,true)).toBeNull();
+    await db.query("UPDATE welcome_credit_grants SET granted_at=now()-interval '2 days'");
+    expect(await publicWelcomeOffer(db,policy,true)).not.toBeNull();
+    await db.query("UPDATE generation_control SET paused=true WHERE id=1");
+    expect(await publicWelcomeOffer(db,policy,true)).toBeNull();
+  });
+  it("posts expired unheld credits once and preserves paid balances and held jobs",async()=>{
+    const id=(await new AuthService(db,policy).signInWithOAuth(identity(22))).session.user.id;
+    await db.transaction(tx=>credit(tx,id,4,"paid","purchase"));
+    await db.query("INSERT INTO generation_jobs(id,user_id,request,idempotency_key,credits,cost_micros) VALUES('hold',$1,'{}','hold',1,100)",[id]);
+    await db.transaction(tx=>reserve(tx,id,"hold",1));
+    await db.query("UPDATE credit_wallets SET welcome_expires_at=now()-interval '1 second' WHERE user_id=$1",[id]);
+    expect(await sweepExpiredWelcome(db)).toEqual({wallets:1,credits:2});
+    expect(await sweepExpiredWelcome(db)).toEqual({wallets:0,credits:0});
+    expect((await db.query("SELECT balance,reserved,welcome_balance FROM credit_wallets WHERE user_id=$1",[id])).rows[0]).toMatchObject({balance:5,reserved:1,welcome_balance:1});
+    await db.transaction(tx=>release(tx,id,"hold"));
+    expect(await balance(id)).toBe(4);
     expect((await db.transaction(tx=>reconcile(tx,id))).matches).toBe(true);
   });
 });

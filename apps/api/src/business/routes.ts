@@ -1,3 +1,4 @@
+import { publicWelcomeOffer, type WelcomeCreditPolicy } from "./welcome-credits.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   createHash,
@@ -54,6 +55,7 @@ import {
  */
 
 export interface BusinessRoutesOptions {
+  welcome?: WelcomeCreditPolicy | null;
   db: Database;
   auth: AuthService;
   payments: PaymentService;
@@ -627,7 +629,8 @@ export async function businessRoutes(
 
   app.get("/v1/auth/oauth/google/status", async (_request, reply) => {
     reply.header("cache-control", "no-store");
-    return { google: oauth.provider.configured };
+    const offer = await publicWelcomeOffer(db,options.welcome,oauth.provider.configured).catch(()=>null);
+    return { google: oauth.provider.configured, ...(offer?{welcomeOffer:offer}:{}) };
   });
 
   app.get("/v1/auth/oauth/google/start", async (request, reply) => {

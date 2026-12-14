@@ -1329,6 +1329,8 @@
     }
   },
   "auth": {
+    "welcomeOfferTitle": "符合条件的新用户可获 {credits} 体验积分",
+    "welcomeOfferTerms": "仅限首次通过 Google 验证注册的新账号，以注册时剩余活动额度为准。发放后 {days} 天内有效，仅用于静态图片生成，无需购买。",
     "loginTitle": "登录 WallHaze",
     "loginSubtitle": "访问你的账户、Credits 与已保存的作品。",
     "signupTitle": "创建你的 WallHaze 账户",

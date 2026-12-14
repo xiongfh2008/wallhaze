@@ -391,9 +391,7 @@ export async function buildApp(
         secureCookies,
         options.upstreamFetch ?? fetch
       );
-    await app.register(businessRoutes, {
-      db: options.database,
-      auth: new AuthService(options.database, welcomePolicy({
+    const welcome = welcomePolicy({
         enabled: isFlagEnabled(env.WELCOME_CREDITS_ENABLED),
         studioOpen: studioPublic && !generationPaused && generationMode === "live",
         amount: env.WELCOME_CREDITS_AMOUNT,
@@ -402,7 +400,11 @@ export async function buildApp(
         validDays: env.WELCOME_CREDITS_VALID_DAYS,
         platformCostLimit: env.PLATFORM_DAILY_COST_LIMIT_MICROS,
         userCostLimit: env.USER_DAILY_COST_LIMIT_MICROS,
-      })),
+      });
+    await app.register(businessRoutes, {
+      db: options.database,
+      auth: new AuthService(options.database, welcome),
+      welcome,
       payments,
       storage,
       originAllowlist: buildOriginAllowlist(env),

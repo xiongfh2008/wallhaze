@@ -1329,6 +1329,8 @@
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Jusqu’à {credits} crédits de bienvenue pour les nouveaux comptes éligibles",
+    "welcomeOfferTerms": "Nouveaux comptes Google vérifiés uniquement, selon les disponibilités à l’inscription. Valables {days} jours après attribution, pour les images fixes uniquement. Aucun achat requis.",
     "loginTitle": "Connectez-vous à WallHaze",
     "loginSubtitle": "Accédez à votre compte, vos crédits et vos créations enregistrées.",
     "signupTitle": "Créez votre compte WallHaze",

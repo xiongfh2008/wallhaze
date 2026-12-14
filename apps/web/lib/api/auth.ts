@@ -36,6 +36,13 @@ export type AuthStatus =
 export interface OAuthCapability {
   /** True only when the backend has Google client credentials configured. */
   google: boolean;
+  welcomeOffer?: {credits:number;validDays:number};
+}
+
+export function verifiedWelcomeOffer(capability:OAuthCapability|null|undefined):{credits:number;validDays:number}|null {
+  const offer=capability?.welcomeOffer;
+  if(capability?.google!==true || !offer || !Number.isSafeInteger(offer.credits) || offer.credits<=0 || !Number.isSafeInteger(offer.validDays) || offer.validDays<1 || offer.validDays>90) return null;
+  return {credits:offer.credits,validDays:offer.validDays};
 }
 
 export interface AuthAdapter {

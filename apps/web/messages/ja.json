@@ -1329,6 +1329,8 @@
     }
   },
   "auth": {
+    "welcomeOfferTitle": "対象の新規アカウントに最大 {credits} ウェルカムクレジット",
+    "welcomeOfferTerms": "新規の確認済み Google アカウントのみ。登録時の残り枠によります。付与から {days} 日間、静止画生成のみに有効。購入不要。",
     "loginTitle": "WallHaze にログイン",
     "loginSubtitle": "アカウント・クレジット・保存した作品にアクセスします。",
     "signupTitle": "WallHaze アカウントを作成",

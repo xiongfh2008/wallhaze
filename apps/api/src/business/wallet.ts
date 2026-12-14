@@ -139,6 +139,14 @@ async function expireWelcome(tx: Sql, userId: string, wallet: WalletRow): Promis
   return {...wallet,balance:num(wallet.balance)-amount,welcome_balance:num(wallet.welcome_balance)-amount};
 }
 
+/** Operational expiry uses the same locked, audited mutation as settlement. */
+export async function expireWelcomeForUser(tx:Sql,userId:string):Promise<number> {
+  const wallet=await lockWallet(tx,userId);
+  const before=num(wallet.welcome_balance);
+  const after=await expireWelcome(tx,userId,wallet);
+  return before-num(after.welcome_balance);
+}
+
 /** One promotional lot per new account; only this entry point creates it. */
 export async function creditWelcome(tx: Sql,userId: string,amount: number,validDays: number): Promise<void> {
   assertPositiveAmount(amount);
