@@ -79,7 +79,7 @@ const isRegisteredDerivative = (publicPath) => {
 };
 for (const dir of ["styles", "wallpapers"]) {
   const absolute = join(ROOT, "public", "images", dir);
-  const isImage = (f) => f.endsWith(".jpg") || f.endsWith(".webp");
+  const isImage = (f) => /\.(jpe?g|png|webp|avif|gif|tiff?|bmp|svg)$/i.test(f);
   for (const name of readdirSync(absolute).filter(isImage)) {
     const publicPath = `/images/${dir}/${name}`;
     if (!registeredPublic.has(publicPath) && !isRegisteredDerivative(publicPath)) {

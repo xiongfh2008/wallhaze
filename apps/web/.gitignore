@@ -34,3 +34,6 @@ next-env.d.ts
 .env.cloudflare
 .env*.local
 generated-live/
+
+# Local-only wallpaper import drafts, originals, thumbnails and review evidence.
+/wallpaper-imports/

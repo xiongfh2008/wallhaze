@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit",
+    "wallpapers:import": "node scripts/media/import-wallpaper-batch.mjs",
+    "wallpapers:import:test": "node --test scripts/media/import-wallpaper-batch.test.mjs",
     "rights:check": "node scripts/media/check-rights.mjs",
     "rights:build": "node scripts/media/build-rights-registry.mjs",
     "community:import": "node scripts/community/import-submission.mjs",

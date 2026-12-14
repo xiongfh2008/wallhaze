@@ -33,6 +33,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - run: npm ci
+      - name: Wallpaper import regression tests
+        run: npm run wallpapers:import:test
       - name: SEO crawler URL regression tests
         run: node --test scripts/seo-url-identity.test.mjs
       - name: TypeScript
