@@ -31,3 +31,15 @@ export function estimatedScreenSize(width: number, height: number, dpr: number):
   const result = { width: Math.round(width * dpr), height: Math.round(height * dpr) };
   return Number.isSafeInteger(result.width) && Number.isSafeInteger(result.height) ? result : null;
 }
+
+export function isHexColor(color: string) {
+  return /^#[0-9a-f]{6}$/i.test(color);
+}
+// CSS gradient direction: 0deg up, 90deg right. Endpoints span the canvas.
+export function gradientEndpoints(width: number, height: number, degrees: number) {
+  const a = degrees * Math.PI / 180;
+  const dx = Math.sin(a), dy = -Math.cos(a);
+  const length = Math.abs(dx) * width + Math.abs(dy) * height;
+  return { x0: width / 2 - dx * length / 2, y0: height / 2 - dy * length / 2,
+    x1: width / 2 + dx * length / 2, y1: height / 2 + dy * length / 2 };
+}

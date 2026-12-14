@@ -29,6 +29,8 @@ export default function Footer() {
         { label: t("exploreGallery"), href: "/wallpapers" },
         { label: t("resizer"), href: "/wallpaper-resizer" },
         { label: tools("sizeTitle"), href: "/wallpaper-size" },
+        { label: tools("gradientTitle"), href: "/gradient-wallpaper-generator" },
+        { label: tools("solidTitle"), href: "/solid-color-wallpaper-generator" },
         { label: t("aiStudio"), href: "/studio" },
         { label: t("pricing"), href: "/pricing" },
         { label: t("submitWallpaper"), href: submissionMailto() },

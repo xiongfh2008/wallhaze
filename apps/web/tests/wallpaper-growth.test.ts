@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WALLPAPER_PRESETS, resizeTarget, resizerHref, estimatedScreenSize } from "@/lib/wallpaper-presets";
+import { WALLPAPER_PRESETS, resizeTarget, resizerHref, estimatedScreenSize, gradientEndpoints, isHexColor } from "@/lib/wallpaper-presets";
 import { validOutput } from "@/lib/wallpaper-crop";
 import { getCollection, getCollectionWallpapers } from "@/lib/collections";
 import sitemap from "@/app/sitemap";
@@ -20,6 +20,13 @@ describe("wallpaper growth tools", () => {
     expect(estimatedScreenSize(390, 844, 3)).toEqual({ width: 1170, height: 2532 });
     expect(estimatedScreenSize(0, 100, 2)).toBeNull();
   });
+  it("validates color inputs and matches CSS gradient directions", () => {
+    expect(isHexColor("#aabbcc")).toBe(true);
+    expect(isHexColor("url(https://example.com)")).toBe(false);
+    expect(gradientEndpoints(100, 200, 0)).toEqual({x0: 50, y0: 200, x1: 50, y1: 0});
+    const p = gradientEndpoints(100, 200, 90);
+    expect(p.x0).toBeCloseTo(0); expect(p.x1).toBeCloseTo(100);
+  });
   it("only includes matching public originals and publishes the localized size guide", () => {
     for (const device of ["phone", "desktop"] as const) {
       const collection = getCollection(device);
@@ -29,6 +36,8 @@ describe("wallpaper growth tools", () => {
       expect(items.every(w => w.nativeDevices.includes(device) && w.canOfferDownload && w.canPubliclyDisplay && !!w.image)).toBe(true);
     }
     const urls = new Set(sitemap().map(x => x.url));
-    for (const locale of routing.locales) expect(urls.has(absoluteLocaleUrl(locale, "/wallpaper-size"))).toBe(true);
+    for (const locale of routing.locales) for (const path of ["/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator"]) {
+      expect(urls.has(absoluteLocaleUrl(locale, path))).toBe(true);
+    }
   });
 });

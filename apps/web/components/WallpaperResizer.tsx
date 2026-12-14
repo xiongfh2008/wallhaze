@@ -72,7 +72,7 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
       release();
       const scale = Math.min(1, MAX_EDGE / Math.max(w, h), Math.sqrt(MAX_PIXELS / (w * h)));
       setBitmap({ image, width: w, height: h, art: local ? undefined : source.id });
-      const target = local ? null : resizeTarget(new URLSearchParams(window.location.search));
+      const target = resizeTarget(new URLSearchParams(window.location.search));
       setSize(target ? [String(target.width), String(target.height)] : [String(Math.floor(w * scale)), String(Math.floor(h * scale))]);
       resetPosition();
       setClock(target ? target.height > target.width : h > w);
