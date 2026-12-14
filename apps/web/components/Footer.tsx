@@ -51,6 +51,7 @@ export default function Footer() {
         { label: t("about"), href: "/about" },
         { label: t("contact"), href: "/contact" },
         { label: t("help"), href: "/help" },
+        { label: t("community"), href: "/community" },
       ],
     },
     {

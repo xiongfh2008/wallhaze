@@ -19,7 +19,7 @@ async function existing(file){try{await lstat(file);return true;}catch(e){if(e.c
 function slugFor(name,hash){
  const base=path.basename(name,path.extname(name)).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,65).replace(/-+$/,"");
  // Names ending in -WIDTH.webp would be mistaken for responsive derivatives.
- return (base||"wallpaper")+"-"+hash.slice(0,10);
+ return (base||"wallpaper")+"-h"+hash.slice(0,10);
 }
 function device(width,height){const ratio=width/height;return ratio<=.65?"phone":ratio<=1.12?"tablet":"desktop";}
 function sourceExtensionMatches(name,format){const ext=path.extname(name).toLowerCase();return format==="jpeg"?[".jpg",".jpeg"].includes(ext):formats[format]?.extension===ext;}

@@ -6,7 +6,7 @@
     "anime": "Anime et mecha",
     "future": "Science-fiction et cyberpunk",
     "detailTitle": "{name} – Fond animé gratuit",
-    "detailDescription": "Prévisualisez et téléchargez {name}, une boucle MP4 originale et silencieuse de {width} × {height} pour ordinateur. Aucun crédit requis pour le téléchargement.",
+    "detailDescription": "Découvrez {name}, une boucle MP4 originale et silencieuse de {width} × {height} pour ordinateur. Téléchargement gratuit.",
     "related": "Autres fonds animés",
     "guideTitle": "Comment configurer un fond animé",
     "guideIntro": "Téléchargez le MP4, puis utilisez une fonction système ou une application compatible. WallHaze n’installe pas de fond sur votre appareil.",
@@ -2180,13 +2180,13 @@
       "title": "Fonds d’écran nature",
       "metaTitle": "Fonds d’écran nature gratuits pour mobile et PC",
       "intro": "Découvrez des forêts, montagnes, lacs, paysages sous-marins et aurores. Vérifiez les dimensions originales et téléchargez les images disponibles gratuitement, sans inscription.",
-      "metaDescription": "Découvrez des forêts, montagnes, lacs, paysages sous-marins et aurores. Vérifiez les dimensions originales et téléchargez les images disponibles gratuitement, sans inscription."
+      "metaDescription": "Forêts, montagnes, lacs, paysages sous-marins et aurores. Découvrez les dimensions et téléchargez les fonds originaux gratuits."
     },
     "dark": {
       "title": "Fonds d’écran sombres",
       "metaTitle": "Fonds d’écran sombres gratuits pour mobile et PC",
       "intro": "Découvrez des montagnes sombres, châteaux gothiques, univers de dark fantasy et œuvres abstraites aux teintes profondes. Choisissez le format de votre écran et téléchargez l’original gratuitement.",
-      "metaDescription": "Découvrez des montagnes sombres, châteaux gothiques, univers de dark fantasy et œuvres abstraites aux teintes profondes. Choisissez le format de votre écran et téléchargez l’original gratuitement."
+      "metaDescription": "Montagnes sombres, châteaux gothiques, dark fantasy et art abstrait. Téléchargez gratuitement les fonds originaux au format de votre écran."
     },
     "phone": {
       "title": "Fonds d’écran gratuits pour téléphone",
@@ -2209,7 +2209,7 @@
       "counts": "Découvrez {phone} fonds d’écran dreamcore pour mobile et {desktop} pour ordinateur."
     },
     "anime": {
-      "metaTitle": "Fonds d'écran anime · Téléphone · Tablette · Ordinateur",
+      "metaTitle": "Fonds d’écran anime gratuits pour mobile et PC",
       "title": "Fonds d'écran anime",
       "intro": "Du chat endormi près d’une fenêtre sous la pluie au samouraï dans une forêt de bambous, retrouvez des scènes anime pour mobile, tablette et ordinateur.",
       "metaDescription": "Du chat endormi près d’une fenêtre sous la pluie au samouraï dans une forêt de bambous, retrouvez des scènes anime pour mobile, tablette et ordinateur.",
@@ -2220,7 +2220,7 @@
       }
     },
     "sci-fi": {
-      "metaTitle": "Fonds d'écran science-fiction · Téléphone · Ordinateur",
+      "metaTitle": "Fonds d’écran science-fiction pour mobile et PC",
       "title": "Fonds d'écran science-fiction",
       "intro": "Stations orbitales, planètes lointaines et villes illuminées. Choisissez un fond pour mobile ou ordinateur et vérifiez ses dimensions d’origine.",
       "metaDescription": "Stations orbitales, planètes lointaines et villes illuminées. Choisissez un fond pour mobile ou ordinateur et vérifiez ses dimensions d’origine."
@@ -2253,7 +2253,7 @@
     "manual": "Copier ce lien"
   },
   "resizer": {
-    "title": "Redimensionner un fond d’écran et simuler le verrouillage",
+    "title": "Redimensionner un fond d’écran gratuitement",
     "intro": "Recadrez gratuitement une photo et vérifiez la position de l’horloge. Votre photo reste dans le navigateur. Aucun compte ni crédit requis.",
     "choose": "Choisir une photo",
     "original": "Original",

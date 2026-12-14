@@ -20,7 +20,7 @@ test("measured dimensions, bounded previews and original SHA",async()=>{
  const result=await inspectWallpaper(bytes,"example.png");
  assert.equal(result.width,1920);assert.equal(result.height,1080);assert.equal(result.nativeDevice,"desktop");
  assert.equal(result.previewWidth,640);assert.equal(result.previewHeight,360);
- assert.match(result.sha256,/^[a-f0-9]{64}$/);assert.equal(result.bytes,bytes.length);
+ assert.match(result.slug,/-h[a-f0-9]{10}$/);assert.match(result.sha256,/^[a-f0-9]{64}$/);assert.equal(result.bytes,bytes.length);
  await assert.rejects(inspectWallpaper(bytes,"fake.jpg"));
  await assert.rejects(inspectWallpaper(Buffer.from("not an image"),"invalid.png"));
  await assert.rejects(inspectWallpaper(await image(64,64),"small.png"));
@@ -36,7 +36,7 @@ test("dry run is read-only, stage is private and originals remain byte-identical
  const options={root,inbox,batch:"test-batch"};
  const dry=await importWallpaperBatch(options);
  assert.equal(dry.accepted.length,1);assert.equal(dry.duplicates.length,1);assert.equal(dry.rejected.length,1);assert.equal(dry.ignored.length,1);
- assert.deepEqual(await readdir(root),["data","public"]);
+ assert.deepEqual((await readdir(root)).sort(),["data","public"]);
  const report=await importWallpaperBatch({...options,dryRun:false});
  const row=report.accepted[0],dest=path.join(root,"wallpaper-imports","test-batch");
  assert.equal(row.nativeDevice,"phone");assert.equal(row.reviewStatus,"pending");assert.equal(row.canOfferDownload,false);
