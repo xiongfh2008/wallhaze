@@ -124,6 +124,11 @@ try {
   }
   assert.ok(await page.getByRole("link", { name: "See AI creation prices", exact: true }).count() >= 1);
   console.log("PASS per-device Studio handoff and pricing fallback");
+  const animate = page.getByRole("link", { name: "Animate this wallpaper · Credits required", exact: true });
+  const motionUrl = new URL(await animate.getAttribute("href"), base);
+  assert.equal(motionUrl.pathname, "/studio");
+  assert.equal(motionUrl.searchParams.get("media"), "video");
+  assert.equal(motionUrl.searchParams.get("art"), "b2-magic-forest-well");
   step = "Studio navigation";
   const studioLink = page.locator("main a[data-create-mode]").first();
   const href = await studioLink.getAttribute("href");

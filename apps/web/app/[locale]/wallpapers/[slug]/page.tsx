@@ -146,6 +146,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
   const tStyles = await getTranslations("styleLabels");
   const tGroups = await getTranslations("groupLabels");
   const t = await getTranslations("detail");
+  const tLive = await getTranslations("liveGallery");
   const tMeta = await getTranslations("meta");
 
   const titleKey = `${wallpaper.id}.title`;
@@ -565,6 +566,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
               )}
             </div>
             {wallpaper.canOfferDownload && wallpaper.image && <DeviceCreationLinks artwork={wallpaper.id} />}
+            {publicGalleryReference(wallpaper.id) && <Link href={`/studio?media=video&art=${wallpaper.id}`} prefetch={false} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-violet-400/30 px-4 text-sm text-violet-200 hover:bg-white/10">{tLive("animate")}</Link>}
             {wallpaper.canOfferDownload && variants && variants.length > 1 && wallpaper.image ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">

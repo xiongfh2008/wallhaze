@@ -41,6 +41,7 @@ import GenerationConfirmDialog, {
   type ConfirmationSummary,
 } from "@/components/studio/GenerationConfirmDialog";
 import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
+import { publicGalleryReference } from "@/lib/wallpapers";
 import { LIVE_DEMOS } from "@/lib/live-demos";
 import { formatAspectRatio, recommendVideoRatio } from "@/lib/media";
 import { detectDeviceProfile, readScreenInfo } from "@/lib/studio/device";
@@ -154,6 +155,8 @@ export default function LiveWallpaperStudio() {
     useState<VideoGenerationRequest | null>(null);
   const [pendingPrice, setPendingPrice] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const publicLoad = useRef<AbortController | null>(null);
+  const publicHandoff = useRef(false);
 
   const selectedStyle = styleId ? findStyle(styleId) : undefined;
   const selectedSource = sourceCreations.find(
@@ -263,6 +266,42 @@ export default function LiveWallpaperStudio() {
     if (requestedPrompt) setPrompt(requestedPrompt.slice(0, PROMPT_LIMIT));
   }, []);
 
+  // Gallery handoff: the URL contains only a public artwork ID, never a user image or external URL.
+  /* eslint-disable react-hooks/set-state-in-effect -- one-shot validated navigation handoff */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("media") !== "video") return;
+    const art = publicGalleryReference(params.get("art"));
+    if (!art?.image) return;
+    const controller = new AbortController();
+    publicLoad.current = controller;
+    publicHandoff.current = true;
+    setSourceMode("image");
+    setStyleId(art.styleId);
+    const target = art.nativeDevices[0] ?? "phone";
+    setDevice(target);
+    setRatio(DEVICE_PRESET_RATIO[target]);
+    setDeviceMode("manual");
+    void (async () => {
+      try {
+        const response = await fetch(art.image!, { signal: controller.signal });
+        if (!response.ok) throw new Error("reference unavailable");
+        const blob = await response.blob();
+        const file = new File([blob], art.image!.split("/").pop() ?? "wallpaper.jpg", {type: blob.type});
+        if (classifyReferenceFile(file) || !mimeMatchesHeader(file.type, await readFileHeader(file))) throw new Error("invalid reference");
+        const url = await readAsDataUrl(file);
+        if (!controller.signal.aborted) {
+          setRefImage({ name: file.name, url });
+          setSourceCreationId(null);
+        }
+      } catch {
+        if (!controller.signal.aborted) setRefError(tGen("refReadFailed"));
+      }
+    })();
+    return () => controller.abort();
+  }, [tGen]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
   // Automatic device fit. The recommendation is limited to ratios the current
   // provider actually exposes, and it stops applying as soon as the visitor
   // chooses a device or ratio manually. It runs only when the capability
@@ -318,6 +357,7 @@ export default function LiveWallpaperStudio() {
   useEffect(() => {
     const onMode = (event: Event) => {
       if ((event as CustomEvent<string>).detail !== "video") return;
+      if (publicHandoff.current) { publicHandoff.current = false; return; }
       const draft = readStudioDraft();
       if (!draft) return;
       if (draft.styleId && findStyle(draft.styleId)) {
@@ -368,6 +408,7 @@ export default function LiveWallpaperStudio() {
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
+    publicLoad.current?.abort();
     setRefError(null);
     const problem = classifyReferenceFile(file);
     if (problem === "format") {
@@ -595,7 +636,7 @@ export default function LiveWallpaperStudio() {
                     type="button"
                     aria-pressed={sourceMode === mode}
                     disabled={busy}
-                    onClick={() => setSourceMode(mode)}
+                    onClick={() => { publicLoad.current?.abort(); setSourceMode(mode); }}
                     className={`rounded-md px-3 py-2 text-sm transition disabled:opacity-50 ${
                       sourceMode === mode
                         ? "bg-violet-500/25 text-white ring-1 ring-violet-400/50"
@@ -790,7 +831,7 @@ export default function LiveWallpaperStudio() {
                         <button
                           type="button"
                           disabled={busy}
-                          onClick={() => setRefImage(null)}
+                          onClick={() => { publicLoad.current?.abort(); setRefImage(null); }}
                           className="shrink-0 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 hover:border-white/25 hover:text-white disabled:opacity-50"
                         >
                           {t("sourceRemove")}
@@ -827,6 +868,7 @@ export default function LiveWallpaperStudio() {
                                 aria-pressed={selected}
                                 disabled={busy}
                                 onClick={() => {
+                                  publicLoad.current?.abort();
                                   setSourceCreationId(item.id);
                                   setRefImage(null);
                                 }}
