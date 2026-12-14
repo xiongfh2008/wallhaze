@@ -1,0 +1,123 @@
+// Real Chromium release checks. Only local preview traffic; no production API.
+import assert from "node:assert/strict";
+import { readFile, mkdir } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.WALLHAZE_PLAYWRIGHT || "playwright");
+const base = "http://127.0.0.1:3100";
+const evidence = process.env.WALLHAZE_BROWSER_EVIDENCE || join(tmpdir(), "wallhaze-browser-evidence");
+await mkdir(evidence, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: "block" });
+await context.route("**/*", route => {
+  const url = new URL(route.request().url());
+  return url.origin === base || ["blob:", "data:"].includes(url.protocol) ? route.continue() : route.abort();
+});
+const page = await context.newPage();
+page.setDefaultTimeout(15000);
+let step = "initial";
+async function open(path) {
+  const response = await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 60000 });
+  assert.equal(response?.status(), 200, path);
+  await page.locator("main h1").first().waitFor();
+}
+async function download(button) {
+  const [file] = await Promise.all([page.waitForEvent("download", { timeout: 20000 }), button.click()]);
+  assert.equal(await file.failure(), null);
+  return readFile(await file.path());
+}
+async function decode(bytes) {
+  return page.evaluate(async b64 => {
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([raw]));
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width; canvas.height = bitmap.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(bitmap, 0, 0);
+    return { width: bitmap.width, height: bitmap.height,
+      left: Array.from(ctx.getImageData(0, 0, 1, 1).data),
+      right: Array.from(ctx.getImageData(bitmap.width - 1, bitmap.height - 1, 1, 1).data) };
+  }, bytes.toString("base64"));
+}
+try {
+  for (const locale of ["en", "zh", "ja", "ko", "es", "fr", "de"]) {
+    const prefix = locale === "en" ? "" : "/" + locale;
+    const messages = JSON.parse(await readFile("messages/" + locale + ".json", "utf8"));
+    for (const [path, title] of [
+      ["/wallpaper-tools", messages.wallpaperTools.hubTitle],
+      ["/wallpaper-size", messages.wallpaperTools.sizeTitle],
+      ["/solid-color-wallpaper-generator", messages.wallpaperTools.solidTitle],
+      ["/gradient-wallpaper-generator", messages.wallpaperTools.gradientTitle],
+      ["/wallpaper-resizer", messages.resizer.title],
+    ]) {
+      step = locale + path;
+      await open(prefix + path);
+      assert.equal((await page.locator("main h1").first().innerText()).trim(), title);
+      assert.equal(await page.locator("html").getAttribute("lang"), locale === "zh" ? "zh-CN" : locale);
+      assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"), "https://wallhaze.com" + prefix + path);
+      assert.equal(await page.locator('head link[rel="alternate"][hreflang]').count(), 8);
+    }
+    console.log("PASS localized pages", locale);
+  }
+  step = "solid export and input validation";
+  await open("/solid-color-wallpaper-generator");
+  const hex = page.locator('main input[type="text"][maxlength="7"]').first();
+  const pngButton = page.getByRole("button", { name: "Download PNG", exact: true });
+  await hex.fill("bad");
+  assert.equal(await hex.getAttribute("aria-invalid"), "true");
+  assert.equal(await pngButton.isDisabled(), true);
+  await hex.fill("#123456");
+  await page.locator('main input[type="number"]').nth(0).fill("128");
+  await page.locator('main input[type="number"]').nth(1).fill("192");
+  const png = await download(pngButton);
+  const solid = await decode(png);
+  assert.deepEqual(solid, { width: 128, height: 192, left: [18,52,86,255], right: [18,52,86,255] });
+  await page.screenshot({ path: evidence + "/solid-mobile.png", fullPage: true });
+  console.log("PASS actual PNG pixels and invalid input");
+  step = "gradient export";
+  await open("/gradient-wallpaper-generator");
+  await page.locator('main input[type="text"][maxlength="7"]').nth(0).fill("#ff0000");
+  await page.locator('main input[type="text"][maxlength="7"]').nth(1).fill("#0000ff");
+  await page.locator('main input[type="number"]').nth(0).fill("128");
+  await page.locator('main input[type="number"]').nth(1).fill("192");
+  const gradient = await decode(await download(page.getByRole("button", { name: "Download PNG", exact: true })));
+  assert.equal(gradient.width, 128); assert.equal(gradient.height, 192);
+  assert.notDeepEqual(gradient.left, gradient.right);
+  console.log("PASS actual gradient PNG");
+  step = "local crop and clock exclusion";
+  await open("/wallpaper-resizer?w=128&h=192");
+  await page.locator('main input[type="file"]').setInputFiles({ name: "fixture.png", mimeType: "image/png", buffer: png });
+  const jpgButton = page.getByRole("button", { name: "Download JPG · 128 × 192", exact: true });
+  await page.locator("main canvas").waitFor();
+  const clock = page.getByRole("checkbox", { name: "Preview lock screen clock" });
+  await clock.check();
+  const withClock = await download(jpgButton);
+  await clock.uncheck();
+  const withoutClock = await download(jpgButton);
+  assert.deepEqual(withClock, withoutClock, "Clock must not alter exported JPG");
+  const crop = await decode(withoutClock);
+  assert.equal(crop.width, 128); assert.equal(crop.height, 192);
+  await page.screenshot({ path: evidence + "/crop-mobile.png", fullPage: true });
+  console.log("PASS local image crop and clock-free export");
+  step = "desktop detail original and Studio link";
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open("/wallpapers/b2-magic-forest-well");
+  const original = page.getByRole("button", { name: /Original.*×/ }).first();
+  assert.ok((await download(original)).length > 1000);
+  const studioLink = page.locator("main a[data-create-mode]").first();
+  const href = await studioLink.getAttribute("href");
+  assert.ok(href?.startsWith("/studio?"), "Expected Studio handoff");
+  await page.screenshot({ path: evidence + "/detail-desktop.png", fullPage: true });
+  await studioLink.click();
+  await page.waitForURL("**/studio?**");
+  await page.locator("main").waitFor();
+  console.log("PASS original download and Studio navigation");
+} catch (error) {
+  console.error("FAIL", step, error);
+  await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});
+  throw error;
+} finally {
+  await browser.close();
+}
