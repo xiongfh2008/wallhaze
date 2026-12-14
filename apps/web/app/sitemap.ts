@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       changeFrequency: "weekly" as const,
     })),
+    { path: "/wallpaper-tools", priority: 0.7, changeFrequency: "monthly" },
     { path: "/wallpaper-resizer", priority: 0.8, changeFrequency: "monthly" },
     { path: "/wallpaper-size", priority: 0.7, changeFrequency: "monthly" },
     { path: "/gradient-wallpaper-generator", priority: 0.7, changeFrequency: "monthly" },

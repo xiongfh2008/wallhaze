@@ -40,6 +40,7 @@ interface NavLink {
 }
 
 function isActive(pathname: string, href: string): boolean {
+  if (href === "/wallpaper-tools") return ["/wallpaper-tools", "/wallpaper-size", "/wallpaper-resizer", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator"].includes(pathname);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -375,6 +376,7 @@ export default function Header({
 
   const navLinks: NavLink[] = [
     { label: t("explore"), href: "/wallpapers" },
+    { label: t("tools"), href: "/wallpaper-tools" },
     { label: t("studio"), href: "/studio" },
     { label: t("pricing"), href: "/pricing" },
     ...(user ? [{ label: t("myCreations"), href: "/my-creations" }] : []),

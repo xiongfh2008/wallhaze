@@ -25,6 +25,16 @@
     "dateNote": "部分图片缺少可靠的发布日期。"
   },
   "wallpaperTools": {
+    "hubTitle": "免费壁纸工具",
+    "hubIntro": "调整尺寸、预览、查询屏幕尺寸或制作色彩背景。四项工具均在浏览器运行，无需 AI 积分。",
+    "resizerTitle": "壁纸调整与预览",
+    "resizerIntro": "裁剪图片以适应屏幕，保存前预览模拟锁屏效果。",
+    "studioTitle": "想创作专属壁纸？",
+    "studioIntro": "前往 AI 工作室创作自己的风格。AI 生成消耗积分，免费工具仍可免费使用。",
+    "studioAction": "探索 AI 工作室",
+    "deviceSizeTitle": "调整为其他设备尺寸",
+    "customSize": "自定义尺寸",
+    "openTool": "打开工具",
     "gradientTitle": "渐变壁纸生成器",
     "gradientIntro": "免费在浏览器制作渐变壁纸，自选两种颜色、方向和输出尺寸。",
     "solidTitle": "纯色壁纸生成器",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "免费壁纸"
   },
   "nav": {
+    "tools": "工具",
     "mainAria": "主导航",
     "mobileAria": "移动端导航",
     "studio": "AI 工作室",

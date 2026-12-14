@@ -25,6 +25,16 @@
     "dateNote": "Das Veröffentlichungsdatum ist nicht für jedes Bild bekannt."
   },
   "wallpaperTools": {
+    "hubTitle": "Kostenlose Hintergrundbild-Tools",
+    "hubIntro": "Größe ändern, Vorschau, Bildschirmgröße ermitteln oder Farbhintergrund erstellen. Alle vier Tools laufen im Browser ohne KI-Credits.",
+    "resizerTitle": "Hintergrundbild anpassen und ansehen",
+    "resizerIntro": "Schneide dein Bild passend zu und prüfe vor dem Speichern die simulierte Sperrbildschirm-Vorschau.",
+    "studioTitle": "Lust auf ein persönliches Hintergrundbild?",
+    "studioIntro": "Erstelle deinen Stil im KI-Studio. KI-Generierung kostet Credits; kostenlose Tools bleiben kostenlos.",
+    "studioAction": "KI-Studio entdecken",
+    "deviceSizeTitle": "Für ein anderes Gerät anpassen",
+    "customSize": "Benutzerdefinierte Größe",
+    "openTool": "Tool öffnen",
     "gradientTitle": "Farbverlauf-Hintergrundbild erstellen",
     "gradientIntro": "Erstelle kostenlos einen Farbverlauf im Browser. Wähle zwei Farben, Richtung und Ausgabegröße.",
     "solidTitle": "Einfarbiges Hintergrundbild erstellen",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "Gratis Wallpaper"
   },
   "nav": {
+    "tools": "Tools",
     "mainAria": "Hauptnavigation",
     "mobileAria": "Mobil",
     "studio": "KI-Studio",

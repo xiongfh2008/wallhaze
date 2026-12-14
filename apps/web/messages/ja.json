@@ -25,6 +25,16 @@
     "dateNote": "すべての画像の公開日が判明しているわけではありません。"
   },
   "wallpaperTools": {
+    "hubTitle": "無料壁紙ツール",
+    "hubIntro": "サイズ調整、プレビュー、画面サイズ確認、色背景の作成。4つのツールはブラウザ内で動作し、AIクレジットは不要です。",
+    "resizerTitle": "壁紙サイズ調整・プレビュー",
+    "resizerIntro": "画面に合わせて切り抜き、保存前にロック画面のイメージを確認。",
+    "studioTitle": "自分だけの壁紙を作りませんか？",
+    "studioIntro": "AIスタジオで好みの壁紙を作成。AI生成にはクレジットが必要ですが、無料ツールは無料のままです。",
+    "studioAction": "AIスタジオを見る",
+    "deviceSizeTitle": "別の端末向けに調整",
+    "customSize": "カスタムサイズ",
+    "openTool": "ツールを開く",
     "gradientTitle": "グラデーション壁紙メーカー",
     "gradientIntro": "2色と方向、出力サイズを選び、ブラウザで無料のグラデーション壁紙を作成。",
     "solidTitle": "単色壁紙メーカー",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "無料壁紙"
   },
   "nav": {
+    "tools": "ツール",
     "mainAria": "メインナビゲーション",
     "mobileAria": "モバイルナビゲーション",
     "studio": "AIスタジオ",

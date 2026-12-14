@@ -25,6 +25,16 @@
     "dateNote": "No se conoce la fecha de publicación de todas las imágenes."
   },
   "wallpaperTools": {
+    "hubTitle": "Herramientas gratuitas para fondos",
+    "hubIntro": "Ajusta tamaños, previsualiza, consulta resoluciones o crea fondos de color. Las cuatro herramientas funcionan en el navegador sin créditos de IA.",
+    "resizerTitle": "Ajustar y previsualizar fondos",
+    "resizerIntro": "Recorta tu imagen y comprueba la pantalla de bloqueo simulada antes de guardar.",
+    "studioTitle": "¿Quieres un fondo personalizado?",
+    "studioIntro": "Explora el estudio de IA para crear tu propio estilo. La generación usa créditos; las herramientas gratuitas siguen siendo gratuitas.",
+    "studioAction": "Explorar el estudio de IA",
+    "deviceSizeTitle": "Ajustar a otro dispositivo",
+    "customSize": "Tamaño personalizado",
+    "openTool": "Abrir herramienta",
     "gradientTitle": "Generador de fondos degradados",
     "gradientIntro": "Crea un fondo degradado gratis en el navegador. Elige dos colores, dirección y tamaño de salida.",
     "solidTitle": "Generador de fondos de color sólido",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "Fondo de pantalla"
   },
   "nav": {
+    "tools": "Herramientas",
     "mainAria": "Principal",
     "mobileAria": "Móvil",
     "studio": "Estudio de IA",

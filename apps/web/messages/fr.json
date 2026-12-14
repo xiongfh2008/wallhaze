@@ -25,6 +25,16 @@
     "dateNote": "La date de publication n’est pas connue pour toutes les images."
   },
   "wallpaperTools": {
+    "hubTitle": "Outils gratuits pour fonds d’écran",
+    "hubIntro": "Recadrez, prévisualisez, consultez les tailles ou créez un fond coloré. Les quatre outils fonctionnent dans le navigateur sans crédits IA.",
+    "resizerTitle": "Redimensionner et prévisualiser",
+    "resizerIntro": "Recadrez votre image et vérifiez l’écran de verrouillage simulé avant de l’enregistrer.",
+    "studioTitle": "Envie d’un fond personnalisé ?",
+    "studioIntro": "Créez votre style dans le studio IA. La génération utilise des crédits ; les outils gratuits restent gratuits.",
+    "studioAction": "Explorer le studio IA",
+    "deviceSizeTitle": "Adapter à un autre appareil",
+    "customSize": "Taille personnalisée",
+    "openTool": "Ouvrir l’outil",
     "gradientTitle": "Générateur de fonds d’écran dégradés",
     "gradientIntro": "Créez gratuitement un fond dégradé dans le navigateur : choisissez deux couleurs, la direction et les dimensions.",
     "solidTitle": "Générateur de fonds d’écran unis",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "Fond d'écran"
   },
   "nav": {
+    "tools": "Outils",
     "mainAria": "Principal",
     "mobileAria": "Mobile",
     "studio": "Studio IA",

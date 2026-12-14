@@ -25,6 +25,16 @@
     "dateNote": "Release dates are not known for every image."
   },
   "wallpaperTools": {
+    "hubTitle": "Free Wallpaper Tools",
+    "hubIntro": "Resize, preview, find screen sizes, or make a color background. All four tools work in your browser without AI credits.",
+    "resizerTitle": "Wallpaper resizer & preview",
+    "resizerIntro": "Crop your image to fit a screen and check a simulated lock screen before saving.",
+    "studioTitle": "Want a personalized artwork?",
+    "studioIntro": "Explore AI Studio to create a wallpaper in your own style. AI generation uses credits; free tools remain free.",
+    "studioAction": "Explore AI Studio",
+    "deviceSizeTitle": "Resize for another device",
+    "customSize": "Custom size",
+    "openTool": "Open tool",
     "gradientTitle": "Gradient Wallpaper Generator",
     "gradientIntro": "Make a free custom gradient wallpaper in your browser. Choose two colors, direction and exact output size.",
     "solidTitle": "Solid Color Wallpaper Generator",
@@ -100,6 +110,7 @@
     "detailTitleSuffix": "Free Wallpaper"
   },
   "nav": {
+    "tools": "Tools",
     "mainAria": "Main",
     "mobileAria": "Mobile",
     "studio": "AI Studio",

@@ -15,6 +15,7 @@ import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import PopularStyles from "@/components/PopularStyles";
 import StudioIntro from "@/components/StudioIntro";
+import WallpaperToolLinks from "@/components/WallpaperToolLinks";
 import TrendingMarquee from "@/components/TrendingMarquee";
 import WhyWallHaze from "@/components/WhyWallHaze";
 
@@ -120,6 +121,7 @@ export default async function Home({
         </div>
         <TrendingMarquee />
         <FeaturedWallpapers />
+        <section className="mx-auto max-w-6xl px-6 py-10"><WallpaperToolLinks /></section>
         <StudioIntro />
         <PopularStyles />
         <HowItWorks />

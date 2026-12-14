@@ -27,6 +27,7 @@ export default function Footer() {
       title: t("product"),
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
+        { label: tools("hubTitle"), href: "/wallpaper-tools" },
         { label: t("resizer"), href: "/wallpaper-resizer" },
         { label: tools("sizeTitle"), href: "/wallpaper-size" },
         { label: tools("gradientTitle"), href: "/gradient-wallpaper-generator" },
