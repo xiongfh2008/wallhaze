@@ -10,7 +10,7 @@ const { chromium } = require(process.env.WALLHAZE_PLAYWRIGHT || "playwright");
 const base = "http://127.0.0.1:3100";
 const evidence = process.env.WALLHAZE_BROWSER_EVIDENCE || join(tmpdir(), "wallhaze-browser-evidence");
 await mkdir(evidence, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, ...(process.env.WALLHAZE_BROWSER_CHANNEL ? { channel: process.env.WALLHAZE_BROWSER_CHANNEL } : {}) });
 const context = await browser.newContext({ locale: "en-US", viewport: { width: 390, height: 844 }, acceptDownloads: true, serviceWorkers: "block" });
 await context.route("**/*", route => {
   const url = new URL(route.request().url());
@@ -153,12 +153,22 @@ try {
   assert.equal(await page.locator("main video").count(), 6);
   const video = page.locator("main video").first();
   assert.equal(await video.evaluate(v => v.paused), true);
-  await page.getByRole("button", { name: "Play video", exact: true }).first().click();
-  await page.waitForFunction(() => { const v = document.querySelector("main video"); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 20000 });
-  await page.getByRole("button", { name: "Pause video", exact: true }).first().click();
   const mp4 = await download(page.getByRole("link", { name: "Download MP4", exact: true }).first());
   assert.ok(mp4.length > 100000);
   assert.equal(mp4.subarray(4, 8).toString("ascii"), "ftyp");
+  console.log("PASS original MP4 download");
+  const card = page.locator("main article").first();
+  const play = card.getByRole("button", {name:"Play video", exact:true});
+  let started = false;
+  for (let attempt=0; attempt<3 && !started; attempt++) {
+    if (await video.evaluate(v => !!v.error)) break;
+    if (await video.evaluate(v => v.paused) && await play.isVisible()) await play.click();
+    started = await page.waitForFunction(() => {const v=document.querySelector("main video");return v && !v.paused && v.currentTime > 0;}, null, {timeout:7000}).then(()=>true,()=>false);
+  }
+  if (!started) console.error("VIDEO_DIAGNOSTICS", await video.evaluate(v=>({src:v.currentSrc, error:v.error?.message, code:v.error?.code, readyState:v.readyState, networkState:v.networkState, h264:v.canPlayType('video/mp4; codecs="avc1.42E01E"'),paused:v.paused,currentTime:v.currentTime})));
+  assert.equal(started,true,"The real MP4 must play");
+  await card.getByRole("button", {name:"Pause video",exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector("main video")?.paused === true);
   await page.screenshot({ path: evidence + "/live-desktop.png", fullPage: true });
   console.log("PASS live wallpaper playback and real MP4");
   step = "live detail and setup guide";
@@ -172,6 +182,18 @@ try {
   await page.getByRole("heading",{level:1,name:"How to set a live wallpaper"}).waitFor();
   for (const id of ["windows","mac","android","ios"]) assert.equal(await page.locator("#"+id+" a").count(),1);
   console.log("PASS live detail and platform setup guide");
+  for (const locale of ["en","zh","ja","ko","es","fr","de"]) {
+    const prefix=locale==="en"?"":"/"+locale;
+    const messages=JSON.parse(await readFile("messages/"+locale+".json","utf8"));
+    for (const [route,title] of [["/live-wallpapers/haunted-manor",messages.liveGallery.detailTitle.replace("{name}",messages.liveGallery["haunted-manor"])],["/live-wallpaper-guide",messages.liveGallery.guideTitle]]) {
+      step=locale+route;
+      await open(prefix+route);
+      assert.equal((await page.locator("main h1").first().innerText()).trim(),title);
+      assert.equal(await page.locator(\'head link[rel="canonical"]\').getAttribute("href"),"https://wallhaze.com"+prefix+route);
+      assert.equal(await page.locator(\'head link[rel="alternate"][hreflang]\').count(),8);
+    }
+  }
+  console.log("PASS seven-language detail and guide metadata");
 } catch (error) {
   console.error("FAIL", step, error);
   await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});
