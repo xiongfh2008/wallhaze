@@ -89,6 +89,7 @@ import {
   type ReferenceFileError,
 } from "@/lib/studio/reference";
 import { validatePromptPair } from "@/lib/studio/form";
+import { saveCreditsDraft } from "@/lib/studio/credits-resume";
 import { saveStudioDraft } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
 import { getWallpaperBySlug, isDownloadAllowed } from "@/lib/wallpapers";
@@ -319,6 +320,7 @@ const PRESET_LABEL_KEYS: Record<string, string> = {
  *  detail-page concern and is never shown inside the Studio. */
 const VARIANT_TYPE_LABEL_KEYS: Record<string, string> = {
   faithful: "variantFaithful",
+  reference: "variantFaithful",
   remix: "variantRemix",
   minimal: "variantMinimal",
   variation: "variantVariation",
@@ -708,6 +710,14 @@ export default function GeneratorSection({
     const onRestore = (event: Event) => {
       const request = (event as CustomEvent<StudioRestoreRequest>).detail;
       if (!request) return;
+      if (request.resumeCredits) {
+        setPrompt(request.prompt ?? "");
+        setStyleId(request.styleId);
+        setCreateSimilar(null);
+        setRefImage(null);
+        setPresetId(null);
+        setCustomSize(null);
+      }
       // Structured "Create similar" handoff: the internal template is
       // parked in dedicated state — the editable prompt stays empty (the
       // user's supplement), so the system prompt never surfaces in the
@@ -1104,6 +1114,11 @@ export default function GeneratorSection({
   const handleGenerate = () => {
     if (status === "generating" || submitting) return;
     cancelPendingExample();
+    if (createSimilar?.variantId === "reference" && !refImage) {
+      setErrorMessage(t("refReadFailed"));
+      setStatus("error");
+      return;
+    }
     // Create similar: an over-budget supplement is refused with an explicit
     // shorten message — never silently truncated, and the failure must not
     // be misread as an empty-prompt case (the internal template always
@@ -2476,6 +2491,9 @@ export default function GeneratorSection({
                 priceCredits={priceCredits}
                 balance={walletCredits}
                 mock={generationMode === "mock"}
+                onTopUp={isStudio ? () => {
+                  try { saveCreditsDraft({ prompt, styleId, device, ratio, presetId, similar: createSimilar }, window.sessionStorage); } catch { /* storage unavailable */ }
+                } : undefined}
               />
 
               <button

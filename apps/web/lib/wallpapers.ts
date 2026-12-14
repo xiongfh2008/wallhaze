@@ -1358,14 +1358,28 @@ export interface CreateSimilarVariant {
  * inside this module — it never travels in the URL and is never rendered
  * into an editable input.
  */
+/** Only original, downloadable gallery artwork is eligible for reference editing. */
+export function publicGalleryReference(slug: string | null | undefined): PresetWallpaper | null {
+  if (!slug) return null;
+  const work = PUBLIC_WALLPAPERS.find(w => w.id === slug);
+  return work?.canOfferDownload && work.license === "self-authored"
+    && work.image?.startsWith("/images/wallpapers/") ? work : null;
+}
+
+export const GENERIC_REFERENCE_VARIANT: CreateSimilarVariant = {
+  id: "reference",
+  label: "Reference-inspired variation",
+  prompt: "Create an original wallpaper inspired by the supplied reference artwork. Preserve its overall artistic medium, mood and harmonious color palette while making a distinct new composition. Adapt the layout to the selected device, with comfortable margins and a clean readable focal point. Keep the scene coherent and visually polished, without text, logos, watermarks or device frames.",
+};
+
 export function resolveCreateSimilarVariant(
   slug: string | null | undefined,
   variantId: string | null | undefined
 ): CreateSimilarVariant | null {
   if (!slug || !variantId) return null;
-  const variants = CREATE_SIMILAR_VARIANTS[slug];
-  if (!variants) return null;
-  return variants.find((variant) => variant.id === variantId) ?? null;
+  if (!publicGalleryReference(slug)) return null;
+  if (variantId === GENERIC_REFERENCE_VARIANT.id) return GENERIC_REFERENCE_VARIANT;
+  return CREATE_SIMILAR_VARIANTS[slug]?.find(variant => variant.id === variantId) ?? null;
 }
 
 export const CREATE_SIMILAR_VARIANTS: Record<

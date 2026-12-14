@@ -131,7 +131,7 @@ try {
   await page.screenshot({ path: evidence + "/detail-desktop.png", fullPage: true });
   await studioLink.click();
   await page.waitForURL("**/studio?**");
-  await page.locator("main").waitFor();
+  await page.locator("#ai-coming-soon-title").waitFor({ state: "visible" });
   console.log("PASS original download and Studio navigation");
   step = "live wallpaper gallery playback and MP4 download";
   await open("/live-wallpapers");
