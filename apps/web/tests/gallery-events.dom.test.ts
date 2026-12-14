@@ -85,3 +85,24 @@ describe("outbound promotion measurement", () => {
     expect(socialSource("?utm_source=anything", "")).toBeNull();
   });
 });
+
+describe("video funnel event privacy", () => {
+  it("keeps the public ID and media type, not URLs or query content", async () => {
+    vi.resetModules();
+    const events=await import("@/lib/gallery-events");
+    const dataLayer: object[]=[];
+    vi.stubGlobal("dataLayer",dataLayer);
+    window.history.replaceState(null,"","/live-wallpapers/haunted-manor?utm_source=chatgpt.com&prompt=private-text");
+    events.recordArrival("/live-wallpapers/haunted-manor");
+    events.trackGalleryEvent("live_preview_play",{surface:"detail",wallpaper_id:"haunted-manor",media_type:"video"});
+    events.trackGalleryEvent("live_download_click",{surface:"detail",wallpaper_id:"haunted-manor",media_type:"video"});
+    events.trackGalleryEvent("topup_intent",{surface:"studio",media_type:"video"});
+    expect(dataLayer).toMatchObject([
+      {event:"chatgpt_arrival",surface:"detail",source:"chatgpt"},
+      {event:"live_preview_play",media_type:"video",wallpaper_id:"haunted-manor"},
+      {event:"live_download_click",media_type:"video"},
+      {event:"topup_intent",media_type:"video"},
+    ]);
+    expect(JSON.stringify(dataLayer)).not.toContain("private-text");
+  });
+});

@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { publicLiveWallpapers, LIVE_GROUPS, liveGroup } from "@/lib/public-live-wallpapers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import LiveGalleryTelemetry from "@/components/LiveGalleryTelemetry";
 import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -28,6 +29,7 @@ export default async function LiveGallery({ params }: Props) {
   return <div className="relative flex-1 overflow-x-clip">
     <Header />
     <main className="mx-auto max-w-6xl px-6 pb-24 pt-28">
+      <LiveGalleryTelemetry />
       <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">{t("title")}</h1>
       <p className="mt-3 max-w-3xl text-zinc-300">{t("intro")}</p>
       <Link href="/wallpapers" className="mt-4 inline-block text-sm text-violet-300 hover:underline">{t("staticLink")}</Link>
@@ -43,12 +45,12 @@ export default async function LiveGallery({ params }: Props) {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {members.map(item => <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-950">
           <div style={{aspectRatio: item.width + "/" + item.height}}>
-            <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds} label={t(item.id)} />
+            <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds} label={t(item.id)} publicGallery={{id:item.id,surface:"gallery"}} />
           </div>
           <div className="space-y-3 p-4">
             <h3 className="text-lg font-medium"><Link href={`/live-wallpapers/${item.id}`} className="hover:underline">{t(item.id)}</Link></h3>
             <p className="text-xs text-zinc-400">{item.width} × {item.height} · {item.durationSeconds}s · {item.devices.map(device => d(device)).join(" / ")}</p>
-            <a href={item.video} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-4 text-sm font-medium text-white">{live("downloadMp4")}</a>
+            <a href={item.video} data-live-action="download" data-live-id={item.id} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-4 text-sm font-medium text-white">{live("downloadMp4")}</a>
           </div>
         </article>)}
           </div>
@@ -59,7 +61,7 @@ export default async function LiveGallery({ params }: Props) {
         <p>{t("note")}</p>
         <p>{live("platformNote")}</p>
         <Link href="/live-wallpaper-guide" className="block text-violet-300 hover:underline">{t("guideTitle")}</Link>
-        <Link href="/studio?media=video" prefetch={false} className="inline-block text-violet-300 hover:underline">{t("create")}</Link>
+        <Link href="/studio?media=video" data-live-action="create" prefetch={false} className="inline-block text-violet-300 hover:underline">{t("create")}</Link>
       </section>
     </main>
     <Footer />

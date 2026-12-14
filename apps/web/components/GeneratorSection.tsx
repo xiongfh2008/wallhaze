@@ -1196,6 +1196,7 @@ export default function GeneratorSection({
       return;
     }
     setSubmitting(true);
+    if (generationMode === "live") trackGalleryEvent("generation_confirmed",{surface:"studio",media_type:"image",device});
     setConfirmDialogOpen(false);
     setErrorMessage(null);
     setStatus("generating");

@@ -1,0 +1,5 @@
+# Conversion measurement
+
+Public video detail view → actual preview playing → native MP4 download click / Studio click → topup_intent → checkout_started → checkout_sync_applied → studio_resume_click → generation_confirmed → generation_success.
+
+Static gallery retains existing download_started, create_similar_click, create_style_click and signup_success. A native MP4 click is NOT a completed download. Checkout started is NOT payment success; checkout_sync_applied counts only an applied paid reconciliation and misses payments fulfilled by webhooks. Use the server paid-order ledger, refunds, provider settlement fees and actual generation charges for revenue and margin; never treat front-end event totals as accounting. No order ID, private creation ID, uploaded image, prompt or payment token is sent by the new events. Source attribution remains within the current document; no cross-document/cross-payment tracking identifiers added. Existing analytics configuration/consent remains unchanged. GA4/Clarity report configuration and live data verification are deployment acceptance items.

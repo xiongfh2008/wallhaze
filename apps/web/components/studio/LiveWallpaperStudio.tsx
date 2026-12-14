@@ -585,6 +585,7 @@ export default function LiveWallpaperStudio() {
       return;
     }
     setSubmitting(true);
+    if (videoPricing?.mock === false) trackGalleryEvent("generation_confirmed",{surface:"studio",media_type:"video",device});
     setConfirmOpen(false);
     setErrorMessage(null);
     setStatus("generating");
@@ -1078,6 +1079,7 @@ export default function LiveWallpaperStudio() {
               priceCredits={price}
               balance={walletCredits}
               mock={videoPricing?.mock === true}
+              mediaType="video"
               onTopUp={() => {
                 try { saveVideoCreditsDraft({prompt,motionPrompt,styleId,device,ratio:effectiveRatio,duration:effectiveDuration,sourceMode},window.sessionStorage); } catch { /* storage unavailable */ }
               }}

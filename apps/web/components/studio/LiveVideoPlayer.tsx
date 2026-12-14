@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 
 function PlayIcon({ playing }: { playing: boolean }) {
@@ -25,6 +26,7 @@ export default function LiveVideoPlayer({
   label,
   fit = "contain",
   autoPlay = false,
+  publicGallery,
   fallbackGradient = "from-violet-700/40 via-zinc-950 to-black",
 }: {
   src: string;
@@ -36,9 +38,12 @@ export default function LiveVideoPlayer({
   /** Start playback after an explicit user selection (reduced-motion wins). */
   autoPlay?: boolean;
   fallbackGradient?: string;
+  /** Only for approved public catalogue items, never private creations. */
+  publicGallery?: { id: string; surface: "gallery" | "detail" };
 }) {
   const t = useTranslations("liveStudio");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const played = useRef<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -90,6 +95,12 @@ export default function LiveVideoPlayer({
           fit === "cover" ? "object-cover" : "object-contain"
         } ${poster || playing || failed ? "opacity-100" : "opacity-0"}`}
         onPlay={() => setPlaying(true)}
+        onPlaying={() => {
+          if (publicGallery && played.current !== publicGallery.id) {
+            played.current = publicGallery.id;
+            trackGalleryEvent("live_preview_play", {surface:publicGallery.surface,wallpaper_id:publicGallery.id,media_type:"video"});
+          }
+        }}
         onPause={() => setPlaying(false)}
         onError={() => setFailed(true)}
       />

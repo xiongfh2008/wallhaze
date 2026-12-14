@@ -1,4 +1,5 @@
 "use client";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +14,7 @@ export default function ResumeStudioLink() {
   }, []);
   if (!mode) return null;
   return <aside className="mt-6 rounded-2xl border border-violet-400/25 p-4">
-    <Link href={mode === "video" ? "/studio?media=video&resume=credits" : "/studio?resume=credits"} prefetch={false} className="font-medium text-violet-200 hover:underline">{t("resumeStudio")}</Link>
+    <Link href={mode === "video" ? "/studio?media=video&resume=credits" : "/studio?resume=credits"} prefetch={false} onClick={() => trackGalleryEvent("studio_resume_click",{surface:"credits",media_type:mode})} className="font-medium text-violet-200 hover:underline">{t("resumeStudio")}</Link>
     <p className="mt-2 text-xs text-zinc-400">{t("resumeStudioNote")}</p>
   </aside>;
 }

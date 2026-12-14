@@ -1,5 +1,6 @@
 "use client";
 
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { loginHref } from "@/lib/auth/return-to";
@@ -35,6 +36,7 @@ interface CreditsNoticeProps {
    */
   mock?: boolean;
   onTopUp?: () => void;
+  mediaType?: "image" | "video";
 }
 
 /**
@@ -51,6 +53,7 @@ export default function CreditsNotice({
   className = "",
   mock = false,
   onTopUp,
+  mediaType = "image",
 }: CreditsNoticeProps) {
   const t = useTranslations("credits");
 
@@ -116,7 +119,7 @@ export default function CreditsNotice({
           <Link
             href={action.href}
             prefetch={false}
-            onClick={state === "insufficient" ? onTopUp : undefined}
+            onClick={state === "insufficient" ? () => { trackGalleryEvent("topup_intent",{surface:"studio",media_type:mediaType}); onTopUp?.(); } : undefined}
             className="mt-1.5 inline-block text-xs font-medium text-violet-300 underline-offset-4 hover:underline"
           >
             {action.label}

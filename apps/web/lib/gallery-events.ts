@@ -6,7 +6,9 @@ type GalleryEvent = "wallpaper_view" | "download_click" | "create_similar_click"
   | "create_style_click" | "generation_success" | "chatgpt_arrival" | "social_arrival"
   | "download_started" | "download_opened" | "download_failed" | "related_click"
   | "share_native" | "share_copy" | "resize_export" | "resize_failed"
-  | "color_export" | "tool_studio_click" | "signup_success" | "checkout_started" | "checkout_sync_applied";
+  | "color_export" | "tool_studio_click" | "signup_success" | "checkout_started" | "checkout_sync_applied"
+  | "live_detail_view" | "live_preview_play" | "live_download_click" | "live_create_click"
+  | "topup_intent" | "studio_resume_click" | "generation_confirmed";
 
 interface GalleryFields {
   surface: GallerySurface;
@@ -102,10 +104,10 @@ export function recordArrival(path: string) {
   const surface = path === "/" ? "home"
     : ["/wallpapers", "/live-wallpapers"].includes(path) ? "gallery"
     : path === "/wallpaper-resizer" ? "resizer"
-    : ["/wallpaper-tools", "/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator", "/wallpaper-guide"].includes(path) ? "tools"
+    : ["/wallpaper-tools", "/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator", "/wallpaper-guide", "/live-wallpaper-guide"].includes(path) ? "tools"
     : path === "/studio" ? "studio"
     : /^\/wallpapers\/collections\/[a-z0-9-]+$/.test(path) ? "collection"
-    : /^\/wallpapers\/[a-z0-9-]+$/.test(path) ? "detail"
+    : /^\/(?:wallpapers|live-wallpapers)\/[a-z0-9-]+$/.test(path) ? "detail"
     : null;
   if (!surface) return;
   const landing = { surface, landing_page: path } as const;
