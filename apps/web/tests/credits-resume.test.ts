@@ -34,6 +34,11 @@ describe("video credits return draft", () => {
     expect(readVideoCreditsDraft(s,true,102)).toEqual(video);
     expect(readVideoCreditsDraft(s,false,103)).toBeNull();
   });
+  it("restores a supported four-second video", () => {
+    const s=storage();
+    saveVideoCreditsDraft({...video,duration:4},s,100);
+    expect(readVideoCreditsDraft(s,true,101)?.duration).toBe(4);
+  });
   it("expires and replaces the prior mode", () => {
     const s=storage();saveCreditsDraft(input,s,100);saveVideoCreditsDraft(video,s,101);
     expect(readCreditsDraft(s,false,102)).toBeNull();
