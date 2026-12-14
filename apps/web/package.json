@@ -25,7 +25,9 @@
     "moderation:scan-gallery": "node scripts/community/scan-gallery-manifest.mjs",
     "audit:waffo": "node scripts/waffo-audit.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
-    "wallpapers:preflight": "node scripts/media/preflight-wallpaper-batch.mjs"
+    "wallpapers:preflight": "node scripts/media/preflight-wallpaper-batch.mjs",
+    "wallpapers:similarity": "node scripts/media/prepare-wallpaper-release.mjs scan",
+    "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.2.0",
