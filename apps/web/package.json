@@ -27,7 +27,8 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "wallpapers:preflight": "node scripts/media/preflight-wallpaper-batch.mjs",
     "wallpapers:similarity": "node scripts/media/prepare-wallpaper-release.mjs scan",
-    "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare"
+    "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare",
+    "wallpapers:integrate": "node scripts/media/integrate-wallpaper-batch.mjs"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.2.0",

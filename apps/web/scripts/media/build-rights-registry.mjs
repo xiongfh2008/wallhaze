@@ -476,6 +476,8 @@ for (const name of readdirSync(join(ROOT, "public", "images", "wallpapers"))
   .filter((f) => f.endsWith(".jpg"))
   .sort()) {
   const id = name.replace(/\.jpg$/, "");
+  // Reviewed intake records already carried over above; do not synthesize a second record.
+  if (assets.some(a => a.publiclyAccessible && a.path === `/images/wallpapers/${name}`)) continue;
   const source = byOutput.get(`/images/wallpapers/${name}`) ?? null;
   const self = SELF_WALLPAPERS.has(id);
   assets.push(

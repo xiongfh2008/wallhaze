@@ -93,12 +93,12 @@ export async function generateMetadata({
   // the six non-English locales.
   const seoTitle = pending
     ? `${title} — Wallpaper · License Review`
-    : editorial?.title ?? `${title} — ${tMeta("detailTitleSuffix")}`;
+    : editorial?.title ?? (tWallpapers.has(`${wallpaper.id}.seoTitle`) ? tWallpapers(`${wallpaper.id}.seoTitle`) : `${title} — ${tMeta("detailTitleSuffix")}`);
   // Meta description carries the file's real, verifiable specs (pixel
   // dimensions + download status) — never fabricated numbers.
   const metaDescription = pending
     ? description
-    : editorial?.description ?? `${description} · ${wallpaper.width}×${wallpaper.height}px${wallpaper.canOfferDownload ? " · "+tMeta("detailDownloadSuffix") : ""}`;
+    : editorial?.description ?? (tWallpapers.has(`${wallpaper.id}.seoDescription`) ? tWallpapers(`${wallpaper.id}.seoDescription`) : `${description} · ${wallpaper.width}×${wallpaper.height}px${wallpaper.canOfferDownload ? " · "+tMeta("detailDownloadSuffix") : ""}`);
 
   const path = `/wallpapers/${wallpaper.id}`;
   const image = pending ? null : wallpaper.image;

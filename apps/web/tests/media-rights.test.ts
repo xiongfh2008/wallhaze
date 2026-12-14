@@ -38,20 +38,22 @@ const audit = JSON.parse(
   )
 ) as Array<{ output: string; licenseVerified: boolean; liveLicense: string }>;
 
+const reviewedIntake = MEDIA_RIGHTS.filter(a => a.notes.startsWith("V1.6 reviewed intake;"));
+const verifiedIntake = reviewedIntake.filter(a => a.reviewStatus === "verified");
 describe("asset-level media rights registry", () => {
   it("classifies every inventoried asset without auto-promoting legacy files", () => {
     expect(registry.counts).toMatchObject({
-      total: 212,
-      verified: 177,
+      total: 212 + reviewedIntake.length,
+      verified: 177 + verifiedIntake.length,
       pending: 27,
       restricted: 8,
       rejected: 0,
       removed: 0,
     });
-    expect(MEDIA_RIGHTS).toHaveLength(212); // +3 paper-sunshine incoming (2026-11-15) — promoted by owner release
+    expect(MEDIA_RIGHTS).toHaveLength(212 + reviewedIntake.length); // +3 paper-sunshine incoming (2026-11-15) — promoted by owner release
     expect(MEDIA_RIGHTS.filter((a) => a.reviewStatus === "pending")).toHaveLength(27); // 27 legacy styles (batch-2 + user uploads promoted by owner directive)
     expect(MEDIA_RIGHTS.filter((a) => a.reviewStatus === "restricted")).toHaveLength(8);
-    expect(MEDIA_RIGHTS.filter((a) => a.reviewStatus === "verified")).toHaveLength(177);
+    expect(MEDIA_RIGHTS.filter((a) => a.reviewStatus === "verified")).toHaveLength(177 + verifiedIntake.length);
     // The 2026-10-28 audit revoked the 2026-10-27 promotion: the 27
     // superseded legacy previews stay pending, live outside public/ under
     // the `legacy.style.*` ids, and must record why they were demoted.
@@ -257,7 +259,7 @@ describe("asset-level media rights registry", () => {
     const pending = PRESET_WALLPAPERS.filter((w) => w.license === "review-pending");
     const cleared = PRESET_WALLPAPERS.filter((w) => w.license !== "review-pending");
     expect(pending).toHaveLength(19);
-    expect(cleared).toHaveLength(94); // 18 legacy + 48 originals + 2 puppies + 20 batch-2 + 3 create-similar + 3 paper-sunshine
+    expect(cleared).toHaveLength(94 + verifiedIntake.length); // 18 legacy + 48 originals + 2 puppies + 20 batch-2 + 3 create-similar + 3 paper-sunshine
     for (const wallpaper of pending) {
       expect(wallpaper.image, wallpaper.id).toBeNull();
       expect(wallpaper.canPubliclyDisplay, wallpaper.id).toBe(false);
@@ -292,7 +294,7 @@ describe("asset-level media rights registry", () => {
 
   it("keeps self-authored assets honest and free of third-party sources", () => {
     const self = MEDIA_RIGHTS.filter((a) => a.sourceType === "self-authored");
-    expect(self).toHaveLength(3);
+    expect(self).toHaveLength(3 + verifiedIntake.filter(a => a.sourceType === "self-authored").length);
     for (const asset of self) {
       expect(asset.licenseType).toBe("self-authored");
       expect(asset.sourceUrl).toBeNull();

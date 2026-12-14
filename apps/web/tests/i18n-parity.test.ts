@@ -120,7 +120,8 @@ describe("sitemap", () => {
     const wallpapers = paths.filter(
       (p) => p.startsWith("/wallpapers/") && !p.startsWith("/wallpapers/collections/")
     );
-    expect(wallpapers).toHaveLength(94); // + 3 paper-sunshine wallpapers (2026-11-15 owner release)
+    const { PUBLIC_WALLPAPERS } = await import("../lib/wallpapers");
+    expect(new Set(wallpapers)).toEqual(new Set(PUBLIC_WALLPAPERS.map(w => `/wallpapers/${w.id}`))); // + 3 paper-sunshine wallpapers (2026-11-15 owner release)
     // Curated collections: exactly the slugs defined in lib/collections.ts.
     const { WALLPAPER_COLLECTIONS } = await import("../lib/collections");
     const collectionPaths = paths.filter((p) => p.startsWith("/wallpapers/collections/"));
