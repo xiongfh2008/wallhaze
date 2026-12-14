@@ -1,0 +1,19 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { readCreditsDraft } from "@/lib/studio/credits-resume";
+
+export default function ResumeStudioLink() {
+  const t = useTranslations("wallet");
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage is only available after hydration
+    try { setAvailable(!!readCreditsDraft(window.sessionStorage)); } catch { /* unavailable */ }
+  }, []);
+  if (!available) return null;
+  return <aside className="mt-6 rounded-2xl border border-violet-400/25 p-4">
+    <Link href="/studio?resume=credits" prefetch={false} className="font-medium text-violet-200 hover:underline">{t("resumeStudio")}</Link>
+    <p className="mt-2 text-xs text-zinc-400">{t("resumeStudioNote")}</p>
+  </aside>;
+}

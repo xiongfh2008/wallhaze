@@ -5,6 +5,7 @@ import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button";
+import ResumeStudioLink from "@/components/credits/ResumeStudioLink";
 import EmptyState from "@/components/ui/EmptyState";
 import Skeleton from "@/components/ui/Skeleton";
 import type { ApiFailure } from "@/lib/api/errors";
@@ -407,6 +408,7 @@ export default function CreditsClient({ locale }: { locale: string }) {
 
   return (
     <>
+      <ResumeStudioLink />
       <section
         id="wallet-overview"
         aria-labelledby="wallet-overview-title"
