@@ -2281,5 +2281,19 @@
     "preview": "Vorschau des Bildausschnitts",
     "guideTitle": "So passt das Bild auf deinen Bildschirm",
     "guide": "Wähle eine Auflösung oder gib Breite und Höhe in Pixeln an. Verschiebe und vergrößere den Ausschnitt, damit die Uhr das Motiv frei lässt. Die Uhr erscheint nur in der Hochformatvorschau. Das JPG enthält nur das zugeschnittene Bild. Transparente Bereiche werden schwarz."
+  },
+  "savedWallpapers": {
+    "title": "Gespeicherte Hintergrundbilder",
+    "local": "Nur in diesem Browser, bis zu 100 Einträge. Keine Synchronisierung oder Sicherung.",
+    "empty": "Noch keine Hintergrundbilder gespeichert.",
+    "browse": "Hintergrundbilder entdecken",
+    "save": "Hintergrundbild speichern",
+    "remove": "Aus der Liste entfernen",
+    "view": "Gespeicherte Bilder ansehen",
+    "added": "Auf diesem Gerät gespeichert.",
+    "removed": "Aus der Liste entfernt.",
+    "limit": "Die Liste ist voll. Entferne zuerst einen Eintrag.",
+    "unavailable": "Browserspeicher nicht verfügbar. Bitte erneut versuchen.",
+    "withdrawn": "Hintergrundbild nicht mehr verfügbar"
   }
 }

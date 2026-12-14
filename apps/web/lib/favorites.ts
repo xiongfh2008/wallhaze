@@ -255,10 +255,18 @@ const EMPTY_FAVORITES: FavoriteEntry[] = [];
 let favoritesCache: FavoriteEntry[] | null = null;
 const favoritesListeners = new Set<() => void>();
 
+function syncFavorites(event: StorageEvent) {
+  if (event.key === STORAGE_KEY || event.key === null) notifyFavoritesChanged();
+}
 export function subscribeFavorites(callback: () => void): () => void {
+  if (!favoritesListeners.size && typeof window !== "undefined") {
+    favoritesCache = null;
+    window.addEventListener("storage", syncFavorites);
+  }
   favoritesListeners.add(callback);
   return () => {
     favoritesListeners.delete(callback);
+    if (!favoritesListeners.size && typeof window !== "undefined") window.removeEventListener("storage", syncFavorites);
   };
 }
 

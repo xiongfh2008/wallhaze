@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MyCreationsClient from "@/components/creations/MyCreationsClient";
 import CloudCreations from "@/components/creations/CloudCreations";
+import SavedGalleryWallpapers from "@/components/creations/SavedGalleryWallpapers";
 
 /**
  * /my-creations (FE07 → R07): account cloud creations (when signed in)
@@ -59,6 +60,7 @@ export default async function MyCreationsPage({
 
         </p>
 
+        <SavedGalleryWallpapers />
         <CloudCreations />
         <MyCreationsClient />
       </main>

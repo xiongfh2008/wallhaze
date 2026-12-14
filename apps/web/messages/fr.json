@@ -2281,5 +2281,19 @@
     "preview": "Aperçu du recadrage",
     "guideTitle": "Adapter la photo à votre écran",
     "guide": "Sélectionnez la résolution ou renseignez la largeur et la hauteur en pixels. Ajustez le zoom et la position pour dégager l’horloge. Celle-ci apparaît uniquement dans l’aperçu en mode portrait. Le JPG inclut seulement la photo recadrée. Les zones transparentes sont noires."
+  },
+  "savedWallpapers": {
+    "title": "Fonds enregistrés",
+    "local": "Dans ce navigateur uniquement, jusqu’à 100 éléments. Sans synchronisation ni sauvegarde.",
+    "empty": "Aucun fond enregistré pour le moment.",
+    "browse": "Parcourir les fonds",
+    "save": "Enregistrer le fond",
+    "remove": "Retirer des favoris",
+    "view": "Voir les fonds enregistrés",
+    "added": "Fond enregistré sur cet appareil.",
+    "removed": "Fond retiré des favoris.",
+    "limit": "La liste est pleine. Retirez d’abord un élément.",
+    "unavailable": "Le stockage du navigateur est indisponible. Réessayez.",
+    "withdrawn": "Fond désormais indisponible"
   }
 }

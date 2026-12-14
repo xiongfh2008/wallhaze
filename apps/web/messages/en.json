@@ -2281,5 +2281,19 @@
     "preview": "Wallpaper crop preview",
     "guideTitle": "How to fit a wallpaper to your screen",
     "guide": "Choose your screen resolution or enter its width and height in pixels. Zoom in and move the crop to keep the subject clear of the clock. The clock is a guide for portrait previews only. Your JPG contains just the cropped image. Transparent areas appear black."
+  },
+  "savedWallpapers": {
+    "title": "Saved wallpapers",
+    "local": "Saved in this browser only, up to 100 items. Not synced or backed up.",
+    "empty": "No saved wallpapers yet.",
+    "browse": "Browse wallpapers",
+    "save": "Save wallpaper",
+    "remove": "Remove from saved",
+    "view": "View saved wallpapers",
+    "added": "Wallpaper saved on this device.",
+    "removed": "Removed from saved wallpapers.",
+    "limit": "Saved list is full. Remove an item first.",
+    "unavailable": "Browser storage is unavailable. Please try again.",
+    "withdrawn": "Wallpaper no longer available"
   }
 }

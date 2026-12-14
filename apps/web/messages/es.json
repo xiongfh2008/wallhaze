@@ -2281,5 +2281,19 @@
     "preview": "Vista previa del recorte",
     "guideTitle": "Cómo ajustar el fondo a tu pantalla",
     "guide": "Elige una resolución o introduce el ancho y el alto en píxeles. Ajusta el zoom y la posición para que el reloj no tape el motivo. El reloj solo aparece en la vista previa vertical. El JPG contiene solo la imagen recortada. Las zonas transparentes quedan negras."
+  },
+  "savedWallpapers": {
+    "title": "Fondos guardados",
+    "local": "Solo en este navegador, hasta 100 elementos. Sin sincronización ni copia de seguridad.",
+    "empty": "Aún no hay fondos guardados.",
+    "browse": "Explorar fondos",
+    "save": "Guardar fondo",
+    "remove": "Quitar de guardados",
+    "view": "Ver fondos guardados",
+    "added": "Fondo guardado en este dispositivo.",
+    "removed": "Fondo eliminado de guardados.",
+    "limit": "La lista está llena. Quita un elemento primero.",
+    "unavailable": "El almacenamiento del navegador no está disponible. Inténtalo de nuevo.",
+    "withdrawn": "Fondo ya no disponible"
   }
 }

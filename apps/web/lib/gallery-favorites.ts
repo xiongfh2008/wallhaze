@@ -1,0 +1,19 @@
+import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
+import { MEDIA_RIGHTS } from "@/lib/media-rights";
+import { favoriteKeyOf, type FavoriteInput } from "@/lib/favorites";
+import { SITE_URL } from "@/lib/seo";
+
+/** Stored IDs are hints, not rights grants. Resolve current public originals only. */
+export function savedGalleryWallpaper(id: string | null) {
+  const work = PUBLIC_WALLPAPERS.find(w => w.id === id);
+  if (!work?.image || !work.canOfferDownload || !work.canPubliclyDisplay || work.reviewStatus !== "verified") return null;
+  if (!work.image.startsWith("/images/wallpapers/")) return null;
+  const approved = MEDIA_RIGHTS.some(r => r.path === work.image && r.reviewStatus === "verified" && r.publiclyAccessible && r.canPubliclyDisplay && r.canOfferDownload);
+  return approved ? work : null;
+}
+export function galleryFavoriteInput(id: string): FavoriteInput | null {
+  const work = savedGalleryWallpaper(id);
+  if (!work?.image) return null;
+  const imageUrl = SITE_URL + work.image;
+  return {key:favoriteKeyOf("gallery",id,imageUrl),source:"gallery",sourceId:id,title:work.title,imageUrl,styleId:work.styleId,device:null,width:work.width,height:work.height};
+}

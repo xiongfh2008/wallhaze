@@ -20,6 +20,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { thumbnailUrl } from "@/lib/images";
 import SharePage from "@/components/SharePage";
+import SaveGalleryWallpaper from "@/components/SaveGalleryWallpaper";
 import WallpaperDownloadButton from "@/components/WallpaperDownloadButton";
 import { CREATE_SIMILAR_VARIANTS, GENERIC_REFERENCE_VARIANT, publicGalleryReference } from "@/lib/wallpapers";
 import { buildCreateSimilarHref } from "@/lib/studio/restore";
@@ -340,6 +341,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                     className="inline-flex min-h-10 items-center rounded-full border border-violet-400/30 bg-violet-400/5 px-4 text-sm text-violet-200 hover:border-violet-300">
                     {t("resize")}
                   </Link>
+                  <SaveGalleryWallpaper key={"save-"+wallpaper.id} id={wallpaper.id} />
                   <SharePage key={wallpaper.id} title={title} surface="detail" wallpaperId={wallpaper.id}
                     url={absoluteLocaleUrl(locale, `/wallpapers/${wallpaper.id}`)} />
                 </div>
