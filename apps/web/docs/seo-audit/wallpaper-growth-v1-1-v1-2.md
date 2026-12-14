@@ -18,3 +18,17 @@ Base: baa4a2de. No production deploy, API/Worker, payment logic, media-rights de
 
 ## Required verification before merge
 Run typecheck, lint, full Vitest, rights:check, build:vinext and SEO audit in a full checkout. Confirm seven-language initial HTML title/description/canonical/hreflang and sitemap; collections meet threshold, no unpublished assets, existing private noindex retained. Use local browser fixtures to compare preview and PNG, test all sizes including ultrawide, lock-screen clock excluded from export, upload and direct size handoff. Confirm existing header/footer (community hidden), free original downloads and Create similar. Verify registration and checkout events with mocks (no live purchase) and configured consented analytics; no synthetic live AI generation. Validate crawler access from production logs. Current connector environment cannot run those checks. No changes to production deployment.
+
+## Second implementation pass — 2026-12-14
+
+- Tool hub and localized header/mobile navigation, homepage cards and footer links. Chose a direct hub link rather than a dropdown; existing hidden community entry stays hidden.
+- All four free tools and the guide offer a voluntary Studio link with tool_studio_click, clearly distinguishing paid generation from free tools. No automatic generation or credit charge.
+- Detail crop shortcuts allow phone/tablet/desktop and custom size; original free download stays separate.
+- All 94 currently public wallpapers have at least one editorial tag based on existing descriptions (not measured color palettes). Missing colors/moods remain unknown. Sort labels state within-device ordering.
+- Five gradient presets, eight solid presets, validated six-digit HEX entry.
+- Seven manufacturer-sourced display sizes (iPhone 16/16 Pro, Galaxy S25/S25+/S25 Ultra, iPad Air M3 11/13-inch). Display pixels are crop starting points, not guaranteed OS wallpaper dimensions.
+- One localized setup guide covers iPhone, Pixel Android, Windows and macOS, links official help. No claim of physical device testing.
+- Public robots explicit; seven private routes still call pageMetadata(noindex:true), pending detail keeps its explicit override. robots.txt unchanged.
+- 49 candidate keyword rows for seven paths across seven locales, no invented demand.
+- Static checks on exact branch blobs: 7 locale JSONs with 1750 matching leaf keys; 94/94 public IDs have tags; no unknown facet values or missing facet translations; all seven model sizes satisfy 64–4096 px and 12 MP limits. Full project install/build/browser/rights/SEO tests still blocked by unavailable Git DNS in current environment. No production changes.
+- Remaining release gates: real localized page responses, downloadable output, mobile UX, rights and private noindex regression; Cloudflare crawler logs/WAF; GSC, analytics reception, OAuth, webhook-first payments and cross-document revenue attribution. Do not merge merely because the PR is conflict-free.

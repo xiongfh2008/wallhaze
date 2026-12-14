@@ -24,7 +24,7 @@ describe("free wallpaper discovery", () => {
   it("only lists cleared works, once each, in nonempty native groups", () => {
     const urls = new Set(sitemap().map((item) => item.url));
     expect(WALLPAPER_COLLECTIONS.map((c) => c.slug)).toEqual(
-      expect.arrayContaining(["dreamcore", "anime", "sci-fi", "cyberpunk"])
+      expect.arrayContaining(["dreamcore", "anime", "sci-fi", "cyberpunk", "phone", "desktop"])
     );
     for (const collection of WALLPAPER_COLLECTIONS) {
       const items = getCollectionWallpapers(collection);

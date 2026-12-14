@@ -72,3 +72,12 @@
 - 本轮新增：详情页主图 `<img width/height>`（真实尺寸），降低 CLS 并给图片爬虫尺寸信号。
 - ImageObject / creditText / license / copyrightNotice 维持既有诚实实现，未改动。
 - 后续 28 天观察 GSC Image 曝光是否从 b2 三个 slug 扩散到新文案页面。
+
+## 2026-12-14 V1.1/V1.2 增长候选
+
+- 主定位不变：免费壁纸浏览与下载优先，AI Studio 为可选积分付费创作。
+- 工具中心、尺寸查询、渐变、纯色、设置指南、手机/电脑合集分别覆盖不同意图；新增 49 条七语言候选映射，不代表已验证搜索量、排名或索引。
+- 真实设备规格与壁纸适配尺寸须区分；尺寸放大不是原生 4K。标签及筛选参数不自动生成独立索引页。
+- 公开页 Robots 使用 index/follow/max-image-preview:large；私有和待审核页保留 noindex。生产原始 HTML 和 HTTP 响应头需复核。
+- 工具到 Studio 的转化由 tool_studio_click 测量。现有统计尚非完整支付/收入归因。
+- 先验证 PR #3 构建及本地浏览器；合并后再以实际 Sitemap 和 GSC 数据作为基线，不使用历史 763 loc 作为当前预期。

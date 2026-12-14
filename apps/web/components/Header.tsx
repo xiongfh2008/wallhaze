@@ -40,7 +40,7 @@ interface NavLink {
 }
 
 function isActive(pathname: string, href: string): boolean {
-  if (href === "/wallpaper-tools") return ["/wallpaper-tools", "/wallpaper-size", "/wallpaper-resizer", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator"].includes(pathname);
+  if (href === "/wallpaper-tools") return ["/wallpaper-tools", "/wallpaper-size", "/wallpaper-resizer", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator", "/wallpaper-guide"].includes(pathname);
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

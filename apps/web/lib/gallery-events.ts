@@ -102,7 +102,7 @@ export function recordArrival(path: string) {
   const surface = path === "/" ? "home"
     : path === "/wallpapers" ? "gallery"
     : path === "/wallpaper-resizer" ? "resizer"
-    : ["/wallpaper-tools", "/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator"].includes(path) ? "tools"
+    : ["/wallpaper-tools", "/wallpaper-size", "/gradient-wallpaper-generator", "/solid-color-wallpaper-generator", "/wallpaper-guide"].includes(path) ? "tools"
     : path === "/studio" ? "studio"
     : /^\/wallpapers\/collections\/[a-z0-9-]+$/.test(path) ? "collection"
     : /^\/wallpapers\/[a-z0-9-]+$/.test(path) ? "detail"
