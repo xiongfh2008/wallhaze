@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
     })),
     { path: "/wallpaper-resizer", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/wallpaper-size", priority: 0.7, changeFrequency: "monthly" },
     { path: "/studio", priority: 0.8, changeFrequency: "weekly" },
     { path: "/community", priority: 0.8, changeFrequency: "weekly" },
     // FE09 content pages, including the effective legal pages. Deliberately

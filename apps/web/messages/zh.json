@@ -1,4 +1,19 @@
 {
+  "wallpaperTools": {
+    "sizeTitle": "壁纸尺寸查询与指南",
+    "sizeIntro": "查询手机、平板和电脑常用壁纸尺寸，估算当前屏幕分辨率，将图片裁剪为合适尺寸。",
+    "estimateNote": "浏览器只能估算屏幕分辨率；系统缩放、屏幕方向和设备设置可能影响结果。",
+    "estimate": "估算我的屏幕尺寸",
+    "presetHeading": "常用壁纸尺寸",
+    "presetNote": "以下为常见画布尺寸，并非所有型号的保证适配尺寸，请核对设备显示设置。",
+    "device": "设备",
+    "resolution": "分辨率（像素）",
+    "resize": "调整尺寸并预览",
+    "guideHeading": "如何制作适合屏幕的壁纸",
+    "sizeGuide": "选择屏幕像素宽高，导出前预览裁剪。不同宽高比可能裁掉边缘，放大可能使细节变软。",
+    "privacyNote": "工具在浏览器本地运行，无需上传图片、注册、积分或 AI 生成。",
+    "error": "无法估算屏幕尺寸。"
+  },
   "meta": {
     "homeTitle": "免费精选壁纸，适用于手机和电脑 | WallHaze",
     "homeDescription": "探索动漫、梦核与科幻壁纸，预览在手机、平板或电脑上的效果，免费下载原图。",
@@ -2015,6 +2030,18 @@
     "recommendationReset": "推荐设置已恢复。"
   },
   "collections": {
+    "phone": {
+      "title": "免费手机壁纸",
+      "metaTitle": "免费手机壁纸",
+      "intro": "浏览原生竖版手机壁纸，免注册免费下载符合授权的原图。",
+      "metaDescription": "浏览原生竖版手机壁纸，免注册免费下载符合授权的原图。"
+    },
+    "desktop": {
+      "title": "免费电脑壁纸",
+      "metaTitle": "免费电脑壁纸",
+      "intro": "浏览适合电脑的横版壁纸，查看原图分辨率并免费下载。",
+      "metaDescription": "浏览适合电脑的横版壁纸，查看原图分辨率并免费下载。"
+    },
     "browseLabel": "精选合集",
     "dreamcore": {
       "metaTitle": "梦核壁纸 · 手机、桌面",

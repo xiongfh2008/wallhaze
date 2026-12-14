@@ -1,6 +1,6 @@
 import { PUBLIC_WALLPAPERS, styleCategoryOf, type PresetWallpaper } from "@/lib/wallpapers";
 import type { StyleCategory, StyleId } from "@/lib/styles";
-import { DEVICE_ORDER } from "@/lib/media";
+import { DEVICE_ORDER, type DeviceCategory } from "@/lib/media";
 
 /**
  * Each landing page must have at least eight matching downloadable works.
@@ -11,6 +11,7 @@ export interface WallpaperCollection {
   /** URL segment under /wallpapers/collections/. Stable — never rename lightly. */
   slug: string;
   coverId?: string;
+  device?: DeviceCategory;
   /** Style ids whose cleared artwork belongs to this collection. */
   styleIds?: readonly StyleId[];
   relatedIds?: readonly string[];
@@ -19,6 +20,8 @@ export interface WallpaperCollection {
 }
 
 const candidates: readonly WallpaperCollection[] = [
+  { slug: "phone", device: "phone" },
+  { slug: "desktop", device: "desktop" },
   { slug: "dreamcore", coverId: "b2-magic-forest-clearing", styleIds: ["dreamcore"] },
   { slug: "anime", coverId: "b2-anime-festival-night", styleFamilies: ["anime"] },
   { slug: "sci-fi", coverId: "b2-galaxy-river-mountain", styleIds: ["sci-fi"] },
@@ -52,6 +55,7 @@ export function getCollection(slug: string): WallpaperCollection | null {
 
 function matches(collection: WallpaperCollection, wallpaper: PresetWallpaper) {
   if (!wallpaper.canPubliclyDisplay || !wallpaper.canOfferDownload || !wallpaper.image) return false;
+  if (collection.device) return wallpaper.nativeDevices.includes(collection.device);
   if (collection.relatedIds?.includes(wallpaper.id)) return true;
   if (collection.styleIds?.includes(wallpaper.styleId)) return true;
   const family = styleCategoryOf(wallpaper.styleId);

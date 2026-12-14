@@ -1,4 +1,19 @@
 {
+  "wallpaperTools": {
+    "sizeTitle": "Tamaños de fondos de pantalla",
+    "sizeIntro": "Consulta tamaños habituales para móvil, tableta y ordenador, estima tu resolución y ajusta una imagen a la pantalla.",
+    "estimateNote": "La resolución es una estimación del navegador; puede variar según la escala, orientación y configuración.",
+    "estimate": "Estimar mi resolución",
+    "presetHeading": "Tamaños habituales",
+    "presetNote": "Son tamaños de ejemplo, no una garantía de ajuste a todos los dispositivos. Consulta los ajustes de pantalla.",
+    "device": "Dispositivo",
+    "resolution": "Resolución (px)",
+    "resize": "Ajustar y previsualizar",
+    "guideHeading": "Cómo ajustar el fondo a tu pantalla",
+    "sizeGuide": "Indica el ancho y alto en píxeles y revisa el recorte antes de exportar. Otra proporción puede recortar bordes; ampliar puede reducir la nitidez.",
+    "privacyNote": "Las herramientas funcionan en el navegador, sin subir imágenes, crear una cuenta, gastar créditos ni usar IA.",
+    "error": "No se pudo estimar la resolución."
+  },
   "meta": {
     "homeTitle": "Fondos de pantalla gratis para móvil y ordenador | WallHaze",
     "homeDescription": "Explora fondos de anime, dreamcore y ciencia ficción. Comprueba cómo quedan en tu móvil, tableta u ordenador y descarga el original gratis.",
@@ -2015,6 +2030,18 @@
     "recommendationReset": "Se restauraron los ajustes recomendados."
   },
   "collections": {
+    "phone": {
+      "title": "Fondos de pantalla para móvil gratis",
+      "metaTitle": "Fondos de pantalla para móvil gratis",
+      "intro": "Explora fondos verticales para móvil y descarga los originales disponibles gratis sin registrarte.",
+      "metaDescription": "Explora fondos verticales para móvil y descarga los originales disponibles gratis sin registrarte."
+    },
+    "desktop": {
+      "title": "Fondos de escritorio gratis",
+      "metaTitle": "Fondos de escritorio gratis",
+      "intro": "Encuentra fondos horizontales para ordenador, consulta su resolución original y descárgalos gratis.",
+      "metaDescription": "Encuentra fondos horizontales para ordenador, consulta su resolución original y descárgalos gratis."
+    },
     "browseLabel": "Colecciones destacadas",
     "dreamcore": {
       "metaTitle": "Fondos de pantalla dreamcore · Teléfono · Escritorio",

@@ -29,6 +29,7 @@ import WallpaperImage from "@/components/WallpaperImage";
 import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
 import { formatAspectRatio } from "@/lib/media";
+import { WALLPAPER_PRESETS, resizerHref } from "@/lib/wallpaper-presets";
 import { wallpaperSeo } from "@/lib/wallpaper-seo";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
@@ -409,6 +410,16 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                 <p className="text-xs leading-relaxed text-zinc-400">
                   {t("downloadOriginalNote", { width: wallpaper.width, height: wallpaper.height })}
                 </p>
+                {wallpaper.image.startsWith("/images/") && (
+                  <div className="flex flex-wrap gap-2" aria-label={t("resize")}>
+                    {WALLPAPER_PRESETS.filter((p) => p.device === wallpaper.nativeDevices[0]).map((p) => (
+                      <Link key={`${p.width}x${p.height}`} href={resizerHref(p, wallpaper.id)} prefetch={false}
+                        className="rounded-full border border-white/15 px-3 py-2 text-xs text-violet-200 hover:bg-white/10">
+                        {t("resize")} · {p.width} × {p.height}
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-3">
                   <Link href={`/wallpaper-resizer?art=${wallpaper.id}`} prefetch={false}
                     className="inline-flex min-h-10 items-center rounded-full border border-violet-400/30 bg-violet-400/5 px-4 text-sm text-violet-200 hover:border-violet-300">

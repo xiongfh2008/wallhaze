@@ -1,4 +1,19 @@
 {
+  "wallpaperTools": {
+    "sizeTitle": "Hintergrundbild-Größen und Auflösung",
+    "sizeIntro": "Finde gängige Größen für Handy, Tablet und PC, schätze deine Bildschirmauflösung und passe ein Bild an den Bildschirm an.",
+    "estimateNote": "Der Browser liefert einen Schätzwert. Skalierung, Ausrichtung und Geräteeinstellungen können ihn beeinflussen.",
+    "estimate": "Bildschirmgröße schätzen",
+    "presetHeading": "Gängige Hintergrundbild-Größen",
+    "presetNote": "Dies sind Beispielgrößen, keine Garantie für jedes Gerät. Prüfe die Anzeigeeinstellungen.",
+    "device": "Gerät",
+    "resolution": "Auflösung (px)",
+    "resize": "Größe anpassen und Vorschau",
+    "guideHeading": "Hintergrundbild an den Bildschirm anpassen",
+    "sizeGuide": "Gib Breite und Höhe in Pixeln ein und prüfe den Ausschnitt. Ein anderes Seitenverhältnis kann Ränder abschneiden; Vergrößerung kann Details unschärfer machen.",
+    "privacyNote": "Alles läuft im Browser, ohne Bild-Upload, Konto, Credits oder KI-Generierung.",
+    "error": "Die Bildschirmauflösung konnte nicht geschätzt werden."
+  },
   "meta": {
     "homeTitle": "Kostenlose Hintergrundbilder für Handy und Desktop | WallHaze",
     "homeDescription": "Entdecke Anime-, Dreamcore- und Sci-Fi-Motive. Prüfe die Vorschau für Handy, Tablet oder Desktop und lade das Original kostenlos herunter.",
@@ -2015,6 +2030,18 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "phone": {
+      "title": "Kostenlose Handy-Hintergrundbilder",
+      "metaTitle": "Kostenlose Handy-Hintergrundbilder",
+      "intro": "Entdecke Hochformat-Hintergrundbilder und lade freigegebene Originale kostenlos ohne Anmeldung herunter.",
+      "metaDescription": "Entdecke Hochformat-Hintergrundbilder und lade freigegebene Originale kostenlos ohne Anmeldung herunter."
+    },
+    "desktop": {
+      "title": "Kostenlose Desktop-Hintergrundbilder",
+      "metaTitle": "Kostenlose Desktop-Hintergrundbilder",
+      "intro": "Entdecke Hintergrundbilder im Querformat, prüfe die Originalauflösung und lade sie kostenlos herunter.",
+      "metaDescription": "Entdecke Hintergrundbilder im Querformat, prüfe die Originalauflösung und lade sie kostenlos herunter."
+    },
     "browseLabel": "Kuratierte Sammlungen",
     "dreamcore": {
       "metaTitle": "Dreamcore Wallpaper · Smartphone · Desktop",

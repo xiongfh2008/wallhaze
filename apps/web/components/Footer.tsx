@@ -20,6 +20,7 @@ interface FooterLink {
 export default function Footer() {
   const t = useTranslations("footer");
   const tCommon = useTranslations("common");
+  const tools = useTranslations("wallpaperTools");
 
   const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
     {
@@ -27,6 +28,7 @@ export default function Footer() {
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
         { label: t("resizer"), href: "/wallpaper-resizer" },
+        { label: tools("sizeTitle"), href: "/wallpaper-size" },
         { label: t("aiStudio"), href: "/studio" },
         { label: t("pricing"), href: "/pricing" },
         { label: t("submitWallpaper"), href: submissionMailto() },

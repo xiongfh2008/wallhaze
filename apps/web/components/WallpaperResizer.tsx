@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { sourceRect, validOutput, MAX_EDGE, MAX_PIXELS } from "@/lib/wallpaper-crop";
 import { trackGalleryEvent } from "@/lib/gallery-events";
+import { WALLPAPER_PRESETS, resizeTarget } from "@/lib/wallpaper-presets";
 import { timestampedBaseName } from "@/lib/download";
 
 type Source = { id: string; src: string };
 type Bitmap = { image: HTMLImageElement; width: number; height: number; art?: string };
-const presets = [[1080, 1920], [1170, 2532], [1920, 1080], [2560, 1440], [3840, 2160]];
+const presets = WALLPAPER_PRESETS;
 const pill = "rounded-full border border-white/15 px-3 py-2 text-xs text-zinc-200 hover:bg-white/10 aria-pressed:border-violet-400 aria-pressed:bg-violet-400/15 aria-pressed:text-violet-100";
 const input = "mt-1 w-full rounded-xl border border-white/15 bg-black/25 px-3 py-2.5 text-base tabular-nums text-white focus:border-violet-300";
 
@@ -71,9 +72,10 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
       release();
       const scale = Math.min(1, MAX_EDGE / Math.max(w, h), Math.sqrt(MAX_PIXELS / (w * h)));
       setBitmap({ image, width: w, height: h, art: local ? undefined : source.id });
-      setSize([String(Math.floor(w * scale)), String(Math.floor(h * scale))]);
+      const target = local ? null : resizeTarget(new URLSearchParams(window.location.search));
+      setSize(target ? [String(target.width), String(target.height)] : [String(Math.floor(w * scale)), String(Math.floor(h * scale))]);
       resetPosition();
-      setClock(h > w);
+      setClock(target ? target.height > target.width : h > w);
       setLoading(false);
       setError(null);
     };
@@ -185,9 +187,9 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
             }}>{t("restore")}</button>}
         </div>
         <div className="flex flex-wrap gap-2">
-          {presets.map(([w, h]) => <button type="button" key={w} className={pill}
+          {presets.map(({ width: w, height: h }) => <button type="button" key={`${w}x${h}`} className={pill}
             aria-pressed={width === w && height === h}
-            onClick={() => { setSize([String(w), String(h)]); setExported(false); }}>
+            onClick={() => { setSize([String(w), String(h)]); setClock(h > w); setExported(false); }}>
             {w} × {h}
           </button>)}
         </div>

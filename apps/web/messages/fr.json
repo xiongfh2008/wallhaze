@@ -1,4 +1,19 @@
 {
+  "wallpaperTools": {
+    "sizeTitle": "Guide des tailles de fonds d’écran",
+    "sizeIntro": "Consultez les tailles pour téléphone, tablette et ordinateur, estimez votre résolution et adaptez une image à l’écran.",
+    "estimateNote": "Le navigateur fournit une estimation ; la mise à l’échelle, l’orientation et les réglages peuvent modifier le résultat.",
+    "estimate": "Estimer ma résolution",
+    "presetHeading": "Tailles courantes",
+    "presetNote": "Ces dimensions sont des exemples, pas une garantie pour tous les appareils. Consultez les réglages de votre écran.",
+    "device": "Appareil",
+    "resolution": "Résolution (px)",
+    "resize": "Redimensionner et prévisualiser",
+    "guideHeading": "Adapter un fond d’écran",
+    "sizeGuide": "Indiquez la largeur et la hauteur en pixels et vérifiez le recadrage. Un autre ratio peut couper les bords ; un agrandissement peut réduire la netteté.",
+    "privacyNote": "Tout se passe dans le navigateur, sans téléversement, compte, crédits ou génération IA.",
+    "error": "Impossible d’estimer la résolution."
+  },
   "meta": {
     "homeTitle": "Fonds d’écran gratuits pour mobile et ordinateur | WallHaze",
     "homeDescription": "Découvrez des fonds d’écran anime, dreamcore et de science-fiction. Vérifiez le rendu sur mobile, tablette ou ordinateur et téléchargez l’original gratuitement.",
@@ -2015,6 +2030,18 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "phone": {
+      "title": "Fonds d’écran gratuits pour téléphone",
+      "metaTitle": "Fonds d’écran gratuits pour téléphone",
+      "intro": "Parcourez les fonds verticaux pour téléphone et téléchargez les originaux disponibles sans inscription.",
+      "metaDescription": "Parcourez les fonds verticaux pour téléphone et téléchargez les originaux disponibles sans inscription."
+    },
+    "desktop": {
+      "title": "Fonds d’écran gratuits pour ordinateur",
+      "metaTitle": "Fonds d’écran gratuits pour ordinateur",
+      "intro": "Trouvez des fonds horizontaux, vérifiez leur résolution d’origine et téléchargez-les gratuitement.",
+      "metaDescription": "Trouvez des fonds horizontaux, vérifiez leur résolution d’origine et téléchargez-les gratuitement."
+    },
     "browseLabel": "Collections à la une",
     "dreamcore": {
       "metaTitle": "Fonds d'écran dreamcore · Téléphone · Ordinateur",

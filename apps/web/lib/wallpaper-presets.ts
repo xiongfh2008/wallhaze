@@ -1,0 +1,33 @@
+import { validOutput, type Size } from "@/lib/wallpaper-crop";
+import type { DeviceCategory } from "@/lib/media";
+
+export type WallpaperPreset = Size & { device: DeviceCategory };
+// Common canvas sizes, not claims about specific device models.
+export const WALLPAPER_PRESETS: readonly WallpaperPreset[] = [
+  { device: "phone", width: 1080, height: 1920 },
+  { device: "phone", width: 1170, height: 2532 },
+  { device: "phone", width: 1440, height: 2560 },
+  { device: "tablet", width: 1536, height: 2048 },
+  { device: "tablet", width: 2048, height: 2732 },
+  { device: "desktop", width: 1920, height: 1080 },
+  { device: "desktop", width: 2560, height: 1440 },
+  { device: "desktop", width: 3440, height: 1440 },
+  { device: "desktop", width: 3840, height: 2160 },
+];
+export function resizeTarget(params: Pick<URLSearchParams, "get">): Size | null {
+  const w = params.get("w"), h = params.get("h");
+  if (!w || !h || !/^\d{2,4}$/.test(w) || !/^\d{2,4}$/.test(h)) return null;
+  const size = { width: Number(w), height: Number(h) };
+  return validOutput(size) ? size : null;
+}
+export function resizerHref(size: Size, artwork?: string) {
+  const params = new URLSearchParams({ w: String(size.width), h: String(size.height) });
+  if (artwork) params.set("art", artwork);
+  return "/wallpaper-resizer?" + params.toString();
+}
+// A browser estimate only: system scaling, orientation and privacy settings affect it.
+export function estimatedScreenSize(width: number, height: number, dpr: number): Size | null {
+  if (![width, height, dpr].every(n => Number.isFinite(n) && n > 0)) return null;
+  const result = { width: Math.round(width * dpr), height: Math.round(height * dpr) };
+  return Number.isSafeInteger(result.width) && Number.isSafeInteger(result.height) ? result : null;
+}

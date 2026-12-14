@@ -1,4 +1,19 @@
 {
+  "wallpaperTools": {
+    "sizeTitle": "Wallpaper Size Guide & Finder",
+    "sizeIntro": "Find common phone, tablet and desktop wallpaper sizes, estimate your screen resolution and crop an image to fit.",
+    "estimateNote": "Your browser estimates resolution; scaling, orientation and device settings may change the result.",
+    "estimate": "Estimate my screen size",
+    "presetHeading": "Common wallpaper sizes",
+    "presetNote": "Example canvas sizes, not a guarantee of fit for every device. Check your display settings.",
+    "device": "Device",
+    "resolution": "Resolution (px)",
+    "resize": "Resize & preview",
+    "guideHeading": "How to fit a wallpaper",
+    "sizeGuide": "Choose your screen width and height in pixels. Preview the crop before exporting. A different ratio may crop edges; enlarging may soften detail.",
+    "privacyNote": "The tools run locally in your browser. No image upload, account, credits or AI generation required.",
+    "error": "Could not estimate the screen size."
+  },
   "meta": {
     "homeTitle": "Free Aesthetic Wallpapers for Phone & Desktop | WallHaze",
     "homeDescription": "Browse anime, dreamcore and sci-fi wallpapers for phones, tablets and desktops. Preview the fit and download original images for free. No sign-up required.",
@@ -2015,6 +2030,18 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "phone": {
+      "title": "Free Phone Wallpapers",
+      "metaTitle": "Free Phone Wallpapers",
+      "intro": "Browse portrait wallpapers for phones and download eligible originals for free without signing up.",
+      "metaDescription": "Browse portrait wallpapers for phones and download eligible originals for free without signing up."
+    },
+    "desktop": {
+      "title": "Free Desktop Wallpapers",
+      "metaTitle": "Free Desktop Wallpapers",
+      "intro": "Find landscape backgrounds for your desktop. Check the original pixel size and download for free.",
+      "metaDescription": "Find landscape backgrounds for your desktop. Check the original pixel size and download for free."
+    },
     "browseLabel": "Curated collections",
     "dreamcore": {
       "metaTitle": "Free Dreamcore Wallpapers for Phone & Desktop",
