@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MEDIA_RIGHTS, isStylePreviewPublic } from "@/lib/media-rights";
 import { PRESET_WALLPAPERS } from "@/lib/wallpapers";
 import { WALLPAPER_STYLES } from "@/lib/styles";
+import { reviewedIntake, verifiedIntake } from "./reviewed-intake";
 
 const webRoot = process.cwd();
 const registry = JSON.parse(
@@ -38,8 +39,6 @@ const audit = JSON.parse(
   )
 ) as Array<{ output: string; licenseVerified: boolean; liveLicense: string }>;
 
-const reviewedIntake = MEDIA_RIGHTS.filter(a => a.notes.startsWith("V1.6 reviewed intake;"));
-const verifiedIntake = reviewedIntake.filter(a => a.reviewStatus === "verified");
 describe("asset-level media rights registry", () => {
   it("classifies every inventoried asset without auto-promoting legacy files", () => {
     expect(registry.counts).toMatchObject({
@@ -255,7 +254,7 @@ describe("asset-level media rights registry", () => {
     expect(new Set(images).size).toBe(images.length);
   });
 
-  it("keeps 19 pending wallpapers image-free and 94 cleared wallpapers public", () => {
+  it("keeps 19 pending wallpapers image-free and only cleared wallpapers public", () => {
     const pending = PRESET_WALLPAPERS.filter((w) => w.license === "review-pending");
     const cleared = PRESET_WALLPAPERS.filter((w) => w.license !== "review-pending");
     expect(pending).toHaveLength(19);

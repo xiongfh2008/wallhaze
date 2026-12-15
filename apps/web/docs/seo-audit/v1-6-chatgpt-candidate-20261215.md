@@ -1,5 +1,20 @@
 # V1.6 ChatGPT generated candidate — 2026-12-15
 
+## Owner-reviewed batch 06 · development integration · 2026-12-15
+
+This entry supersedes the earlier pending decisions for the 22 batch 06 files. On 2026-12-15 the project owner confirmed individual review of the images, metadata and third-party rights, including the previously flagged car, and authorized display and free original downloads on WallHaze. The owner restricted this change to PR #5. No production deployment, master merge, off-site promotion or paid generation is included.
+
+The private review used the cumulative packet with SHA256 `03283a6f83a8a74460f4f9da8b1b90c8bd65ef1dc17746f026d00c0f92327d1c`. It matched 22 unique original hashes. The earlier two puppy images and three Paper Sunshine illustrations already have separate, verified gallery records, so the existing five files were left intact. No private review files or prompt logs were added to the repository.
+
+- All 22 entries passed import and preflight. Similarity testing covered the 22 candidates and 95 eligible originals with zero skips or matches. The release candidate and integration plan passed before applying on the clean development branch.
+- Added 22 unchanged 941 × 1672 PNGs, 22 WebP previews at 640 px wide and 154 localized entries in the existing gallery. The registry now contains 234 records. The 212 prior entries were unchanged. The 19 legacy pending gallery entries remain unavailable.
+- The first rendered crawl detected repeated brand suffixes. The detail page now uses the supplied full title when branded. Four overlong search titles and two meta descriptions were shortened. Existing gallery counts are tested independently from newly reviewed entries. Added per-asset checks for permissions, original dimensions, preview files and all five localized copy fields.
+- Local validation passed TypeScript, ESLint (warnings only), 429 Vitest cases, 14 import and promotion tests, three URL tests, public rights checks and the Cloudflare build. The local-only private archive was unavailable and one corresponding test was skipped.
+- All 154 detail pages were checked for localized copy, canonical, alternate links, sitemap image entries and ImageObject metadata in local preview. Chromium download tests matched every PNG against its packet SHA256 across 11 mobile and 11 desktop views. These are development results only.
+- Local SEO audit after corrections covered 1,078 URLs and 8,624 hreflang alternates. P1, P2, P3, orphans and broken links were all zero. Seven-language browser regression, Studio navigation, bookmarks, download history and MP4 playback passed.
+
+## Historical intake notes
+
 One independent portrait PNG was produced with ChatGPT image generation in the owner's project conversation. Three other returned images were collages or promotional graphics and were excluded; no claim of a completed large batch.
 
 - Proposed source filename: sakura-neon-rain-sports-car.png

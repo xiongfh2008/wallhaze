@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { verifiedIntake } from "./reviewed-intake";
 import {
   FEATURED_WALLPAPERS,
   PRESET_WALLPAPERS,
@@ -76,7 +77,7 @@ describe("homepage content de-duplication", () => {
   });
 
   it("keeps legacy artwork review-pending and documents every licensed addition", () => {
-    expect(PRESET_WALLPAPERS).toHaveLength(113); // + 3 paper-sunshine batch (2026-11-15, published by owner release)
+    expect(PRESET_WALLPAPERS).toHaveLength(113 + verifiedIntake.length);
     const reviewPending = PRESET_WALLPAPERS.filter(
       (w) => w.license === "review-pending"
     );
@@ -85,8 +86,12 @@ describe("homepage content de-duplication", () => {
       (w) => w.license === "self-authored"
     );
     expect(reviewPending).toHaveLength(19); // - 3 paper-sunshine wallpapers promoted by owner release (2026-11-15)
-    expect(verified).toHaveLength(16);
-    expect(selfAuthored).toHaveLength(78); // + 3 paper-sunshine wallpapers (owner release)
+    expect(verified).toHaveLength(
+      16 + verifiedIntake.filter((a) => a.licenseType === "CC0").length
+    );
+    expect(selfAuthored).toHaveLength(
+      78 + verifiedIntake.filter((a) => a.licenseType === "self-authored").length
+    );
     expect(verified.every((w) => Boolean(w.source))).toBe(true);
     expect(reviewPending.every((w) => w.image === null)).toBe(true);
     expect(reviewPending.every((w) => w.canPubliclyDisplay === false)).toBe(true);

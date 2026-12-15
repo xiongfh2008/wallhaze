@@ -105,7 +105,8 @@ export async function generateMetadata({
   const image = pending ? null : wallpaper.image;
 
   return {
-    title: seoTitle,
+    // Intake can provide a complete title. Only unbranded titles need the layout suffix.
+    title: seoTitle.endsWith(" | WallHaze") ? { absolute: seoTitle } : seoTitle,
     description: metaDescription,
     // Pending artwork must not be indexed or exposed through social cards
     // while its display rights are unresolved.

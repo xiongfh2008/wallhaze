@@ -66,6 +66,14 @@ try {
       assert.equal(await page.locator('head link[rel="canonical"]').getAttribute("href"), "https://wallhaze.com" + prefix + path);
       assert.equal(await page.locator('head link[rel="alternate"][hreflang]').count(), 8);
     }
+    step = locale + " reviewed portrait metadata";
+    const portrait = "lantern-lane-christmas-tree-h8b4f7feae8";
+    const copy = messages.galleryWallpapers[portrait];
+    await open(prefix + "/wallpapers/" + portrait);
+    assert.equal(await page.title(), copy.seoTitle);
+    assert.equal(await page.locator('head meta[name="description"]').getAttribute("content"), copy.seoDescription);
+    assert.equal(await page.locator("main h1").first().innerText(), copy.title);
+    assert.equal(await page.locator('main img[src*="' + portrait + '"]').first().getAttribute("alt"), copy.alt);
     console.log("PASS localized pages", locale);
   }
   // Locale negotiation uses the previous locale cookie. Reset it before English-only interactions.
