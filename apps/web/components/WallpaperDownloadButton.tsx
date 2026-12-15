@@ -6,7 +6,8 @@ import { downloadImage, timestampedBaseName } from "@/lib/download";
 import type { DeviceCategory } from "@/lib/media";
 import { apiRequest } from "@/lib/api/client";
 import { Link } from "@/i18n/navigation";
-import { trackDownloadResult, trackGalleryEvent } from "@/lib/gallery-events";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import Button from "./ui/Button";
 import ToastStack, { type ToastItem } from "./ui/Toast";
 
@@ -102,15 +103,12 @@ export default function WallpaperDownloadButton({
 
   const handleDownload = async () => {
     if (!ready || downloading) return;
-    const fields = { wallpaper_id: wallpaperId, device, surface: "detail" } as const;
-    if (device) trackGalleryEvent("download_click", fields);
     setDownloading(true);
     try {
-      const outcome = await downloadImage({
-        url: image,
-        baseName: timestampedBaseName(`wallhaze-${wallpaperId}`),
-      });
-      if (device) trackDownloadResult(outcome, fields);
+      // Only public catalog entries have a device. Community files stay separate.
+      const outcome = device
+        ? await downloadWallpaper("image", wallpaperId, "detail")
+        : await downloadImage({ url: image, baseName: timestampedBaseName(`wallhaze-${wallpaperId}`) });
       if (outcome === "downloaded") {
         if (device) setStarted(true);
         setToasts((current) => [
@@ -133,7 +131,6 @@ export default function WallpaperDownloadButton({
         ]);
       }
     } catch {
-      if (device) trackDownloadResult("failed", fields);
       // downloadImage never rejects by design; any surprise failure still
       // gets an honest error toast instead of an unhandled rejection.
       setToasts((current) => [

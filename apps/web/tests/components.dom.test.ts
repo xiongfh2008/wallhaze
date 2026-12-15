@@ -328,7 +328,8 @@ describe("MyCreationsClient (FE07)", () => {
 
     vi.mocked(downloadImage).mockResolvedValueOnce("downloaded");
     await clickButton(findButton(container, "Download") as HTMLButtonElement);
-    expect(container.textContent).toContain("Creation saved to your downloads.");
+    expect(container.textContent).toContain("Download started");
+    expect(container.textContent).not.toContain("Creation saved to your downloads.");
   });
 
   it("disables the download button while a download is in flight", async () => {
@@ -354,6 +355,7 @@ describe("MyCreationsClient (FE07)", () => {
       resolveDownload?.("downloaded");
     });
     expect(downloadButton.disabled).toBe(false);
-    expect(container.textContent).toContain("Creation saved to your downloads.");
+    expect(container.textContent).toContain("Download started");
+    expect(container.textContent).not.toContain("Creation saved to your downloads.");
   });
 });

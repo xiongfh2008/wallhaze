@@ -53,7 +53,7 @@ export async function preflightWallpaperBatch({root=ROOT,batch}){
   reject(!text(review.reviewedBy)||!text(review.reviewedAt)||!Number.isFinite(Date.parse(review.reviewedAt)),"Reviewer and valid review date required");
   reject(!text(review.sourceType)||!text(review.author)||!text(review.licenseEvidence)||typeof review.aiGenerated!=="boolean","Source, author, provenance and AI status required");
   reject(!["CC0","CC0-1.0","self-authored"].includes(review.licenseType),"Licence outside current conservative intake policy");
-  reject(review.licenseType!=="self-authored"&&!https(review.sourceUrl),"CC0 requires an HTTPS source page");
+  reject(["CC0","CC0-1.0"].includes(review.licenseType)&&!https(review.sourceUrl),"CC0 requires an HTTPS source page");
   reject(!ids.has(row.styleId),"Unknown style ID");
   reject(!Array.isArray(row.tags)||row.tags.some(t=>!text(t)),"Invalid tags");
   for(const locale of LOCALES)for(const key of COPY)reject(!text(row.copy?.[locale]?.[key]),"Missing "+locale+"."+key);

@@ -78,11 +78,20 @@ test("release preflight requires explicit review and rechecks bytes without publ
  const options={root,batch:"release"};
  const pending=await preflightWallpaperBatch(options);
  assert.equal(pending.ok,false);
+ assert.ok(pending.rows[0].errors.includes("Licence outside current conservative intake policy"));
+ assert.ok(!pending.rows[0].errors.includes("CC0 requires an HTTPS source page"));
  const row=report.accepted[0];
  row.reviewStatus="approved";row.styleId="nature";
  Object.assign(row.review,{sourceType:"original",author:"Test author",aiGenerated:false,licenseType:"self-authored",licenseEvidence:"Test fixture only",reviewedBy:"Test reviewer",reviewedAt:"2026-12-14",approvedDisplay:true,approvedDownload:true,metadataReviewed:true});
  for(const locale of Object.keys(row.copy))for(const key of Object.keys(row.copy[locale]))row.copy[locale][key]="Test "+locale+" "+key;
  const save=()=>writeFile(manifest,JSON.stringify(report));
+ await save();
+ for(const licence of ["CC0","CC0-1.0"]){
+  row.review.licenseType=licence;
+  await save();
+  assert.ok((await preflightWallpaperBatch(options)).rows[0].errors.includes("CC0 requires an HTTPS source page"));
+ }
+ row.review.licenseType="self-authored";
  await save();
  const before=await readFile(manifest),rights=await readFile(registry);
  assert.deepEqual(await preflightWallpaperBatch(options),{batch:"release",ok:true,total:1,ready:1,rows:[{slug:row.slug,errors:[]}],published:false});
@@ -137,6 +146,17 @@ test("similarity review finds resized candidates and private release bundle neve
  await writeFile(registry,JSON.stringify({assets:[{assetId:"wallpaper.existing",path:"/images/wallpapers/existing.png",publiclyAccessible:true,reviewStatus:"verified",sha256:existingInfo.sha256}]}));
  assert.equal((await scanWallpaperSimilarity({root,batch:"bundle"})).matches[0].scope,"gallery");
  await assert.rejects(prepareWallpaperRelease({root,batch:"bundle"}),/Similarity candidates/);
+ const styleDir=path.join(root,"public","images","styles");
+ await mkdir(styleDir);
+ await writeFile(path.join(styleDir,"shared.png"),existing);
+ const style={assetId:"style.shared",path:"/images/styles/shared.png",publiclyAccessible:true,reviewStatus:"verified",canPubliclyDisplay:true,canOfferDownload:true,sha256:existingInfo.sha256};
+ const beforeStyles=await readFile(registry);
+ await writeFile(registry,JSON.stringify({assets:[style,{...style,assetId:"style.preview",path:"/images/styles/preview.png",canOfferDownload:false}]}));
+ const shared=await scanWallpaperSimilarity({root,batch:"bundle"});
+ assert.equal(shared.scannedGallery,1);
+ assert.equal(shared.complete,true);
+ assert.equal(shared.matches[0].similarTo,"style.shared");
+ await writeFile(registry,beforeStyles);
  await rm(path.join(publicDir,"existing.png"));
  assert.equal((await scanWallpaperSimilarity({root,batch:"bundle"})).complete,false);
  await assert.rejects(prepareWallpaperRelease({root,batch:"bundle"}),/scan incomplete/);

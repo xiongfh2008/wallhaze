@@ -53,6 +53,7 @@ try {
       ["/gradient-wallpaper-generator", messages.wallpaperTools.gradientTitle],
       ["/wallpaper-resizer", messages.resizer.title],
       ["/live-wallpapers", messages.liveGallery.title],
+      ["/wallpapers/collections/space", messages.collections.space.title],
       ["/wallpapers/collections/nature", messages.collections.nature.title],
       ["/wallpapers/collections/dark", messages.collections.dark.title],
       ["/wallpapers/collections/tablet", messages.collections.tablet.title],
@@ -190,7 +191,9 @@ try {
   assert.equal(await page.locator("main video").count(), 6);
   const video = page.locator("main video").first();
   assert.equal(await video.evaluate(v => v.paused), true);
-  const mp4 = await download(page.getByRole("link", { name: "Download MP4", exact: true }).first());
+  const mp4Link = page.locator("main article").first().getByRole("link", { name: "Download MP4", exact: true });
+  await mp4Link.waitFor();
+  const mp4 = await download(mp4Link);
   assert.ok(mp4.length > 100000);
   assert.equal(mp4.subarray(4, 8).toString("ascii"), "ftyp");
   console.log("PASS original MP4 download");
@@ -253,6 +256,35 @@ try {
   const html=await context.request.get(base+"/zh/live-wallpapers/haunted-manor");
   assert.equal(html.status(),200);const raw=await html.text();assert.ok(raw.includes("VideoObject")&&raw.includes("https://wallhaze.com/videos/live-demos/haunted-manor.mp4"));
   console.log("PASS raw video sitemap and structured data");
+
+  step = "local public downloads, retry, deletion and clear";
+  // The preceding raw /zh request set the language cookie. Retain local
+  // storage and start this cross-language check with the English route.
+  await context.clearCookies();
+  await open("/my-creations");
+  const history = page.locator("#downloads");
+  const entries = history.getByRole("listitem");
+  const stillRow = entries.filter({ has: page.locator('a[href="/wallpapers/b2-magic-forest-well"]') });
+  const movieRow = entries.filter({ has: page.locator('a[href="/live-wallpapers/haunted-manor"]') });
+  await stillRow.first().waitFor();
+  await movieRow.first().waitFor();
+  assert.equal(await history.getByText("Download started", { exact: true }).count(), 2);
+  const retry = row => download(row.first().getByRole("button", {name:"Download again", exact:true}));
+  assert.deepEqual(await retry(stillRow), originalBytes);
+  assert.deepEqual(await retry(movieRow), mp4);
+  assert.equal(await entries.count(), 4);
+  await movieRow.first().getByRole("button", {name:/^Remove/}).click();
+  await open("/zh/my-creations");
+  await history.locator("li").first().waitFor();
+  assert.equal(await entries.count(), 3);
+  page.once("dialog", dialog => dialog.dismiss());
+  await history.getByRole("button", {name:"清空记录",exact:true}).click();
+  assert.equal(await entries.count(), 3);
+  page.once("dialog", dialog => dialog.accept());
+  await history.getByRole("button", {name:"清空记录",exact:true}).click();
+  await history.getByText("还没有下载记录。").waitFor();
+  assert.equal(await page.evaluate(() => localStorage.getItem("wallhaze.public-downloads.v1")), null);
+  console.log("PASS public download history and image/video retry bytes");
 } catch (error) {
   console.error("FAIL", step, error);
   await page.screenshot({ path: evidence + "/failure.png", fullPage: true }).catch(() => {});

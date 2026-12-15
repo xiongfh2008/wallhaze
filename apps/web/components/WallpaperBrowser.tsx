@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { trackGalleryEvent, trackDownloadResult } from "@/lib/gallery-events";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { pixelQuery } from "@/lib/gallery-filters";
 import { FACETS, EMPTY_FACETS, matchesFacets, wallpaperTags, sortDocumentedReleases, type FacetGroup, type FacetSelection } from "@/lib/wallpaper-discovery";
@@ -27,10 +27,8 @@ import {
   toggleFavorite,
 } from "@/lib/favorites";
 import {
-  downloadImage,
   markDownloading,
   markDownloadFinished,
-  timestampedBaseName,
 } from "@/lib/download";
 import Input from "./ui/Input";
 import Select from "./ui/Select";
@@ -296,15 +294,9 @@ export default function WallpaperBrowser({
   // internal id (URL-safe, stable), never the remote URL or its query string.
   const handleDownloadGalleryWallpaper = async (wallpaper: PresetWallpaper) => {
     if (!wallpaper.canOfferDownload || !wallpaper.image || downloadingIds.has(wallpaper.id)) return;
-    const fields = { wallpaper_id: wallpaper.id, device: wallpaper.nativeDevices[0], surface: "gallery" } as const;
-    trackGalleryEvent("download_click", fields);
     setDownloadingIds((current) => markDownloading(current, wallpaper.id));
     try {
-      const outcome = await downloadImage({
-        url: wallpaper.image,
-        baseName: timestampedBaseName(`wallhaze-${wallpaper.id}`),
-      });
-      trackDownloadResult(outcome, fields);
+      const outcome = await downloadWallpaper("image", wallpaper.id, "gallery");
       if (outcome === "downloaded") {
         setToasts((current) =>
           pushToast(
@@ -323,7 +315,6 @@ export default function WallpaperBrowser({
         );
       }
     } catch {
-      trackDownloadResult("failed", fields);
       // Defensive: downloadImage is designed not to reject, but any surprise
       // failure must not surface as an unhandled promise rejection.
       setToasts((current) =>

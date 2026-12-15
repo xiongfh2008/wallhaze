@@ -29,6 +29,8 @@
     "wallpapers:similarity": "node scripts/media/prepare-wallpaper-release.mjs scan",
     "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare",
     "wallpapers:integrate": "node scripts/media/integrate-wallpaper-batch.mjs",
+    "wallpapers:loops": "node scripts/media/measure-live-loops.mjs",
+    "wallpapers:campaign": "node scripts/media/promotion-campaign.mjs",
     "wallpapers:promote": "node scripts/media/export-promotion.mjs"
   },
   "dependencies": {

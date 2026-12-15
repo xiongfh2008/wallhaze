@@ -92,7 +92,8 @@ import { validatePromptPair } from "@/lib/studio/form";
 import { saveCreditsDraft } from "@/lib/studio/credits-resume";
 import { saveStudioDraft } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
-import { getWallpaperBySlug, isDownloadAllowed } from "@/lib/wallpapers";
+import { savedGalleryWallpaper } from "@/lib/gallery-favorites";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
 import CreditsNotice from "./studio/CreditsNotice";
 import GenerationConfirmDialog from "./studio/GenerationConfirmDialog";
 import type { ConfirmationSummary } from "./studio/GenerationConfirmDialog";
@@ -1343,19 +1344,10 @@ export default function GeneratorSection({
     }
   };
 
-  // Gallery favorites inherit the preset's license status. review-pending
-  // artwork stays viewable/favoritable but cannot be downloaded from the app.
-  const favoriteDownloadRestricted = (entry: FavoriteEntry): boolean => {
-    if (entry.source !== "gallery") return false;
-    if (!entry.sourceId) return true;
-    const wallpaper = getWallpaperBySlug(entry.sourceId);
-    return !wallpaper || !isDownloadAllowed(wallpaper.license);
-  };
+  const favoriteDownloadRestricted = (entry: FavoriteEntry): boolean =>
+    entry.source === "live-gallery" || (entry.source === "gallery" && !savedGalleryWallpaper(entry.sourceId));
 
-  // Downloads a favorite's stored image URL (gallery or generated). Only
-  // touches the download helper — never favorites, history or generation.
-  // The file name is source + timestamp: never the title/prompt (user
-  // input) and never the remote URL.
+  // Only generated favorites use the stored URL. Catalog entries are re-resolved by ID.
   const handleDownloadFavorite = async (entry: FavoriteEntry) => {
     if (favoriteDownloadRestricted(entry)) {
       setLibraryNotice({ message: tDetail("downloadRestricted"), tone: "warning" });
@@ -1365,10 +1357,12 @@ export default function GeneratorSection({
     setDownloadingIds((current) => markDownloading(current, entry.id));
     setLibraryNotice(null);
     try {
-      const outcome = await downloadImage({
-        url: entry.imageUrl,
-        baseName: timestampedBaseName(`wallhaze-${entry.source}`),
-      });
+      const outcome = entry.source === "gallery"
+        ? await downloadWallpaper("image", entry.sourceId!, "studio")
+        : await downloadImage({
+            url: entry.imageUrl,
+            baseName: timestampedBaseName(`wallhaze-${entry.source}`),
+          });
       if (outcome === "downloaded") {
         setLibraryNotice({
           message: t("downloadSaved"),

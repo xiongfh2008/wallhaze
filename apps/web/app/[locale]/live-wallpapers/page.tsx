@@ -1,3 +1,4 @@
+import LiveDownloadLink from "@/components/LiveDownloadLink";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -50,7 +51,7 @@ export default async function LiveGallery({ params }: Props) {
           <div className="space-y-3 p-4">
             <h3 className="text-lg font-medium"><Link href={`/live-wallpapers/${item.id}`} className="hover:underline">{t(item.id)}</Link></h3>
             <p className="text-xs text-zinc-400">{item.width} × {item.height} · {item.durationSeconds}s · {item.devices.map(device => d(device)).join(" / ")}</p>
-            <a href={item.video} data-live-action="download" data-live-id={item.id} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-4 text-sm font-medium text-white">{live("downloadMp4")}</a>
+            <LiveDownloadLink id={item.id} video={item.video} surface="gallery" />
           </div>
         </article>)}
           </div>

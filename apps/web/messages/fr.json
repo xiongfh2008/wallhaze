@@ -1,4 +1,20 @@
 {
+  "downloads": {
+    "title": "Historique des téléchargements",
+    "hint": "Ce navigateur garde les {count} dernières tentatives de téléchargement de fonds gratuits. Le démarrage indique que le navigateur a reçu la demande. Vérifiez la fin du transfert dans vos téléchargements.",
+    "empty": "Aucun téléchargement pour le moment.",
+    "clear": "Effacer l’historique",
+    "confirm": "Effacer l’historique des téléchargements de fonds d’écran de ce navigateur ? Vos fichiers et favoris seront conservés.",
+    "again": "Télécharger à nouveau",
+    "remove": "Retirer",
+    "busy": "Démarrage…",
+    "started": "Téléchargement lancé",
+    "opened": "Ouvert dans un nouvel onglet",
+    "failed": "Échec du téléchargement",
+    "image": "Image",
+    "video": "Vidéo",
+    "creations": "Images et vidéos IA"
+  },
   "liveGallery": {
     "browseAll": "Voir les {count} fonds animés",
     "categories": "Catégories",
@@ -463,7 +479,7 @@
     "openImage": "Ouvrir l’image",
     "download": "Télécharger",
     "downloading": "Téléchargement…",
-    "downloadSaved": "Fond d’écran enregistré dans vos téléchargements.",
+    "downloadSaved": "Téléchargement lancé",
     "restoreConfirm": "Réutiliser ces réglages ? Votre prompt actuel sera remplacé.",
     "clearHistoryConfirm": "Effacer tout l’historique de génération ? Cette action est irréversible.",
     "restoreTitle": "Réutiliser ces réglages",
@@ -1554,7 +1570,7 @@
     "localNotice": "Enregistré localement dans ce navigateur (jusqu'à 20 entrées). Sans sauvegarde ni synchronisation — effacer les données du navigateur les supprime.",
     "cloudNotice": "Les créations cloud appartiennent à votre compte lorsque vous êtes connecté. Les enregistrements locaux ci-dessous ne sont jamais envoyés automatiquement.",
     "download": "Télécharger",
-    "downloadSaved": "Création enregistrée dans vos téléchargements.",
+    "downloadSaved": "Téléchargement lancé",
     "againAction": "Créer à nouveau",
     "sizeLabel": "Taille",
     "deleteAction": "Supprimer",
@@ -1701,7 +1717,7 @@
       "Votre contrôle : vous pouvez révoquer à tout moment l’accès de WallHaze dans les autorisations de votre compte Google et déconnecter Google dans les paramètres de votre compte WallHaze. La révocation de l’accès ne supprime pas en elle-même votre compte WallHaze — voir la section 7."
     ],
     "cookiesTitle": "4. Cookies et authentification",
-    "cookiesBody": "Si vous donnez votre accord en bas de page, nous enregistrons ce choix dans le navigateur et activons Microsoft Clarity. Des cookies de mesure et des relectures de session peuvent servir à analyser les pages visitées, les sources de trafic, les clics et les tentatives de téléchargement. Nous refusons le stockage publicitaire. Vous pouvez retirer votre accord à tout moment en bas de page. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio.",
+    "cookiesBody": "Si vous donnez votre accord en bas de page, nous enregistrons ce choix dans le navigateur et activons Microsoft Clarity. Des cookies de mesure et des relectures de session peuvent servir à analyser les pages visitées, les sources de trafic, les clics et les tentatives de téléchargement. Nous refusons le stockage publicitaire. Vous pouvez retirer votre accord à tout moment en bas de page. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio. L’historique des téléchargements de fonds gratuits reste dans ce navigateur. Vous pouvez l’effacer dans Mes créations.",
     "useTitle": "5. Comment nous utilisons les informations",
     "useBody": "Nous traitons les données décrites ci-dessus pour :",
     "useItems": [
@@ -2167,6 +2183,12 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "space": {
+      "title": "Fonds d’écran espace et galaxies",
+      "metaTitle": "Fonds d’écran de l’espace pour mobile et ordinateur",
+      "intro": "Sur l’écran verrouillé, essayez un astronaute ou une station au cœur d’une nébuleuse violette. Sur un écran large, laissez place à l’anneau lumineux d’un trou noir ou à des nuages turquoise.",
+      "metaDescription": "Des fonds d’écran de l’espace classés par appareil, des étoiles aux planètes et galaxies. Vérifiez les dimensions avant le téléchargement gratuit."
+    },
     "relatedCollections": "Collections associées",
     "sharedWallpapers": "{count} fonds en commun",
     "tablet": {

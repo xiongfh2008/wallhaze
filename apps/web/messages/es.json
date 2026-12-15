@@ -1,4 +1,20 @@
 {
+  "downloads": {
+    "title": "Historial de descargas",
+    "hint": "Aquí se guardan los últimos {count} intentos de descarga de fondos gratuitos en este navegador. Una descarga iniciada se ha enviado al navegador. Comprueba si terminó en la lista de descargas.",
+    "empty": "Aún no hay descargas.",
+    "clear": "Borrar historial",
+    "confirm": "¿Borrar el historial de descargas de fondos de este navegador? Se conservarán tus archivos y favoritos.",
+    "again": "Descargar de nuevo",
+    "remove": "Quitar del historial",
+    "busy": "Iniciando…",
+    "started": "Descarga iniciada",
+    "opened": "Se abrió en otra pestaña",
+    "failed": "Error de descarga",
+    "image": "Imagen",
+    "video": "Vídeo",
+    "creations": "Imágenes y vídeos de IA"
+  },
   "liveGallery": {
     "browseAll": "Ver los {count} fondos animados",
     "categories": "Categorías",
@@ -463,7 +479,7 @@
     "openImage": "Abrir imagen",
     "download": "Descargar",
     "downloading": "Descargando…",
-    "downloadSaved": "Fondo guardado en tus descargas.",
+    "downloadSaved": "Descarga iniciada",
     "restoreConfirm": "¿Reutilizar esta configuración? Tu prompt actual se reemplazará.",
     "clearHistoryConfirm": "¿Borrar todo el historial de generaciones? Esta acción no se puede deshacer.",
     "restoreTitle": "Reutilizar esta configuración",
@@ -1554,7 +1570,7 @@
     "localNotice": "Guardado localmente en este navegador (hasta 20 entradas). Sin copia de seguridad ni sincronización — borrar los datos del navegador las elimina.",
     "cloudNotice": "Las creaciones en la nube pertenecen a tu cuenta cuando inicias sesión. Los registros locales de abajo nunca se suben automáticamente.",
     "download": "Descargar",
-    "downloadSaved": "Creación guardada en tus descargas.",
+    "downloadSaved": "Descarga iniciada",
     "againAction": "Crear de nuevo",
     "sizeLabel": "Tamaño",
     "deleteAction": "Eliminar",
@@ -1701,7 +1717,7 @@
       "Tu control: puedes revocar el acceso de WallHaze en cualquier momento en los permisos de tu cuenta de Google y desconectar Google en los ajustes de tu cuenta de WallHaze. Revocar el acceso no elimina por sí solo tu cuenta de WallHaze — consulta la sección 7."
     ],
     "cookiesTitle": "4. Cookies y autenticación",
-    "cookiesBody": "Solo si das tu consentimiento al pie de la página guardamos esa elección en el navegador y activamos Microsoft Clarity. Puede utilizar cookies de análisis y reproducciones de sesiones para estudiar visitas, fuentes de tráfico, clics e intentos de descarga. Rechazamos el almacenamiento publicitario. Puedes retirar el consentimiento en cualquier momento al pie de la página. Cuando inicias sesión, la API establece una cookie de sesión HTTP-only, same-site y marcada Secure sobre HTTPS. Te mantiene con la sesión iniciada hasta 30 días o hasta que cierres sesión, y ningún token de sesión se guarda nunca en el almacenamiento local del navegador. El flujo de inicio de sesión con Google establece además una cookie de estado HTTP-only de vida corta (unos 10 minutos), limitada a la ruta de OAuth, para proteger el ciclo de redirección. Independientemente de las cookies, el almacenamiento local de tu navegador guarda datos locales del dispositivo: favoritos, historial de generación y tu preferencia de tamaño del Studio.",
+    "cookiesBody": "Solo si das tu consentimiento al pie de la página guardamos esa elección en el navegador y activamos Microsoft Clarity. Puede utilizar cookies de análisis y reproducciones de sesiones para estudiar visitas, fuentes de tráfico, clics e intentos de descarga. Rechazamos el almacenamiento publicitario. Puedes retirar el consentimiento en cualquier momento al pie de la página. Cuando inicias sesión, la API establece una cookie de sesión HTTP-only, same-site y marcada Secure sobre HTTPS. Te mantiene con la sesión iniciada hasta 30 días o hasta que cierres sesión, y ningún token de sesión se guarda nunca en el almacenamiento local del navegador. El flujo de inicio de sesión con Google establece además una cookie de estado HTTP-only de vida corta (unos 10 minutos), limitada a la ruta de OAuth, para proteger el ciclo de redirección. Independientemente de las cookies, el almacenamiento local de tu navegador guarda datos locales del dispositivo: favoritos, historial de generación y tu preferencia de tamaño del Studio. El historial de descargas de fondos gratuitos se guarda solo en este navegador. Puedes borrarlo en Mis creaciones.",
     "useTitle": "5. Cómo usamos la información",
     "useBody": "Procesamos los datos descritos arriba para:",
     "useItems": [
@@ -2167,6 +2183,12 @@
     "recommendationReset": "Se restauraron los ajustes recomendados."
   },
   "collections": {
+    "space": {
+      "title": "Fondos del espacio y de galaxias",
+      "metaTitle": "Fondos de pantalla del espacio para móvil y PC",
+      "intro": "Prueba un astronauta o una estación espacial sobre una nebulosa violeta en la pantalla de bloqueo. En un monitor panorámico destacan el anillo de un agujero negro y las nubes turquesas.",
+      "metaDescription": "Elige fondos del espacio para cada dispositivo, con planetas, estrellas y galaxias. Consulta el tamaño original antes de descargarlos gratis."
+    },
     "relatedCollections": "Explora colecciones relacionadas",
     "sharedWallpapers": "{count} fondos en común",
     "tablet": {

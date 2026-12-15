@@ -1,4 +1,20 @@
 {
+  "downloads": {
+    "title": "下载历史",
+    "hint": "仅在此浏览器记录最近 {count} 次免费壁纸下载操作。「已开始下载」表示已交给浏览器处理，是否保存成功请查看下载列表。",
+    "empty": "还没有下载记录。",
+    "clear": "清空记录",
+    "confirm": "清空本浏览器的壁纸下载记录？已下载文件和收藏不受影响。",
+    "again": "重新下载",
+    "remove": "删除记录",
+    "busy": "正在处理…",
+    "started": "已开始下载",
+    "opened": "已在新标签页打开",
+    "failed": "下载失败",
+    "image": "静态壁纸",
+    "video": "动态壁纸",
+    "creations": "AI 图片与视频"
+  },
   "liveGallery": {
     "browseAll": "浏览全部 {count} 张动态壁纸",
     "categories": "分类",
@@ -463,7 +479,7 @@
     "openImage": "打开原图",
     "download": "下载",
     "downloading": "下载中…",
-    "downloadSaved": "壁纸已保存到下载。",
+    "downloadSaved": "已开始下载",
     "restoreConfirm": "复用这些设置？当前提示词将被替换。",
     "clearHistoryConfirm": "清空全部生成历史？此操作无法撤销。",
     "restoreTitle": "复用这些设置",
@@ -1554,7 +1570,7 @@
     "localNotice": "保存在此浏览器本地（最多 20 条）。不备份、不同步——清除浏览器数据后会一并移除。",
     "cloudNotice": "登录后，云端作品属于你的账户。下方设备本地记录不会被自动上传。",
     "download": "下载",
-    "downloadSaved": "作品已保存到下载。",
+    "downloadSaved": "已开始下载",
     "againAction": "再次创作",
     "sizeLabel": "尺寸",
     "deleteAction": "删除",
@@ -1701,7 +1717,7 @@
       "你的控制权：你可以随时在 Google 账户权限设置中撤销 WallHaze 的访问权限，并在 WallHaze 账户设置中解除 Google 绑定。撤销授权本身不会删除你的 WallHaze 账户——见第 7 节。"
     ],
     "cookiesTitle": "4. Cookie 与身份验证",
-    "cookiesBody": "仅当你在页脚同意后，我们才会在当前浏览器中保存该选择并启用 Microsoft Clarity。它可能通过分析 Cookie 和会话回放帮助我们了解访问页面、来源渠道、点击及下载尝试。我们会将广告存储设为拒绝。你可以随时在页脚撤回同意。 登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。",
+    "cookiesBody": "仅当你在页脚同意后，我们才会在当前浏览器中保存该选择并启用 Microsoft Clarity。它可能通过分析 Cookie 和会话回放帮助我们了解访问页面、来源渠道、点击及下载尝试。我们会将广告存储设为拒绝。你可以随时在页脚撤回同意。 登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。 免费壁纸的下载记录仅保存在本浏览器，可在「我的创作」中清空。",
     "useTitle": "5. 我们如何使用信息",
     "useBody": "我们处理上述数据的目的是：",
     "useItems": [
@@ -2167,6 +2183,12 @@
     "recommendationReset": "推荐设置已恢复。"
   },
   "collections": {
+    "space": {
+      "title": "宇宙星空壁纸",
+      "metaTitle": "免费宇宙星空壁纸，手机星云与电脑银河背景",
+      "intro": "手机锁屏可以试试漂浮的宇航员或紫色星云中的空间站。横屏桌面适合铺开黑洞的光环，或一整片蓝绿色星云。",
+      "metaDescription": "按设备挑选宇宙壁纸，从竖屏星空到横屏行星和银河。查看每张原图的像素尺寸，再免费下载。"
+    },
     "relatedCollections": "探索相关壁纸合集",
     "sharedWallpapers": "{count} 张共有壁纸",
     "tablet": {

@@ -1,7 +1,7 @@
 import type { DeviceCategory } from "@/lib/media";
 import type { DownloadResult } from "@/lib/download";
 
-export type GallerySurface = "gallery" | "detail" | "studio" | "home" | "collection" | "resizer" | "tools" | "auth" | "credits";
+export type GallerySurface = "gallery" | "detail" | "studio" | "home" | "collection" | "resizer" | "tools" | "auth" | "credits" | "downloads";
 type GalleryEvent = "wallpaper_view" | "download_click" | "create_similar_click"
   | "create_style_click" | "generation_success" | "chatgpt_arrival" | "social_arrival"
   | "download_started" | "download_opened" | "download_failed" | "related_click"

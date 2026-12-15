@@ -1,3 +1,4 @@
+import DownloadHistory from "@/components/creations/DownloadHistory";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -44,6 +45,8 @@ export default async function MyCreationsPage({
   }
   const t = await getTranslations("creations");
 
+  const saved = await getTranslations("savedWallpapers");
+  const downloads = await getTranslations("downloads");
   return (
     <div className="relative flex min-h-dvh flex-1 flex-col overflow-x-clip">
       <Header />
@@ -57,12 +60,22 @@ export default async function MyCreationsPage({
         </h1>
         <p className="mt-3 max-w-2xl leading-relaxed text-zinc-400">
           {t("subtitle")}
-
         </p>
+        <nav aria-label={t("title")} className="mt-5 flex flex-wrap gap-2 text-sm text-violet-200">
+          {[
+            ["saved-wallpapers", saved("title")], ["downloads", downloads("title")],
+            ["all-creations", downloads("creations")],
+          ].map(([id, label]) => (
+            <a key={id} href={"#" + id} className="rounded-full border border-white/15 px-4 py-2 hover:bg-white/10">{label}</a>
+          ))}
+        </nav>
 
         <SavedGalleryWallpapers />
-        <CloudCreations />
-        <MyCreationsClient />
+        <DownloadHistory />
+        <div id="all-creations" className="scroll-mt-24">
+          <CloudCreations />
+          <MyCreationsClient />
+        </div>
       </main>
       <Footer />
     </div>

@@ -8,7 +8,9 @@ import { SITE_URL } from "@/lib/seo";
 export function savedGalleryWallpaper(id: string | null) {
   const work = PUBLIC_WALLPAPERS.find(w => w.id === id);
   if (!work?.image || !work.canOfferDownload || !work.canPubliclyDisplay || work.reviewStatus !== "verified") return null;
-  if (!work.image.startsWith("/images/wallpapers/")) return null;
+  // Some gallery seeds use the registered style original. Membership and
+  // current per-file rights are required regardless of which folder owns it.
+  if (!/^\/images\/(?:wallpapers|styles)\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(work.image)) return null;
   const approved = MEDIA_RIGHTS.some(r => r.path === work.image && r.reviewStatus === "verified" && r.publiclyAccessible && r.canPubliclyDisplay && r.canOfferDownload);
   return approved ? work : null;
 }

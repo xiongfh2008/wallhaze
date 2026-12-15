@@ -18,7 +18,6 @@ export default function LiveGalleryTelemetry({detailId}: {detailId?: string}) {
       const id=a.dataset.liveId;
       if (id && !/^[a-z0-9-]{1,80}$/.test(id)) return;
       const fields={surface,media_type:"video" as const,...(id?{wallpaper_id:id}:{})} as const;
-      if (a.dataset.liveAction==="download") trackGalleryEvent("live_download_click",fields);
       if (a.dataset.liveAction==="create") trackGalleryEvent("live_create_click",fields);
     };
     document.addEventListener("click",click,true);

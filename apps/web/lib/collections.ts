@@ -1,5 +1,6 @@
 import { PUBLIC_WALLPAPERS, styleCategoryOf, type PresetWallpaper } from "@/lib/wallpapers";
 import type { StyleCategory, StyleId } from "@/lib/styles";
+import { wallpaperTags } from "@/lib/wallpaper-discovery";
 import { DEVICE_ORDER, type DeviceCategory } from "@/lib/media";
 
 /**
@@ -12,6 +13,8 @@ export interface WallpaperCollection {
   slug: string;
   coverId?: string;
   device?: DeviceCategory;
+  /** Maintained editorial tags allow approved future imports to join automatically. */
+  tag?: ReturnType<typeof wallpaperTags>[number];
   /** Exact original file dimensions; no resize or inferred resolution. */
   exactSize?: {width:number;height:number};
   /** Style ids whose cleared artwork belongs to this collection. */
@@ -35,6 +38,7 @@ const candidates: readonly WallpaperCollection[] = [
     slug: "dark", coverId: "gothic-castle-moonlight",
     styleIds: ["dark", "gothic-horror", "dark-fantasy", "supernatural-horror"],
   },
+  { slug: "space", coverId: "nebula-drift", tag: "space" },
   { slug: "dreamcore", coverId: "b2-magic-forest-clearing", styleIds: ["dreamcore"] },
   { slug: "anime", coverId: "b2-anime-festival-night", styleFamilies: ["anime"] },
   { slug: "sci-fi", coverId: "b2-galaxy-river-mountain", styleIds: ["sci-fi"] },
@@ -70,6 +74,7 @@ function matches(collection: WallpaperCollection, wallpaper: PresetWallpaper) {
   if (!wallpaper.canPubliclyDisplay || !wallpaper.canOfferDownload || !wallpaper.image) return false;
   if (collection.exactSize) return wallpaper.width===collection.exactSize.width && wallpaper.height===collection.exactSize.height;
   if (collection.device) return wallpaper.nativeDevices.includes(collection.device);
+  if (collection.tag && wallpaperTags(wallpaper.id).includes(collection.tag)) return true;
   if (collection.relatedIds?.includes(wallpaper.id)) return true;
   if (collection.styleIds?.includes(wallpaper.styleId)) return true;
   const family = styleCategoryOf(wallpaper.styleId);

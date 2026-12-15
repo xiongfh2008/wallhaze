@@ -1,3 +1,4 @@
+import LiveDownloadLink from "@/components/LiveDownloadLink";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -47,7 +48,7 @@ export default async function LiveWallpaperDetail({ params }: Props) {
       </div>
       <p className="mt-3 text-sm text-zinc-400">{item.width} × {item.height} · {item.durationSeconds}s · {item.devices.map(device=>d(device)).join(" / ")} · MP4</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <a href={item.video} data-live-action="download" data-live-id={item.id} download={item.id + ".mp4"} className="inline-flex min-h-11 items-center rounded-full bg-violet-600 px-5 font-medium">{live("downloadMp4")}</a>
+        <LiveDownloadLink id={item.id} video={item.video} surface="detail" />
         <Link href="/live-wallpaper-guide" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5">{t("guideTitle")}</Link>
         <Link href={`/studio?media=video&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center rounded-full border border-violet-400/30 px-5 text-violet-200">{t("create")}</Link>
         <SaveGalleryWallpaper id={item.id} media="video" />

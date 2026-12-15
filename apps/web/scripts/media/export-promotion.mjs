@@ -75,9 +75,8 @@ export function promotionCopy({slug,locale,week,channel,title,alt,attribution=""
  const post=channel==="bluesky"?clip(line,allowance)+footer:null;
  return {channel,canonical,url:link,device,title:clip(clean(title),100),description,alt:clip(clean(alt),900),post,attribution:credit,originalDimensions:{width,height}};
 }
-export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="both",reviewedForPromotion=false}){
+export async function inspectPromotion({root=ROOT,slug,locale="en",week,channel="both"}){
  validate({slug,locale,week,channel});
- if(reviewedForPromotion!==true)throw Error("Review external promotional and derivative rights first; explicit operator acknowledgement required");
  root=await realpath(root);
  const publicDir=path.join(root,"public"),imageDir=path.join(publicDir,"images","wallpapers");
  for(const d of [publicDir,path.join(publicDir,"images"),imageDir,path.join(root,"data"),path.join(root,"messages")])await realDirectory(d);
@@ -92,17 +91,30 @@ export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="
  const meta=await input.metadata();
  const expected={jpeg:"image/jpeg",png:"image/png",webp:"image/webp"}[meta.format];
  if(!expected||asset.mime!==expected||(meta.pages??1)!==1||!Number.isSafeInteger(meta.width)||!Number.isSafeInteger(meta.height)||meta.width<128||meta.height<128||(meta.orientation??1)!==1)throw Error("Unsupported original image");
- const outputRoot=path.join(root,"promotion-drafts");
+ const copies=(channel==="both"?Object.keys(FORMATS):[channel]).map(platform=>
+  promotionCopy({slug,locale,week,channel:platform,title:localized.title,alt:localized.alt,attribution:asset.attributionText??asset.author??"",width:meta.width,height:meta.height}));
+ return {root,asset,input,meta,copies};
+}
+export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="both",reviewedForPromotion=false,campaign}){
+ if(reviewedForPromotion!==true)throw Error("Review external promotional and derivative rights first; explicit operator acknowledgement required");
+ const inspected=await inspectPromotion({root,slug,locale,week,channel});
+ const {asset,input,meta,copies}=inspected;
+ let outputRoot=path.join(inspected.root,"promotion-drafts");
  try{await mkdir(outputRoot);}catch(e){if(e.code!=="EEXIST")throw e;}
  await realDirectory(outputRoot);
+ if(campaign!==undefined){
+  if(typeof campaign!=="string"||!/^campaign-[a-z0-9-]{1,64}$/.test(campaign))throw Error("Invalid campaign folder");
+  outputRoot=path.join(outputRoot,campaign);
+  await realDirectory(outputRoot);
+ }
  const target=path.join(outputRoot,slug+"-"+locale+"-w"+week+"-"+channel);
  // Exclusive output, no accidental replacement of reviewed drafts.
  await mkdir(target);
  try{
   const drafts=[];
-  for(const platform of channel==="both"?Object.keys(FORMATS):[channel]){
+  for(const copy of copies){
+   const platform=copy.channel;
    const {width,height}=FORMATS[platform];
-   const copy=promotionCopy({slug,locale,week,channel:platform,title:localized.title,alt:localized.alt,attribution:asset.attributionText??asset.author??"",width:meta.width,height:meta.height});
    // Fit inside a padded promotional canvas. Never crop, stretch, or
    // upscale the original. The output is not a native wallpaper variant.
    const image=await input.clone().flatten({background:"#151521"}).toColourspace("srgb").resize({width,height,fit:"inside",withoutEnlargement:true}).toBuffer({resolveWithObject:true});

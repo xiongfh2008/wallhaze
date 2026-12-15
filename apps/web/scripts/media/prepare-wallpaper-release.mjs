@@ -61,14 +61,18 @@ export async function scanWallpaperSimilarity({root=ROOT,batch}){
  const ctx=await context(root,batch);
  const registry=JSON.parse(await readFile(path.join(ctx.root,"data","media-rights.json"),"utf8"));
  if(!Array.isArray(registry.assets))throw new Error("Invalid rights registry");
- const assets=registry.assets.filter(a=>a.publiclyAccessible===true&&a.reviewStatus==="verified"&&typeof a.path==="string"&&/^\/images\/wallpapers\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(a.path));
+ // A few public gallery entries reuse style originals. Include cleared
+ // downloadable style files, never display-only style thumbnails.
+ const assets=registry.assets.filter(a=>a.publiclyAccessible===true&&a.reviewStatus==="verified"&&typeof a.path==="string"
+  && /^\/images\/(wallpapers|styles)\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/i.test(a.path)
+  && (a.path.startsWith("/images/wallpapers/")||(a.canPubliclyDisplay===true&&a.canOfferDownload===true)));
  if(assets.length>2000)throw new Error("Gallery exceeds scan limit; use an indexed scan");
  const publicDir=path.join(ctx.root,"public","images","wallpapers");
  await directory(publicDir);
  const known=[],skipped=[],matches=[];
  for(const a of assets){
   try{
-   const bytes=await readSafe(path.join(publicDir,path.basename(a.path)));
+   const bytes=await readSafe(path.join(ctx.root,"public",a.path));
    if(sha(bytes)!==a.sha256)throw new Error("Registry hash drift");
    known.push({id:a.assetId,scope:"gallery",fp:await fingerprint(bytes)});
   }catch{skipped.push(a.assetId);}

@@ -1,4 +1,20 @@
 {
+  "downloads": {
+    "title": "Downloadverlauf",
+    "hint": "Dieser Browser speichert die letzten {count} Downloadversuche für kostenlose Hintergrundbilder. Gestartet bedeutet, dass die Anfrage beim Browser angekommen ist. Den Abschluss siehst du in der Downloadliste.",
+    "empty": "Noch keine Downloads.",
+    "clear": "Verlauf löschen",
+    "confirm": "Den Verlauf für Hintergrundbilder in diesem Browser löschen? Dateien und Favoriten bleiben erhalten.",
+    "again": "Erneut herunterladen",
+    "remove": "Entfernen",
+    "busy": "Startet…",
+    "started": "Download gestartet",
+    "opened": "In neuem Tab geöffnet",
+    "failed": "Download fehlgeschlagen",
+    "image": "Bild",
+    "video": "Video",
+    "creations": "KI-Bilder und Videos"
+  },
   "liveGallery": {
     "browseAll": "Alle {count} Live-Wallpaper ansehen",
     "categories": "Kategorien",
@@ -463,7 +479,7 @@
     "openImage": "Bild öffnen",
     "download": "Herunterladen",
     "downloading": "Wird heruntergeladen…",
-    "downloadSaved": "Hintergrundbild in deinen Downloads gespeichert.",
+    "downloadSaved": "Download gestartet",
     "restoreConfirm": "Diese Einstellungen wiederverwenden? Dein aktueller Prompt wird ersetzt.",
     "clearHistoryConfirm": "Den gesamten Generierungsverlauf löschen? Das kann nicht rückgängig gemacht werden.",
     "restoreTitle": "Diese Einstellungen wiederverwenden",
@@ -1554,7 +1570,7 @@
     "localNotice": "Lokal in diesem Browser gespeichert (bis zu 20 Einträge). Kein Backup, keine Synchronisierung — Browserdaten löschen entfernt sie.",
     "cloudNotice": "Cloud-Kreationen gehören bei Anmeldung zu deinem Konto. Die lokalen Einträge unten werden nie automatisch hochgeladen.",
     "download": "Herunterladen",
-    "downloadSaved": "Kreation in deine Downloads gespeichert.",
+    "downloadSaved": "Download gestartet",
     "againAction": "Erneut erstellen",
     "sizeLabel": "Größe",
     "deleteAction": "Löschen",
@@ -1701,7 +1717,7 @@
       "Ihre Kontrolle: Sie können den Zugriff von WallHaze jederzeit in den Berechtigungen Ihres Google-Kontos widerrufen und Google in Ihren WallHaze-Kontoeinstellungen trennen. Der Widerruf löscht Ihr WallHaze-Konto nicht für sich genommen — siehe Abschnitt 7."
     ],
     "cookiesTitle": "4. Cookies und Authentifizierung",
-    "cookiesBody": "Erst mit deiner Zustimmung in der Fußzeile speichern wir diese Auswahl im Browser und aktivieren Microsoft Clarity. Clarity kann Analyse-Cookies und Sitzungswiedergaben für besuchte Seiten, Zugriffsquellen, Klicks und Downloadversuche verwenden. Wir lehnen die Speicherung für Werbung ab. Du kannst deine Zustimmung jederzeit in der Fußzeile widerrufen. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung.",
+    "cookiesBody": "Erst mit deiner Zustimmung in der Fußzeile speichern wir diese Auswahl im Browser und aktivieren Microsoft Clarity. Clarity kann Analyse-Cookies und Sitzungswiedergaben für besuchte Seiten, Zugriffsquellen, Klicks und Downloadversuche verwenden. Wir lehnen die Speicherung für Werbung ab. Du kannst deine Zustimmung jederzeit in der Fußzeile widerrufen. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung. Der Downloadverlauf für kostenlose Hintergrundbilder bleibt in diesem Browser. Unter „Meine Werke“ kannst du ihn löschen.",
     "useTitle": "5. Wie wir Informationen verwenden",
     "useBody": "Wir verarbeiten die oben beschriebenen Daten, um:",
     "useItems": [
@@ -2167,6 +2183,12 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "space": {
+      "title": "Weltraum- und Galaxie-Wallpaper",
+      "metaTitle": "Kostenlose Weltraum-Wallpaper für Handy und PC",
+      "intro": "Auf dem Sperrbildschirm schwebt ein Astronaut oder eine Raumstation im violetten Nebel. Auf dem breiten Monitor entfalten sich der Lichtring eines Schwarzen Lochs oder blaugrüne Gaswolken.",
+      "metaDescription": "Entdecke Weltraum-Hintergründe mit Sternen, Planeten und Galaxien für dein Gerät. Prüfe die Originalgröße vor dem kostenlosen Download."
+    },
     "relatedCollections": "Verwandte Sammlungen entdecken",
     "sharedWallpapers": "{count} gemeinsame Wallpaper",
     "tablet": {

@@ -1,4 +1,20 @@
 {
+  "downloads": {
+    "title": "Download history",
+    "hint": "The last {count} free wallpaper attempts in this browser. Started means the download was handed to your browser. Check your files to confirm it finished.",
+    "empty": "No downloads yet.",
+    "clear": "Clear history",
+    "confirm": "Clear this browser’s wallpaper download history? Your files and favorites will stay intact.",
+    "again": "Download again",
+    "remove": "Remove",
+    "busy": "Starting…",
+    "started": "Download started",
+    "opened": "Opened in a new tab",
+    "failed": "Download failed",
+    "image": "Image",
+    "video": "Video",
+    "creations": "AI images and videos"
+  },
   "liveGallery": {
     "browseAll": "Browse all {count} live wallpapers",
     "categories": "Categories",
@@ -463,7 +479,7 @@
     "openImage": "Open image",
     "download": "Download",
     "downloading": "Downloading…",
-    "downloadSaved": "Wallpaper saved to your downloads.",
+    "downloadSaved": "Download started",
     "restoreConfirm": "Reuse these settings? Your current prompt will be replaced.",
     "clearHistoryConfirm": "Clear all generation history? This cannot be undone.",
     "restoreTitle": "Reuse these settings",
@@ -1554,7 +1570,7 @@
     "localNotice": "Stored locally in this browser (up to 20 entries). Not backed up and not synced — clearing browser data removes them.",
     "cloudNotice": "Cloud creations belong to your account when you are signed in. Device-local records below are never uploaded automatically.",
     "download": "Download",
-    "downloadSaved": "Creation saved to your downloads.",
+    "downloadSaved": "Download started",
     "againAction": "Create again",
     "sizeLabel": "Size",
     "deleteAction": "Delete",
@@ -1701,7 +1717,7 @@
       "Your control: you can revoke WallHaze's access at any time in your Google account permissions and disconnect Google in your WallHaze account settings. Revoking access does not by itself delete your WallHaze account — see section 7."
     ],
     "cookiesTitle": "4. Cookies and Authentication",
-    "cookiesBody": "If you opt in using the footer, we save that choice in this browser and enable Microsoft Clarity. Clarity may use cookies and session replays to help us understand page visits, referral channels, clicks and download attempts. We request no advertising storage. You can withdraw at any time in the footer. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference.",
+    "cookiesBody": "If you opt in using the footer, we save that choice in this browser and enable Microsoft Clarity. Clarity may use cookies and session replays to help us understand page visits, referral channels, clicks and download attempts. We request no advertising storage. You can withdraw at any time in the footer. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference. Free wallpaper download history stays in this browser. You can clear it in My Creations.",
     "useTitle": "5. How We Use Information",
     "useBody": "We process the data described above to:",
     "useItems": [
@@ -2167,6 +2183,12 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "space": {
+      "title": "Space & Galaxy Wallpapers",
+      "metaTitle": "Free Space Wallpapers for Phone and Desktop",
+      "intro": "Put an astronaut or a violet space station on your lock screen. For a wide monitor, try a glowing black hole or the blue-green clouds of a nebula.",
+      "metaDescription": "Explore space wallpapers by device, from vertical star fields to wide views of planets and galaxies. Check the original size before downloading."
+    },
     "relatedCollections": "Explore related collections",
     "sharedWallpapers": "{count} shared wallpapers",
     "tablet": {

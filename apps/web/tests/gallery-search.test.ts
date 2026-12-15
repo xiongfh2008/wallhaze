@@ -46,6 +46,14 @@ describe("free wallpaper discovery", () => {
     }
   });
 
+  it("collects galaxy artwork across styles without equating all science fiction with space", () => {
+    const collection = WALLPAPER_COLLECTIONS.find(c => c.slug === "space")!;
+    const ids = getCollectionWallpapers(collection).map(w => w.id);
+    expect(ids).toEqual(expect.arrayContaining(["nebula-drift", "astral-drift", "b2-galaxy-river-mountain"]));
+    expect(ids).not.toContain("hypercar-scifi-city");
+    expect(ids).not.toContain("deep-sea-glow-cosmos");
+  });
+
   it("sends spotlights to matching collections or valid gallery filters", () => {
     for (const { style } of STYLE_SPOTLIGHT) {
       const path = galleryStyleHref(style.id);

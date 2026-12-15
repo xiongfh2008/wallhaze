@@ -30,6 +30,12 @@ describe("saved public wallpapers", () => {
       expect(listener).toHaveBeenCalledTimes(4);
     } finally { unsubscribe(); }
   });
+  it("resolves every downloadable gallery ID, including shared style originals", () => {
+    const items = PUBLIC_WALLPAPERS.filter(w => w.canOfferDownload && w.image);
+    expect(items.some(w => w.image?.startsWith("/images/styles/"))).toBe(true);
+    for (const work of items) expect(savedGalleryWallpaper(work.id)?.image, work.id).toBe(work.image);
+  });
+
   it("invalidates the cached view on a cross-tab storage event", () => {
     const unsubscribe=subscribeFavorites(()=>{});
     try {

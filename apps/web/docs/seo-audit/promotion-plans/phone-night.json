@@ -1,0 +1,10 @@
+{
+  "id": "phone-night-01",
+  "topic": "illustrated-phone-wallpapers",
+  "week": "01",
+  "items": [
+    { "slug": "b2-magic-forest-well", "locale": "en", "channel": "both" },
+    { "slug": "b2-cyber-alley-cat", "locale": "en", "channel": "both" },
+    { "slug": "b2-lofi-rain-window", "locale": "en", "channel": "both" }
+  ]
+}
