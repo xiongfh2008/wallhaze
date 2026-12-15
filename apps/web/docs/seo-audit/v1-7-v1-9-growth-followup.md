@@ -20,3 +20,7 @@ Cloud Create again uses a button and a 60-second, same-tab, one-use sessionStora
 ## V1.8 public live bookmarks
 
 Live detail reuses the saved-wallpaper control and all seven existing locale messages. Bookmarks share the 100-item local limit but use a separate live-gallery key; My Creations displays the current approved poster and MP4 detail link, never the stored URL or an image download for a video. Both video download/display and poster display rights are rechecked on lookup; withdrawn entries are removable without exposing media. The Studio image-download list excludes video bookmarks. No account/cloud sync, new media, AI calls or paid operations. Regression coverage for key separation, toggle and withdrawal; browser acceptance remains separate.
+
+## Browser regression follow-up
+
+For fba464a, push CI passed; PR CI failed waiting for the original static download event (SEO audit reported zero findings; seven localized route checks passed). Root cause not independently reproduced; a pre-hydration click is a plausible race. Disable the download and bookmark controls until their client mount effects run. Preserve the real download byte count and digest checks and add bounded failure diagnostics and real live bookmark toggle assertions. No test bypass, no production changes. Await both CI runs for the fix.

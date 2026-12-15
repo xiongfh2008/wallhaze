@@ -48,6 +48,13 @@ export default function WallpaperDownloadButton({
   const tCommon = useTranslations("common");
   const tUi = useTranslations("ui");
   const [downloading, setDownloading] = useState(false);
+  const [ready, setReady] = useState(false);
+  // The SSR button has no click handler until hydration. Do not offer an
+  // actionable control until the client can actually start a download.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser hydration readiness
+    setReady(true);
+  }, []);
   const [toasts, setToasts] = useState<readonly ToastItem[]>([]);
 
   const [started, setStarted] = useState(false);
@@ -94,7 +101,7 @@ export default function WallpaperDownloadButton({
     setToasts((current) => current.filter((toast) => toast.id !== id));
 
   const handleDownload = async () => {
-    if (downloading) return;
+    if (!ready || downloading) return;
     const fields = { wallpaper_id: wallpaperId, device, surface: "detail" } as const;
     if (device) trackGalleryEvent("download_click", fields);
     setDownloading(true);
@@ -143,6 +150,7 @@ export default function WallpaperDownloadButton({
       <Button
         variant={variant}
         onClick={handleDownload}
+        disabled={!ready}
         loading={downloading}
         aria-label={downloading ? t("downloading") : undefined}
       >

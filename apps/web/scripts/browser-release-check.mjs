@@ -142,7 +142,15 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open("/wallpapers/b2-magic-forest-well");
   const original = page.getByRole("button", { name: /^Download original · \d+ × \d+$/ });
-  const originalBytes = await download(original);
+  // Playwright waits for the real client-ready button; the server shell is
+  // deliberately disabled. Preserve the actual byte and digest assertions.
+  let originalBytes;
+  try {
+    originalBytes = await download(original);
+  } catch (error) {
+    console.error("ORIGINAL_DOWNLOAD_DIAGNOSTICS", await original.evaluate(b=>({disabled:b.disabled,text:b.textContent,documentReady:document.readyState,status:[...document.querySelectorAll('[role="status"],[role="alert"]')].map(n=>n.textContent).slice(0,8)})).catch(()=>null));
+    throw error;
+  }
   assert.equal(originalBytes.length, 250074);
   assert.equal(createHash("sha256").update(originalBytes).digest("hex"), "e759ea1e55ec110ddbf8527038e47f01d95ee5e8b05310d65e2faa6af0b0744d");
   console.log("PASS exact original file SHA256");
@@ -209,6 +217,16 @@ try {
   await currentDetail.waitFor();
   assert.equal(await currentDetail.locator("video:visible").count(),1);
   assert.equal(await page.locator("main article:visible").count(),0,"Previous gallery must not remain visible");
+  step = "live bookmark toggle";
+  const saveLive = currentDetail.getByRole("button", {name:"Save wallpaper",exact:true});
+  await saveLive.click();
+  const removeLive = currentDetail.getByRole("button", {name:"Remove from saved",exact:true});
+  await removeLive.waitFor();
+  assert.equal(await removeLive.getAttribute("aria-pressed"),"true");
+  await removeLive.click();
+  await saveLive.waitFor();
+  assert.equal(await saveLive.getAttribute("aria-pressed"),"false");
+  console.log("PASS live bookmark toggle");
   await currentDetail.getByRole("link",{name:"How to set a live wallpaper",exact:true}).click();
   await page.waitForURL("**/live-wallpaper-guide");
   await page.getByRole("heading",{level:1,name:"How to set a live wallpaper"}).waitFor();
