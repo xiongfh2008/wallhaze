@@ -1,8 +1,10 @@
 /** @vitest-environment jsdom */
 import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
-import { galleryFavoriteInput, savedGalleryWallpaper } from "@/lib/gallery-favorites";
+import { galleryFavoriteInput, savedGalleryWallpaper, liveFavoriteInput, savedLiveWallpaper } from "@/lib/gallery-favorites";
 import { getFavoritesSnapshot, subscribeFavorites, toggleFavorite, removeFavorite } from "@/lib/favorites";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
+import { MEDIA_RIGHTS } from "@/lib/media-rights";
+import { favoriteKeyOf } from "@/lib/favorites";
 
 describe("saved public wallpapers", () => {
   beforeEach(() => localStorage.clear());
@@ -38,5 +40,30 @@ describe("saved public wallpapers", () => {
       window.dispatchEvent(new StorageEvent("storage",{key:null}));
       expect(getFavoritesSnapshot()).toHaveLength(0);
     } finally {unsubscribe();}
+  });
+});
+
+describe("saved public live wallpapers", () => {
+  beforeEach(() => localStorage.clear());
+  it("uses a separate media key and can remove a saved video", () => {
+    const work = savedLiveWallpaper("haunted-manor")!;
+    const input = liveFavoriteInput(work.id)!;
+    expect(input.imageUrl).toBe("https://wallhaze.com"+work.poster);
+    expect(input.key).toBe("live-gallery:"+work.id);
+    expect(favoriteKeyOf("gallery",work.id,input.imageUrl)).not.toBe(input.key);
+    const stop = subscribeFavorites(()=>{});
+    try {
+      expect(toggleFavorite(input)).toBe("added");
+      expect(getFavoritesSnapshot()[0].source).toBe("live-gallery");
+      expect(toggleFavorite(input)).toBe("removed");
+      expect(getFavoritesSnapshot()).toHaveLength(0);
+    } finally { stop(); }
+  });
+  it("rejects missing or withdrawn media, including a withdrawn poster", () => {
+    const work = savedLiveWallpaper("haunted-manor")!;
+    expect(savedLiveWallpaper("unknown")).toBeNull();
+    expect(savedLiveWallpaper(work.id, MEDIA_RIGHTS.filter(r=>r.path!==work.poster))).toBeNull();
+    expect(savedLiveWallpaper(work.id, MEDIA_RIGHTS.map(r=>r.path===work.video?{...r,canOfferDownload:false}:r))).toBeNull();
+    expect(liveFavoriteInput("https://example.org/video")).toBeNull();
   });
 });

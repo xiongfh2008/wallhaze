@@ -541,11 +541,13 @@ export default function GeneratorSection({
   );
   // Favorites live in the same kind of external localStorage store as
   // history and are shared with the gallery, so every heart stays in sync.
-  const favorites = useSyncExternalStore(
+  const allFavorites = useSyncExternalStore(
     subscribeFavorites,
     getFavoritesSnapshot,
     getServerFavoritesSnapshot,
   );
+  // Video bookmarks belong to My Creations, not this image-download list.
+  const favorites = allFavorites.filter(entry => entry.source !== "live-gallery");
   const [libraryTab, setLibraryTab] = useState<LibraryTab>("favorites");
   const [showAllInspiration, setShowAllInspiration] = useState(false);
   const [favoriteNotice, setFavoriteNotice] = useState<string | null>(null);

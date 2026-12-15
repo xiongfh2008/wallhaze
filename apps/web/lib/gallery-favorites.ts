@@ -1,5 +1,6 @@
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
-import { MEDIA_RIGHTS } from "@/lib/media-rights";
+import { getPublicLiveWallpaper } from "@/lib/public-live-wallpapers";
+import { MEDIA_RIGHTS, type MediaRightsRecord } from "@/lib/media-rights";
 import { favoriteKeyOf, type FavoriteInput } from "@/lib/favorites";
 import { SITE_URL } from "@/lib/seo";
 
@@ -16,4 +17,15 @@ export function galleryFavoriteInput(id: string): FavoriteInput | null {
   if (!work?.image) return null;
   const imageUrl = SITE_URL + work.image;
   return {key:favoriteKeyOf("gallery",id,imageUrl),source:"gallery",sourceId:id,title:work.title,imageUrl,styleId:work.styleId,device:null,width:work.width,height:work.height};
+}
+
+/** Stored IDs are hints: both video and poster must remain approved. */
+export function savedLiveWallpaper(id: string | null, rights: readonly MediaRightsRecord[] = MEDIA_RIGHTS) {
+  return id ? getPublicLiveWallpaper(id, rights) : null;
+}
+export function liveFavoriteInput(id: string): FavoriteInput | null {
+  const work = savedLiveWallpaper(id);
+  if (!work) return null;
+  const imageUrl = SITE_URL + work.poster;
+  return {key:favoriteKeyOf("live-gallery",id,imageUrl),source:"live-gallery",sourceId:id,title:work.source.title,imageUrl,styleId:work.styleId,device:null,width:work.width,height:work.height};
 }

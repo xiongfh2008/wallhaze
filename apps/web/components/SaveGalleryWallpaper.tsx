@@ -4,13 +4,13 @@ import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { getFavoritesSnapshot, getServerFavoritesSnapshot, subscribeFavorites, toggleFavorite } from "@/lib/favorites";
-import { galleryFavoriteInput } from "@/lib/gallery-favorites";
+import { galleryFavoriteInput, liveFavoriteInput } from "@/lib/gallery-favorites";
 
-export default function SaveGalleryWallpaper({ id }: { id: string }) {
+export default function SaveGalleryWallpaper({ id, media = "image" }: { id: string; media?: "image" | "video" }) {
   const t = useTranslations("savedWallpapers");
   const favorites = useSyncExternalStore(subscribeFavorites,getFavoritesSnapshot,getServerFavoritesSnapshot);
   const [notice,setNotice] = useState<"added"|"removed"|"limit-reached"|"unavailable"|null>(null);
-  const input = galleryFavoriteInput(id);
+  const input = media === "video" ? liveFavoriteInput(id) : galleryFavoriteInput(id);
   if (!input) return null;
   const saved = favorites.some(item => item.key === input.key);
   return <div className="space-y-1">
