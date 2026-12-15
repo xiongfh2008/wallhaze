@@ -63,6 +63,12 @@ export function renderOpsDashboard(report:Report,fee?:FeeScenario):string{
   <p>费用参数可全部留空。390 基点 = 3.9%；50 美分 = USD 0.50。未验证渠道实际费率。</p>
   <div class="grid">${cells}</div>
   ${report.feeScenario?'<h2>手续费情景</h2><div class="grid">'+card("预计手续费",money(report.feeScenario.estimatedFeeMinor,"USD"),"仅按输入假设估算")+card("净收款减预计手续费",money(report.feeScenario.netCollectedLessEstimatedFeesMinor,"USD"),"未扣 AI 等其他费用")+'</div>':""}
+  <h2>首购与复购</h2>
+  <p>统计区间内已入账的 Waffo 充值，按账户跨币种去重。老客指区间开始前已有充值的用户。首购后在本期再次充值也计入复购人数。退款单独统计。</p>
+  ${table(["充值人数","首购人数","老客充值人数","复购人数","复购笔数"],[[
+    report.purchaseCohorts.buyers,report.purchaseCohorts.firstTimeBuyers,report.purchaseCohorts.returningBuyers,
+    report.purchaseCohorts.repeatBuyers,report.purchaseCohorts.repeatOrders,
+  ].map(n)])}
   <h2>支付汇总（按币种）</h2>${table(["渠道","币种","充值笔数","充值金额","退款笔数","退款金额","净收款"],report.payments.map(r=>[r.provider,r.currency,n(r.purchaseCount),money(r.grossMinor,r.currency),n(r.refundCount),money(r.refundedMinor,r.currency),money(r.netCollectedMinor,r.currency)]))}
   <h2>每日充值与退款</h2>${table(["UTC 日期","币种","充值笔数","充值金额","退款笔数","退款金额","净收款"],report.dailyPayments.map(r=>[r.day,r.currency,n(r.purchaseCount),money(r.grossMinor,r.currency),n(r.refundCount),money(r.refundedMinor,r.currency),money(r.netCollectedMinor,r.currency)]))}
   <h2>AI 生成订单（创建区间）</h2>${table(["媒体","模式","当前状态","模拟","数量"],report.jobsCreated.map(r=>[r.mediaType,r.mode,r.status,r.mock?"是":"否",n(r.count)]))}

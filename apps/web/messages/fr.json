@@ -1555,7 +1555,11 @@
     "orderId": "ID de commande",
     "orderPackage": "Forfait",
     "orderCreated": "Créé",
-    "orderStillPending": "Toujours en attente — actualisez plus tard."
+    "orderChecking": "Vérification du paiement…",
+    "orderUnverified": "Impossible de vérifier le paiement. Consultez vos commandes et vos débits avant de payer à nouveau.",
+    "orderPaid": "Paiement confirmé. Votre solde est affiché ci-dessous.",
+    "orderStopped": "Vérifiez la commande et vos débits avant de réessayer.",
+    "orderStillPending": "Le paiement est en attente. Actualisez la commande plus tard pour éviter un double paiement."
   },
   "creations": {
     "cloudRestoreFailed": "Impossible de restaurer cette création. Revenez à Mes créations et réessayez.",

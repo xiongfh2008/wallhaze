@@ -112,3 +112,69 @@ test("campaign catches past single drafts and identical localized copy on change
  await assert.rejects(campaign({root,plan}),/Duplicate/);
  assert.equal((await campaign({root,plan:{...plan,items:[{...source,channel:"bluesky"}]}})).dryRun,true);
 });
+
+test("only active, cleared MP4s are eligible and a display-only poster stays private to the exporter",async t=>{
+ const {campaign}=await import("./promotion-campaign.mjs");
+ const {inspectPromotion}=await import("./export-promotion.mjs");
+ const f=await fixture(t);
+ const slug="haunted-manor",root=f.root;
+ const dir=path.join(root,"public/videos/live-demos");
+ await mkdir(dir,{recursive:true});
+ // Byte fixtures exercise the local copy policy only. The separate loop
+ // check decodes the real MP4s and verifies the published poster sizes.
+ const bytes=Buffer.from("0000ftypisom-synthetic-test");
+ const thumb=Buffer.from("synthetic poster fixture");
+ const video={...f.asset,assetId:"video."+slug,path:"/videos/live-demos/"+slug+".mp4",mime:"video/mp4",
+   bytes:bytes.length,sha256:hash(bytes),thirdPartyRights:"Synthetic test only"};
+ const poster={...f.asset,assetId:"poster."+slug,path:"/videos/live-demos/"+slug+".jpg",mime:"image/jpeg",
+   bytes:thumb.length,sha256:hash(thumb),canOfferDownload:false};
+ const register=(...assets)=>writeFile(f.registry,JSON.stringify({assets}));
+ await register(video,poster);
+ await writeFile(path.join(dir,slug+".mp4"),bytes);
+ await writeFile(path.join(dir,slug+".jpg"),thumb);
+ await writeFile(path.join(root,"messages/zh.json"),JSON.stringify({gallery:{liveDemos:{[slug]:{title:"测试短片",alt:"测试动态壁纸"}}}}));
+ const item={slug,kind:"video",locale:"zh",channel:"both"};
+ const plan={id:"test-video",topic:"night",week:"12",items:[item]};
+ const opts={...item,root,week:plan.week};
+ assert.equal((await campaign({root,plan})).dryRun,true);
+ await assert.rejects(readdir(path.join(root,"promotion-drafts")),/ENOENT/);
+ await assert.rejects(exportPromotion(opts),/acknowledgement/);
+ await assert.rejects(inspectPromotion({...opts,slug:"star-drift"}),/archived/);
+ await assert.rejects(inspectPromotion({...opts,kind:"html"}),/Unsupported media/);
+ for(const [a,b] of [[{...video,canOfferDownload:false},poster],[video,{...poster,canPubliclyDisplay:false}],
+   [{...video,licenseType:"unknown"},poster],[{...video,thirdPartyRights:""},poster],[video,{...poster,sha256:video.sha256}]]){
+  await register(a,b);
+  await assert.rejects(inspectPromotion(opts),/rights|provenance|hash/);
+ }
+ await register(video,poster,video);
+ await assert.rejects(inspectPromotion(opts),/ambiguous/);
+ await register(video,poster);
+ const batch=await campaign({root,plan,reviewedForPromotion:true});
+ assert.equal(batch.items.length,2);
+ for(const row of batch.items){
+  assert.equal(row.kind,"video");
+  assert.equal(row.assetVersion,video.sha256);
+  const url=new URL(row.url);
+  assert.equal(url.pathname,"/zh/live-wallpapers/"+slug);
+  assert.equal(url.searchParams.get("utm_campaign"),"live_wallpapers_w12");
+  assert.equal(url.searchParams.get("utm_source"),row.channel);
+  const out=path.join(root,"promotion-drafts","campaign-test-video",row.folder);
+  assert.deepEqual(await readFile(path.join(out,row.channel+".mp4")),bytes);
+  assert.match(await readFile(path.join(out,row.channel+".txt"),"utf8"),/测试短片/);
+  assert.equal((await readdir(out)).some(n=>/\.(jpg|png|webp)$/i.test(n)),false);
+ }
+ await assert.rejects(campaign({root,plan:{...plan,id:"repeated-video",week:"13"}}),/Duplicate artwork/);
+});
+
+test("live campaign dry run resolves every current MP4 and localized alt without exporting",async()=>{
+ const {LIVE_DEMOS}=await import("../../lib/live-demos.ts");
+ const {inspectPromotion}=await import("./export-promotion.mjs");
+ for(const demo of LIVE_DEMOS) for(const locale of ["en","zh","ja","ko","es","fr","de"]){
+  const {copies}=await inspectPromotion({slug:demo.id,kind:"video",locale,channel:"both",week:"01"});
+  for(const copy of copies){
+   assert.ok(copy.alt.length>0&&copy.title.length>0);
+   assert.ok(copy.canonical.endsWith("/live-wallpapers/"+demo.id));
+   assert.ok(copy.description.includes("MP4"));
+  }
+ }
+});

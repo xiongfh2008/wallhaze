@@ -13,6 +13,7 @@ it("validates dates and fee assumptions",()=>{
 });
 it("keeps an empty report honest",async()=>{
   const r=await businessReport(db,period);
+  expect(r.purchaseCohorts).toEqual({buyers:0,firstTimeBuyers:0,returningBuyers:0,repeatBuyers:0,repeatOrders:0});
   expect(r.payments).toEqual([]);expect(r.actualProfitMinor).toBeNull();
   expect(r.aiCosts).toMatchObject({successfulCostBoundMicros:0,recordedBudgetSpentMicros:0,actualProviderInvoiceMicros:null});
 });
@@ -26,6 +27,7 @@ it("reports settled ledger events by their own date, not current order status or
   }
   await db.query("SET TIME ZONE 'America/Los_Angeles'");
   const r=await businessReport(db,period,{basisPoints:390,fixedMinor:50});
+  expect(r.purchaseCohorts).toEqual({buyers:1,firstTimeBuyers:0,returningBuyers:1,repeatBuyers:1,repeatOrders:2});
   expect(r.payments).toEqual([
     {provider:"waffo",currency:"EUR",purchaseCount:1,grossMinor:600,refundCount:0,refundedMinor:0,netCollectedMinor:600},
     {provider:"waffo",currency:"USD",purchaseCount:1,grossMinor:1000,refundCount:1,refundedMinor:500,netCollectedMinor:500}
@@ -47,4 +49,23 @@ it("counts captured live image credits separately from welcome credits and recor
   const r=await businessReport(db,period);
   expect(r.capturedGenerations).toEqual([{mediaType:"image",mode:"text_to_image",jobs:1,credits:10,welcomeCredits:3,nonPromotionalCredits:7,successfulCostBoundMicros:50000}]);
   expect(r.aiCosts).toMatchObject({successfulCostBoundMicros:50000,recordedBudgetSpentMicros:75000});
+});
+
+it("counts first purchasers and repeat orders across currencies without treating mocks or invalid joins as purchases",async()=>{
+  const pkg=(await db.query("SELECT id FROM credit_packages LIMIT 1")).rows[0].id;
+  await db.query("INSERT INTO users(id,email,password_hash) VALUES('v','v@example.test','x')");
+  for(const [id,user,provider,currency,amount,at] of [
+    ["demo","u","mock","USD",10,"2025-12-20"],["wrong","u","waffo","USD",8,"2025-12-21"],
+    ["first","u","waffo","EUR",10,"2026-01-01"],["again","u","waffo","USD",10,"2026-01-01"],
+    ["other","v","waffo","USD",10,"2026-01-04"],["future","v","waffo","USD",10,"2026-02-01"],
+  ] as const){
+    await db.query(`INSERT INTO payment_orders(id,user_id,package_id,provider,amount_minor,currency,credits,idempotency_key,status)
+      VALUES($1,$2,$3,$4,200,$5,10,$1,'paid')`,[id,user,pkg,provider,currency]);
+    await db.query(`INSERT INTO credit_ledger(id,user_id,idempotency_key,reason,amount,balance_delta,reserved_delta,debt_delta,created_at)
+      VALUES($1,$2,$3,'purchase',$4,$4,0,0,$5::timestamptz)`,[id,user,"order:"+id,amount,at+"T00:00:00Z"]);
+  }
+  const r=await businessReport(db,period);
+  expect(r.purchaseCohorts).toEqual({buyers:2,firstTimeBuyers:2,returningBuyers:0,repeatBuyers:1,repeatOrders:1});
+  const next=await businessReport(db,{from:"2026-02-01",to:"2026-03-01"});
+  expect(next.purchaseCohorts).toEqual({buyers:1,firstTimeBuyers:0,returningBuyers:1,repeatBuyers:1,repeatOrders:1});
 });

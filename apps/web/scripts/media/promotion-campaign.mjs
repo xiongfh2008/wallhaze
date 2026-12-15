@@ -64,9 +64,9 @@ export async function campaign({root=ROOT, plan, reviewedForPromotion=false}) {
   }
   const rows = [], sources = [];
   for (const request of plan.items) {
-    const { slug, locale, channel } = request ?? {};
+    const { slug, locale, channel, kind="image" } = request ?? {};
     if (typeof locale !== "string" || typeof channel !== "string") throw Error("Missing locale or channel");
-    const opts = {root, slug, locale, channel, week:plan.week};
+    const opts = {root, slug, locale, channel, kind, week:plan.week};
     const {asset, copies} = await inspectPromotion(opts);
     for (const copy of copies) {
       const item = identity(locale, asset.sha256, copy);
@@ -75,7 +75,7 @@ export async function campaign({root=ROOT, plan, reviewedForPromotion=false}) {
         throw Error("Duplicate artwork or copy: " + [slug, locale, item.channel].join(" / "));
       }
       prior.push(item);
-      rows.push({ ...item, slug, task: String(rows.length + 1).padStart(3,"0"), status:"draft", url:copy.url });
+      rows.push({ ...item, slug, kind, task: String(rows.length + 1).padStart(3,"0"), status:"draft", url:copy.url });
     }
     sources.push(opts);
   }

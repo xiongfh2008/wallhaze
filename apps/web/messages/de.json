@@ -1555,7 +1555,11 @@
     "orderId": "Bestell-ID",
     "orderPackage": "Paket",
     "orderCreated": "Erstellt",
-    "orderStillPending": "Noch ausstehend — später aktualisieren."
+    "orderChecking": "Zahlung wird geprüft…",
+    "orderUnverified": "Die Zahlung ließ sich nicht prüfen. Bitte prüfe vor einer erneuten Zahlung deine Bestellungen und Abbuchungen.",
+    "orderPaid": "Zahlung bestätigt. Dein Guthaben findest du unten.",
+    "orderStopped": "Prüfe die Bestellung und mögliche Abbuchungen vor einem neuen Versuch.",
+    "orderStillPending": "Die Zahlung steht noch aus. Aktualisiere die Bestellung später, um eine doppelte Zahlung zu vermeiden."
   },
   "creations": {
     "cloudRestoreFailed": "Dieses Werk konnte nicht wiederhergestellt werden. Kehre zu Meine Kreationen zurück und versuche es erneut.",

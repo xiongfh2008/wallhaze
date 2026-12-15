@@ -1555,7 +1555,11 @@
     "orderId": "Order ID",
     "orderPackage": "Package",
     "orderCreated": "Created",
-    "orderStillPending": "Still pending — refresh again later."
+    "orderChecking": "Checking your payment…",
+    "orderUnverified": "We couldn’t verify this payment. Check your order history before paying again.",
+    "orderPaid": "Payment confirmed. You can check your balance below.",
+    "orderStopped": "Check your order and any charge before trying again.",
+    "orderStillPending": "Your payment is still pending. Refresh the order later and avoid paying twice."
   },
   "creations": {
     "cloudRestoreFailed": "Could not restore this creation. Return to My Creations and try again.",

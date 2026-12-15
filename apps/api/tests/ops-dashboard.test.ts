@@ -43,7 +43,7 @@ it("requires an authenticated allowlisted user for both HTML and JSON",async()=>
   expect(html.statusCode).toBe(200);expect(html.headers["content-type"]).toContain("text/html");
   expect(html.headers["content-security-policy"]).toContain("default-src 'none'");
   expect(html.headers["x-robots-tag"]).toContain("noindex");
-  expect(html.body).toContain("WallHaze 运营管理");expect(html.body).not.toContain("admin@example.test");expect(html.body).not.toContain("<script");
+  expect(html.body).toContain("首购与复购");expect(html.body).toContain("WallHaze 运营管理");expect(html.body).not.toContain("admin@example.test");expect(html.body).not.toContain("<script");
   const json=await a.inject({url:"/ops/report.json?from=2026-01-01&to=2026-02-01",headers:cookie(admin.token)});
   expect(json.statusCode).toBe(200);expect(json.json()).toMatchObject({payments:[],dailyPayments:[],actualProfitMinor:null});
   expect((await a.inject({url:"/ops/report.json?from=2026-02-30&to=2026-03-01",headers:cookie(admin.token)})).statusCode).toBe(400);

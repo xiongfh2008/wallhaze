@@ -6,6 +6,7 @@ import {lstat,mkdir,readFile,realpath,rm,writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import sharp from "sharp";
+import { LIVE_DEMOS } from "../../lib/live-demos.ts";
 
 const ROOT=path.resolve(import.meta.dirname,"../..");
 const SITE="https://wallhaze.com";
@@ -20,6 +21,15 @@ const LOCALES={
  es:"Explora y descarga el fondo original gratis:",
  fr:"Découvrez et téléchargez le fond original gratuit :",
  de:"Das kostenlose Original-Hintergrundbild ansehen und herunterladen:"
+};
+const LIVE_ACTION={
+ en:"Watch and download this free MP4 live wallpaper",
+ zh:"预览并免费下载这款 MP4 动态壁纸",
+ ja:"動く壁紙をプレビューしてMP4を無料ダウンロード",
+ ko:"움직이는 배경화면을 미리 보고 MP4로 무료 다운로드하세요",
+ es:"Mira y descarga gratis este fondo animado en MP4",
+ fr:"Découvrez ce fond d’écran animé et téléchargez gratuitement le MP4",
+ de:"Animiertes Hintergrundbild ansehen und kostenlos als MP4 herunterladen"
 };
 const FORMATS={pinterest:{width:1000,height:1500},bluesky:{width:1200,height:900}};
 const clean=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim():"";
@@ -54,35 +64,65 @@ export function selectPromotionAsset(registry,slug){
  if(!self&&!cc0)throw Error("Off-site reuse requires separate review; licence outside supported promotion policy");
  return asset;
 }
-export function promotionCopy({slug,locale,week,channel,title,alt,attribution="",width,height}){
+// An active MP4 may be exported locally after a second rights check.
+// Its poster is display-only and must never be included in the packet.
+async function inspectLive({root,slug,locale,week,channel,registry,messages}){
+ const demo=LIVE_DEMOS.find(item=>item.id===slug);
+ if(!demo || demo.video!=="/videos/live-demos/"+slug+".mp4" || demo.poster!=="/videos/live-demos/"+slug+".jpg")throw Error("Unknown or archived live wallpaper");
+ async function readAsset(kind,url,mime){
+  const id=kind+"."+slug;
+  const matches=registry.assets.filter(a=>a.assetId===id||a.path===url);
+  const a=matches[0];
+  if(matches.length!==1||a.assetId!==id||a.path!==url||a.mime!==mime||
+   a.reviewStatus!=="verified"||a.publiclyAccessible!==true||a.canPubliclyDisplay!==true||
+   (kind==="video"&&a.canOfferDownload!==true))throw Error("Missing or ambiguous live rights for "+kind);
+  const bytes=await safeRead(path.join(root,"public",url));
+  if(bytes.length!==a.bytes||sha(bytes)!==a.sha256)throw Error("Live "+kind+" hash or byte count changed");
+  return {asset:a,bytes};
+ }
+ const {asset,bytes}=await readAsset("video",demo.video,"video/mp4");
+ if(asset.licenseType!=="self-authored"||!["self-authored-ai","self-authored","project-generated-ai"].includes(asset.sourceType)||
+    !clean(asset.licenseEvidence)||!clean(asset.thirdPartyRights)||bytes.toString("ascii",4,8)!=="ftyp")throw Error("Unsupported live source or provenance");
+ await readAsset("poster",demo.poster,"image/jpeg");
+ const localized=messages.gallery?.liveDemos?.[slug];
+ const meta={width:demo.width,height:demo.height,durationSeconds:demo.durationSeconds};
+ const copies=(channel==="both"?Object.keys(FORMATS):[channel]).map(platform=>
+  promotionCopy({slug,locale,week,channel:platform,title:localized?.title,alt:localized?.alt,attribution:asset.attributionText??asset.author??"",...meta,live:true}));
+ return {root,asset,video:bytes,meta,copies};
+}
+export function promotionCopy({slug,locale,week,channel,title,alt,attribution="",width,height,live=false}){
  validate({slug,locale,week,channel});
  if(channel==="both"||!clean(title)||!clean(alt)||!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1)throw Error("Missing verified copy or dimensions");
  const ratio=width/height;
- const device=ratio<=.65?"phone":ratio<=1.12?"tablet":"desktop";
- const canonical=SITE+(locale==="en"?"":"/"+locale)+"/wallpapers/"+slug;
+ const device=live?"live":ratio<=.65?"phone":ratio<=1.12?"tablet":"desktop";
+ const canonical=SITE+(locale==="en"?"":"/"+locale)+(live?"/live-wallpapers/":"/wallpapers/")+slug;
  const url=new URL(canonical);
  url.searchParams.set("utm_source",channel);
  url.searchParams.set("utm_medium","social");
  url.searchParams.set("utm_campaign",device+"_wallpapers_w"+week);
  url.searchParams.set("utm_content",slug);
  const link=url.toString();
- const line=clean(title)+" · "+width+" × "+height;
+ const line=clean(title)+" · "+width+" × "+height+(live?" · MP4":"");
+ const action=live?LIVE_ACTION[locale]:LOCALES[locale];
  const credit=clean(attribution);
- const description=clip([clean(alt),line,LOCALES[locale],credit].filter(Boolean).join("\n"),400);
- const footer="\n"+LOCALES[locale]+"\n"+link+(credit?"\n"+credit:"");
+ const description=clip([clean(alt),line,action,credit].filter(Boolean).join("\n"),400);
+ const footer="\n"+action+"\n"+link+(credit?"\n"+credit:"");
  const allowance=280-graphemes(footer).length;
  if(channel==="bluesky"&&allowance<1)throw Error("Link and credit exceed draft length budget");
  const post=channel==="bluesky"?clip(line,allowance)+footer:null;
  return {channel,canonical,url:link,device,title:clip(clean(title),100),description,alt:clip(clean(alt),900),post,attribution:credit,originalDimensions:{width,height}};
 }
-export async function inspectPromotion({root=ROOT,slug,locale="en",week,channel="both"}){
+export async function inspectPromotion({root=ROOT,slug,locale="en",week,channel="both",kind="image"}){
  validate({slug,locale,week,channel});
  root=await realpath(root);
- const publicDir=path.join(root,"public"),imageDir=path.join(publicDir,"images","wallpapers");
- for(const d of [publicDir,path.join(publicDir,"images"),imageDir,path.join(root,"data"),path.join(root,"messages")])await realDirectory(d);
+ if(kind!=="image"&&kind!=="video")throw Error("Unsupported media kind");
+ const folder=kind==="video"?"videos":"images";
+ const publicDir=path.join(root,"public"),imageDir=path.join(publicDir,folder,kind==="video"?"live-demos":"wallpapers");
+ for(const d of [publicDir,path.join(publicDir,folder),imageDir,path.join(root,"data"),path.join(root,"messages")])await realDirectory(d);
  const registry=JSON.parse(await safeRead(path.join(root,"data","media-rights.json"),8*1024*1024));
- const asset=selectPromotionAsset(registry,slug);
  const messages=JSON.parse(await safeRead(path.join(root,"messages",locale+".json"),8*1024*1024));
+ if(kind==="video")return inspectLive({root,slug,locale,week,channel,registry,messages});
+ const asset=selectPromotionAsset(registry,slug);
  const localized=Object.hasOwn(messages.galleryWallpapers??{},slug)?messages.galleryWallpapers[slug]:null;
  if(!clean(localized?.title)||!clean(localized?.alt))throw Error("Missing localized gallery title or alt text");
  const original=await safeRead(path.join(imageDir,path.basename(asset.path)));
@@ -95,9 +135,9 @@ export async function inspectPromotion({root=ROOT,slug,locale="en",week,channel=
   promotionCopy({slug,locale,week,channel:platform,title:localized.title,alt:localized.alt,attribution:asset.attributionText??asset.author??"",width:meta.width,height:meta.height}));
  return {root,asset,input,meta,copies};
 }
-export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="both",reviewedForPromotion=false,campaign}){
+export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="both",reviewedForPromotion=false,campaign,kind="image"}){
  if(reviewedForPromotion!==true)throw Error("Review external promotional and derivative rights first; explicit operator acknowledgement required");
- const inspected=await inspectPromotion({root,slug,locale,week,channel});
+ const inspected=await inspectPromotion({root,slug,locale,week,channel,kind});
  const {asset,input,meta,copies}=inspected;
  let outputRoot=path.join(inspected.root,"promotion-drafts");
  try{await mkdir(outputRoot);}catch(e){if(e.code!=="EEXIST")throw e;}
@@ -107,34 +147,41 @@ export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="
   outputRoot=path.join(outputRoot,campaign);
   await realDirectory(outputRoot);
  }
- const target=path.join(outputRoot,slug+"-"+locale+"-w"+week+"-"+channel);
+ const target=path.join(outputRoot,(kind==="video"?"live-":"")+slug+"-"+locale+"-w"+week+"-"+channel);
  // Exclusive output, no accidental replacement of reviewed drafts.
  await mkdir(target);
  try{
   const drafts=[];
   for(const copy of copies){
    const platform=copy.channel;
-   const {width,height}=FORMATS[platform];
-   // Fit inside a padded promotional canvas. Never crop, stretch, or
-   // upscale the original. The output is not a native wallpaper variant.
-   const image=await input.clone().flatten({background:"#151521"}).toColourspace("srgb").resize({width,height,fit:"inside",withoutEnlargement:true}).toBuffer({resolveWithObject:true});
-   const left=Math.floor((width-image.info.width)/2),top=Math.floor((height-image.info.height)/2);
-   const bytes=await sharp({create:{width,height,channels:3,background:"#151521"}}).composite([{input:image.data,left,top}]).jpeg({quality:88,mozjpeg:true}).toBuffer();
-   const filename=platform+".jpg";
-   await writeFile(path.join(target,filename),bytes,{flag:"wx"});
-   const draft={...copy,filename,canvas:{width,height},artwork:{width:image.info.width,height:image.info.height},sha256:sha(bytes)};
+   let draft;
+   if(kind==="video"){
+    const filename=platform+".mp4";
+    await writeFile(path.join(target,filename),inspected.video,{flag:"wx"});
+    draft={...copy,filename,artwork:meta,sha256:asset.sha256};
+   }else{
+    const {width,height}=FORMATS[platform];
+    // Fit inside a padded promotional canvas. Never crop, stretch, or
+    // upscale the original. The output is not a native wallpaper variant.
+    const image=await input.clone().flatten({background:"#151521"}).toColourspace("srgb").resize({width,height,fit:"inside",withoutEnlargement:true}).toBuffer({resolveWithObject:true});
+    const left=Math.floor((width-image.info.width)/2),top=Math.floor((height-image.info.height)/2);
+    const bytes=await sharp({create:{width,height,channels:3,background:"#151521"}}).composite([{input:image.data,left,top}]).jpeg({quality:88,mozjpeg:true}).toBuffer();
+    const filename=platform+".jpg";
+    await writeFile(path.join(target,filename),bytes,{flag:"wx"});
+    draft={...copy,filename,canvas:{width,height},artwork:{width:image.info.width,height:image.info.height},sha256:sha(bytes)};
+   }
    const body=platform==="pinterest"?[copy.title,copy.description,copy.url,"Alt: "+copy.alt].join("\n\n"):[copy.post,"Alt: "+copy.alt].join("\n\n");
    await writeFile(path.join(target,platform+".txt"),body+"\n",{flag:"wx"});
    drafts.push(draft);
   }
-  const manifest={version:1,slug,locale,week,sourceSha256:asset.sha256,license:asset.licenseType,sourceUrl:asset.sourceUrl??null,originalDimensions:{width:meta.width,height:meta.height},reviewBeforePosting:true,posted:false,drafts};
+  const manifest={version:1,kind,slug,locale,week,sourceSha256:asset.sha256,license:asset.licenseType,sourceUrl:asset.sourceUrl??null,originalDimensions:{width:meta.width,height:meta.height},reviewBeforePosting:true,posted:false,drafts};
   await writeFile(path.join(target,"promotion.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
   return {directory:target,...manifest};
  }catch(e){await rm(target,{recursive:true,force:true});throw e;}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2),options={};
- const names={"--slug":"slug","--locale":"locale","--week":"week","--channel":"channel"};
+ const names={"--kind":"kind","--slug":"slug","--locale":"locale","--week":"week","--channel":"channel"};
  try{
   for(let i=0;i<args.length;i++){
    const flag=args[i];

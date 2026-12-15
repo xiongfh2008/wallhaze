@@ -1555,7 +1555,11 @@
     "orderId": "订单号",
     "orderPackage": "套餐",
     "orderCreated": "创建时间",
-    "orderStillPending": "仍在处理中，请稍后刷新。"
+    "orderChecking": "正在核对付款状态…",
+    "orderUnverified": "暂时无法核实付款结果。请先核对订单和扣款记录，避免重复支付。",
+    "orderPaid": "已确认付款，可在下方查看积分余额。",
+    "orderStopped": "请先核对订单和扣款记录，再决定是否重试。",
+    "orderStillPending": "付款仍在处理中，请稍后刷新订单，暂时不要重复支付。"
   },
   "creations": {
     "cloudRestoreFailed": "无法恢复此作品，请返回我的创作后重试。",

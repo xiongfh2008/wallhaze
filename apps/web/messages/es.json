@@ -1555,7 +1555,11 @@
     "orderId": "ID del pedido",
     "orderPackage": "Paquete",
     "orderCreated": "Creado",
-    "orderStillPending": "Sigue pendiente; actualiza más tarde."
+    "orderChecking": "Comprobando el pago…",
+    "orderUnverified": "No se pudo verificar el pago. Consulta tus pedidos y cargos antes de volver a pagar.",
+    "orderPaid": "Pago confirmado. Puedes consultar tu saldo más abajo.",
+    "orderStopped": "Revisa el pedido y los cargos antes de volver a intentarlo.",
+    "orderStillPending": "El pago sigue pendiente. Actualiza el pedido más tarde para evitar pagar dos veces."
   },
   "creations": {
     "cloudRestoreFailed": "No se pudo restaurar esta creación. Vuelve a Mis creaciones e inténtalo de nuevo.",

@@ -1,0 +1,9 @@
+{
+  "id": "live-night-02",
+  "topic": "live-night-wallpapers",
+  "week": "02",
+  "items": [
+    { "kind": "video", "slug": "seoul-neon-rain", "locale": "en", "channel": "both" },
+    { "kind": "video", "slug": "sakura-night-anime", "locale": "ja", "channel": "both" }
+  ]
+}

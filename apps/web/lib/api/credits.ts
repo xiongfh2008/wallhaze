@@ -48,7 +48,7 @@ export interface CreditTransaction {
 export interface PaymentOrder {
   id: string;
   createdAt: string;
-  status: "pending" | "paid" | "failed" | "refunded" | null;
+  status: "pending" | "paid" | "failed" | "canceled" | "refunded" | "disputed" | null;
   packageId: string | null;
   amountMinorUnits: number | null;
   currency: string | null;

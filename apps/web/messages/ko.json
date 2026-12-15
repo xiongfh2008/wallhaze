@@ -1555,7 +1555,11 @@
     "orderId": "주문 ID",
     "orderPackage": "패키지",
     "orderCreated": "생성일",
-    "orderStillPending": "아직 처리 중입니다. 잠시 후 새로고침하세요."
+    "orderChecking": "결제 상태를 확인하고 있어요…",
+    "orderUnverified": "결제 결과를 확인할 수 없어요. 다시 결제하기 전에 주문 내역과 출금 내역을 확인하세요.",
+    "orderPaid": "결제가 확인됐어요. 아래에서 잔액을 확인하세요.",
+    "orderStopped": "다시 시도하기 전에 주문 내역과 결제 내역을 확인하세요.",
+    "orderStillPending": "결제가 처리 중이에요. 중복 결제하지 말고 잠시 후 주문을 새로 고침하세요."
   },
   "creations": {
     "cloudRestoreFailed": "작품을 복원하지 못했습니다. 내 작품으로 돌아가 다시 시도해 주세요.",

@@ -51,3 +51,16 @@ The archive contains the original two records, queries and results from Google a
 - Applied draft copy, checked every localized field and provenance, then ran preflight. Exit 2, zero ready. The missing approvals, review identity and licence/provenance evidence remain blocking. An empty licence no longer incorrectly asks for a CC0 URL. An actual CC0 claim still requires one.
 - Extract the packet outside the repository. Open `review.html` locally. After installing dependencies in apps/web, run `node <absolute-path-to-unpacked-packet>/stage.mjs` from apps/web. Replayed in an isolated tree. A second run correctly refused to overwrite the batch. Keep drafts in the ignored directory and never copy the snapshot over a reviewed file.
 - Check all vehicle designs for distinctive third-party marks and assess narrow-screen cropping, particularly the red coupe. Inspect the train geometry, water, animal details and surreal perspective at full size. Keep the older neon car on hold pending specific badge and model review. No RC, public bytes, rights changes or detail URLs were created for this batch.
+
+## Cumulative batch 05 · 2026-12-15
+
+Private packet `WallHaze_V1.6_portrait_candidates_20261215_batch05.zip` supersedes batch 04. SHA256 `e09ba25f9938554b1a7fb7f1b8cb56689e044bce5b8cd12be9e03f4b8fe6c6d8`. Eight new ChatGPT originals plus the previous two total ten unique portraits. Three are automotive, three anime, two nature and two dreamcore. No images have been approved or integrated. The two additions below are independent 941 × 1672 PNG outputs. No upscale, mosaic or synthetic resolution claims.
+
+| Private ID | Bytes | SHA256 | Output file ID | US English autocomplete |
+| --- | ---: | --- | --- | --- |
+| shooting-star-observatory-heaca8cc45a | 2109404 | eaca8cc45a68cff1cdba5c7c6efd98cf4097977922ed60193996ab06afc4aced | ab010ee6-b5fa-4e4a-a1fe-b2190968d79c | anime night sky wallpaper phone |
+| sunlit-arches-pool-h18a8f542b4 | 2220220 | 18a8f542b4866daa225f338345919f7dd90ddf35151171231cd32885e530d249 | 7c686606-0693-4bef-8c63-a9dd8a619e88 | poolrooms wallpaper phone |
+
+The same evidence limits and review requirements apply. The pool hall is a surreal architectural scene. The stargazer is a fictional adult seen from behind. Inspect the scarf, silhouette, water reflections, float and tile perspective at native size. The packet includes 70 localized copy sets and autocomplete snapshots, without search volume or ranking estimates.
+
+Replayed the packet stage helper against be3efead8ccbd89b8565484420a5453cd35ecad2 intake logic, including the no-overwrite check. All ten passed SHA checks against 212 records. Ten drafts and 95 public originals were checked for similarity with no skips or matches. Private preflight was correctly blocked on every row. Use only the latest packet when reviewing. Do not add older batches to the same inbox.

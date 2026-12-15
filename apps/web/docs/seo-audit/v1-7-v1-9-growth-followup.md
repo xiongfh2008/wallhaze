@@ -62,3 +62,23 @@ No video was rewritten. No additional portrait rights or original publication da
 - The local release browser checked seven locales, original SHA256, studio navigation and fallback pricing, MP4 playback and download, live bookmarks, metadata and retries of both formats with byte comparisons. The production site and physical mobile devices were outside this test.
 - A local crawl of 924 sitemap locations and 7,392 alternates found zero P1/P2/P3 issues, broken links or orphans. No indexing, traffic or search bot claims.
 - V2.0 regression uncovered an outdated migration count. The API test now checks the applied versions against the ordered SQL files and queries wallet and reservation columns. API typecheck passed. Full API run passed 373 cases with one opt-in timeout skipped. The skipped case passed separately using the local 120-second timeout fixture. No live payment, refund, grant or generation calls.
+
+## 2026-12-15 · MP4 drafts and checkout follow-up
+
+### Live campaign support
+
+The campaign and single-export tools now accept `kind: "video"` in plans or `--kind video` on the single-export CLI. The existing default remains image. Run `npm run wallpapers:campaign -- docs/seo-audit/promotion-plans/live-night.json` to inspect four draft tasks. This command is read-only. Inspect actual destination availability before considering a post. During the December 15 production check, the live index returned HTTP 404 while the branch preview worked. The production sitemap contained 784 entries.
+
+- Only an active, verified, downloadable MP4 with supported original provenance and an approved display poster can be considered. Both hashes are checked, ambiguous records and retired IDs are rejected. Off-site rights still require separate review.
+- With human authorization, reuse the exact MP4 and localized text for each requested platform. There is no transcoding or copying of display-only posters. URLs use the live detail route and weekly live attribution. Preview each format on the target platform before use. No account interaction or automatic publication.
+- Read-only checks validated the six active MP4s across seven locales and both channels. Actual write tests used synthetic local fixtures only. Draft tasks are neither scheduled nor proof of a referral.
+
+### Checkout return and business reporting
+
+The credits page treats an order query parameter as a lookup hint. Order status comes from the signed-in account list or a matching server sync. A missing result, timeout or mismatched response produces an unverified notice. Paid, pending, failed, canceled, disputed and refunded outcomes have separate handling. If a webhook completed first, refresh the wallet without a duplicate sync-applied analytics event. Cancellations can only be shown when reported by the server. No new hosted payment behavior or charge logic. Purchase counts use the matched ledger events in the restricted report. See docs/deployment/BUSINESS-REPORTING.md.
+
+### Follow-up evidence
+
+Both GitHub runs for be3efead8ccbd89b8565484420a5453cd35ecad2 passed (push 49537958338, PR 49537965607). Additional local Chromium checks at 390, 820 and 1440 CSS pixels verified ten space collection entries, no horizontal overflow on that collection, the live index and My Creations, H.264 playback across a loop boundary, pause and MP4 download history. This covers simulated viewports only.
+
+For the follow-up code, local TypeScript and build passed, lint had zero errors and 29 warnings. All 375 isolated API tests passed with the opt-in 120-second fixture enabled. Web tests had 421 passes and one missing private-media skip. All 14 media tests and three URL tests passed. The release browser and local crawl passed again at 924 URLs and 7,392 alternates. No live payment, provider request, deployment or customer database access.

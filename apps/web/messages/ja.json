@@ -1555,7 +1555,11 @@
     "orderId": "注文ID",
     "orderPackage": "パッケージ",
     "orderCreated": "作成日時",
-    "orderStillPending": "処理中です。しばらくしてから更新してください。"
+    "orderChecking": "お支払いを確認しています…",
+    "orderUnverified": "お支払いの結果を確認できませんでした。再度支払う前に注文履歴と引き落とし状況をご確認ください。",
+    "orderPaid": "お支払いを確認しました。下の残高をご確認ください。",
+    "orderStopped": "再試行する前に注文履歴と引き落とし状況をご確認ください。",
+    "orderStillPending": "お支払いの処理中です。二重払いを避けるため、しばらくしてから注文を更新してください。"
   },
   "creations": {
     "cloudRestoreFailed": "作品を復元できませんでした。マイ作品に戻って再試行してください。",
