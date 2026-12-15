@@ -37,3 +37,6 @@ generated-live/
 
 # Local-only wallpaper import drafts, originals, thumbnails and review evidence.
 /wallpaper-imports/
+
+# Local-only reviewed social promotion drafts (never auto-posted).
+/promotion-drafts/

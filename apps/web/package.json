@@ -10,7 +10,7 @@
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit",
     "wallpapers:import": "node scripts/media/import-wallpaper-batch.mjs",
-    "wallpapers:import:test": "node --test scripts/media/import-wallpaper-batch.test.mjs",
+    "wallpapers:import:test": "node --test scripts/media/import-wallpaper-batch.test.mjs scripts/media/export-promotion.test.mjs",
     "rights:check": "node scripts/media/check-rights.mjs",
     "rights:build": "node scripts/media/build-rights-registry.mjs",
     "community:import": "node scripts/community/import-submission.mjs",
@@ -28,7 +28,8 @@
     "wallpapers:preflight": "node scripts/media/preflight-wallpaper-batch.mjs",
     "wallpapers:similarity": "node scripts/media/prepare-wallpaper-release.mjs scan",
     "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare",
-    "wallpapers:integrate": "node scripts/media/integrate-wallpaper-batch.mjs"
+    "wallpapers:integrate": "node scripts/media/integrate-wallpaper-batch.mjs",
+    "wallpapers:promote": "node scripts/media/export-promotion.mjs"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.2.0",

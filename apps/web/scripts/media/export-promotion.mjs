@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/** Local, manual social promotion drafts. Never uploads, posts, calls AI or
+ * alters public files. External promotion permission is a human decision. */
+import {createHash} from "node:crypto";
+import {lstat,mkdir,readFile,realpath,rm,writeFile} from "node:fs/promises";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import sharp from "sharp";
+
+const ROOT=path.resolve(import.meta.dirname,"../..");
+const SITE="https://wallhaze.com";
+const MAX_BYTES=24*1024*1024;
+const MAX_PIXELS=40_000_000;
+const sha=b=>createHash("sha256").update(b).digest("hex");
+const LOCALES={
+ en:"Browse and download the free original wallpaper:",
+ zh:"浏览并免费下载原始壁纸：",
+ ja:"オリジナルの無料壁紙を閲覧・ダウンロード：",
+ ko:"무료 원본 배경화면 보기 및 다운로드:",
+ es:"Explora y descarga el fondo original gratis:",
+ fr:"Découvrez et téléchargez le fond original gratuit :",
+ de:"Das kostenlose Original-Hintergrundbild ansehen und herunterladen:"
+};
+const FORMATS={pinterest:{width:1000,height:1500},bluesky:{width:1200,height:900}};
+const clean=v=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim():"";
+const graphemes=v=>Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(v),x=>x.segment);
+function clip(v,max){const a=graphemes(v);return a.length<=max?v:a.slice(0,Math.max(0,max-1)).join("").trimEnd()+"…";}
+function validate({slug,locale,week,channel}){
+ if(typeof slug!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug))throw Error("Invalid wallpaper ID");
+ if(!Object.hasOwn(LOCALES,locale))throw Error("Unsupported locale");
+ if(typeof week!=="string"||!/^(0[1-9]|[1-4][0-9]|5[0-3])$/.test(week))throw Error("Week must be 01–53");
+ if(channel!=="both"&&!Object.hasOwn(FORMATS,channel))throw Error("Unsupported channel");
+}
+async function realDirectory(dir){
+ if(!(await lstat(dir)).isDirectory()||await realpath(dir)!==dir)throw Error("Unsafe directory");
+}
+async function safeRead(file,max=MAX_BYTES){
+ await realDirectory(path.dirname(file));
+ const st=await lstat(file);
+ if(!st.isFile()||st.size<1||st.size>max||await realpath(file)!==file)throw Error("Unsafe or oversized file");
+ return readFile(file);
+}
+export function selectPromotionAsset(registry,slug){
+ if(typeof slug!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(slug)||!Array.isArray(registry?.assets))throw Error("Invalid asset selection");
+ const matches=registry.assets.filter(a=>a.assetId==="wallpaper."+slug||a.assetId==="incoming.wallpaper."+slug);
+ const eligible=matches.filter(a=>a.reviewStatus==="verified"&&a.publiclyAccessible===true&&a.canPubliclyDisplay===true&&a.canOfferDownload===true);
+ if(eligible.length!==1)throw Error("Exactly one cleared public original is required");
+ const asset=eligible[0];
+ if(![".jpg",".jpeg",".png",".webp"].some(ext=>asset.path==="/images/wallpapers/"+slug+ext)||!/^[a-f0-9]{64}$/.test(asset.sha256??"")||!Number.isSafeInteger(asset.bytes)||asset.bytes<1||asset.bytes>MAX_BYTES||!clean(asset.licenseEvidence))throw Error("Invalid original registry record");
+ // Narrower than gallery publication: exclude unknown/provider-unverified
+ // terms, owner-release-only uploads and display-only live posters.
+ const self=asset.licenseType==="self-authored"&&["self-authored","self-authored-ai","project-generated-ai"].includes(asset.sourceType);
+ const cc0=asset.licenseType==="CC0"&&asset.sourceType==="wikimedia-cc0"&&asset.auditVerified===true&&clean(asset.author)&&clean(asset.sourceUrl)&&clean(asset.licenseUrl);
+ if(!self&&!cc0)throw Error("Off-site reuse requires separate review; licence outside supported promotion policy");
+ return asset;
+}
+export function promotionCopy({slug,locale,week,channel,title,alt,attribution="",width,height}){
+ validate({slug,locale,week,channel});
+ if(channel==="both"||!clean(title)||!clean(alt)||!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1)throw Error("Missing verified copy or dimensions");
+ const ratio=width/height;
+ const device=ratio<=.65?"phone":ratio<=1.12?"tablet":"desktop";
+ const canonical=SITE+(locale==="en"?"":"/"+locale)+"/wallpapers/"+slug;
+ const url=new URL(canonical);
+ url.searchParams.set("utm_source",channel);
+ url.searchParams.set("utm_medium","social");
+ url.searchParams.set("utm_campaign",device+"_wallpapers_w"+week);
+ url.searchParams.set("utm_content",slug);
+ const link=url.toString();
+ const line=clean(title)+" · "+width+" × "+height;
+ const credit=clean(attribution);
+ const description=clip([clean(alt),line,LOCALES[locale],credit].filter(Boolean).join("\n"),400);
+ const footer="\n"+LOCALES[locale]+"\n"+link+(credit?"\n"+credit:"");
+ const allowance=280-graphemes(footer).length;
+ if(channel==="bluesky"&&allowance<1)throw Error("Link and credit exceed draft length budget");
+ const post=channel==="bluesky"?clip(line,allowance)+footer:null;
+ return {channel,canonical,url:link,device,title:clip(clean(title),100),description,alt:clip(clean(alt),900),post,attribution:credit,originalDimensions:{width,height}};
+}
+export async function exportPromotion({root=ROOT,slug,locale="en",week,channel="both",reviewedForPromotion=false}){
+ validate({slug,locale,week,channel});
+ if(reviewedForPromotion!==true)throw Error("Review external promotional and derivative rights first; explicit operator acknowledgement required");
+ root=await realpath(root);
+ const publicDir=path.join(root,"public"),imageDir=path.join(publicDir,"images","wallpapers");
+ for(const d of [publicDir,path.join(publicDir,"images"),imageDir,path.join(root,"data"),path.join(root,"messages")])await realDirectory(d);
+ const registry=JSON.parse(await safeRead(path.join(root,"data","media-rights.json"),8*1024*1024));
+ const asset=selectPromotionAsset(registry,slug);
+ const messages=JSON.parse(await safeRead(path.join(root,"messages",locale+".json"),8*1024*1024));
+ const localized=Object.hasOwn(messages.galleryWallpapers??{},slug)?messages.galleryWallpapers[slug]:null;
+ if(!clean(localized?.title)||!clean(localized?.alt))throw Error("Missing localized gallery title or alt text");
+ const original=await safeRead(path.join(imageDir,path.basename(asset.path)));
+ if(original.length!==asset.bytes||sha(original)!==asset.sha256)throw Error("Original hash or byte count changed");
+ const input=sharp(original,{limitInputPixels:MAX_PIXELS,failOn:"warning"});
+ const meta=await input.metadata();
+ const expected={jpeg:"image/jpeg",png:"image/png",webp:"image/webp"}[meta.format];
+ if(!expected||asset.mime!==expected||(meta.pages??1)!==1||!Number.isSafeInteger(meta.width)||!Number.isSafeInteger(meta.height)||meta.width<128||meta.height<128||(meta.orientation??1)!==1)throw Error("Unsupported original image");
+ const outputRoot=path.join(root,"promotion-drafts");
+ try{await mkdir(outputRoot);}catch(e){if(e.code!=="EEXIST")throw e;}
+ await realDirectory(outputRoot);
+ const target=path.join(outputRoot,slug+"-"+locale+"-w"+week+"-"+channel);
+ // Exclusive output, no accidental replacement of reviewed drafts.
+ await mkdir(target);
+ try{
+  const drafts=[];
+  for(const platform of channel==="both"?Object.keys(FORMATS):[channel]){
+   const {width,height}=FORMATS[platform];
+   const copy=promotionCopy({slug,locale,week,channel:platform,title:localized.title,alt:localized.alt,attribution:asset.attributionText??asset.author??"",width:meta.width,height:meta.height});
+   // Fit inside a padded promotional canvas. Never crop, stretch, or
+   // upscale the original. The output is not a native wallpaper variant.
+   const image=await input.clone().flatten({background:"#151521"}).toColourspace("srgb").resize({width,height,fit:"inside",withoutEnlargement:true}).toBuffer({resolveWithObject:true});
+   const left=Math.floor((width-image.info.width)/2),top=Math.floor((height-image.info.height)/2);
+   const bytes=await sharp({create:{width,height,channels:3,background:"#151521"}}).composite([{input:image.data,left,top}]).jpeg({quality:88,mozjpeg:true}).toBuffer();
+   const filename=platform+".jpg";
+   await writeFile(path.join(target,filename),bytes,{flag:"wx"});
+   const draft={...copy,filename,canvas:{width,height},artwork:{width:image.info.width,height:image.info.height},sha256:sha(bytes)};
+   const body=platform==="pinterest"?[copy.title,copy.description,copy.url,"Alt: "+copy.alt].join("\n\n"):[copy.post,"Alt: "+copy.alt].join("\n\n");
+   await writeFile(path.join(target,platform+".txt"),body+"\n",{flag:"wx"});
+   drafts.push(draft);
+  }
+  const manifest={version:1,slug,locale,week,sourceSha256:asset.sha256,license:asset.licenseType,sourceUrl:asset.sourceUrl??null,originalDimensions:{width:meta.width,height:meta.height},reviewBeforePosting:true,posted:false,drafts};
+  await writeFile(path.join(target,"promotion.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
+  return {directory:target,...manifest};
+ }catch(e){await rm(target,{recursive:true,force:true});throw e;}
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const args=process.argv.slice(2),options={};
+ const names={"--slug":"slug","--locale":"locale","--week":"week","--channel":"channel"};
+ try{
+  for(let i=0;i<args.length;i++){
+   const flag=args[i];
+   if(flag==="--reviewed-for-promotion"){
+    if(options.reviewedForPromotion)throw Error("Duplicate flag");
+    options.reviewedForPromotion=true;continue;
+   }
+   if(!Object.hasOwn(names,flag)||Object.hasOwn(options,names[flag])||!args[i+1]||args[i+1].startsWith("--"))throw Error("Invalid or duplicate option");
+   options[names[flag]]=args[++i];
+  }
+  const result=await exportPromotion(options);
+  console.log(JSON.stringify(result,null,2));
+ }catch(e){console.error("[wallpapers:promote]",e.message);process.exitCode=1;}
+}
