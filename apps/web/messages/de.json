@@ -1542,6 +1542,8 @@
     "orderStillPending": "Noch ausstehend — später aktualisieren."
   },
   "creations": {
+    "cloudRestoreFailed": "Dieses Werk konnte nicht wiederhergestellt werden. Kehre zu Meine Kreationen zurück und versuche es erneut.",
+    "cloudRestoreNote": "Gespeicherter Text und verfügbare Einstellungen wurden wiederhergestellt. Wähle bei Bedarf die Referenz erneut aus. Ursprüngliche benutzerdefinierte Größe oder Quellmodus sind eventuell nicht verfügbar.",
     "eyebrow": "Meine Kreationen",
     "title": "Meine Kreationen",
     "subtitle": "Wallpaper, die du im Studio erstellt hast – die Cloud-Kreationen deines Kontos nach der Anmeldung sowie die auf diesem Gerät gespeicherten Einträge.",

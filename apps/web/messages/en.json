@@ -1542,6 +1542,8 @@
     "orderStillPending": "Still pending — refresh again later."
   },
   "creations": {
+    "cloudRestoreFailed": "Could not restore this creation. Return to My Creations and try again.",
+    "cloudRestoreNote": "Saved text and available settings restored. Select the original reference again if needed. Original custom size or source mode may not be available.",
     "eyebrow": "My Creations",
     "title": "My Creations",
     "subtitle": "Wallpapers you created in the Studio — your account's cloud creations when signed in, plus records saved on this device.",

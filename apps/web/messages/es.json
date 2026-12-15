@@ -1542,6 +1542,8 @@
     "orderStillPending": "Sigue pendiente; actualiza más tarde."
   },
   "creations": {
+    "cloudRestoreFailed": "No se pudo restaurar esta creación. Vuelve a Mis creaciones e inténtalo de nuevo.",
+    "cloudRestoreNote": "Se restauraron el texto y los ajustes disponibles. Vuelve a seleccionar la referencia si la necesitas. Es posible que el tamaño personalizado o el modo de origen no estén disponibles.",
     "eyebrow": "Mis creaciones",
     "title": "Mis creaciones",
     "subtitle": "Fondos que creaste en el Studio: las creaciones en la nube de tu cuenta al iniciar sesión, más los registros guardados en este dispositivo.",

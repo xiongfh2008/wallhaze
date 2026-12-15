@@ -30,7 +30,8 @@ import {
   type VideoGenerateOutcome,
 } from "@/lib/studio/video-executor";
 import { generationErrorKey } from "@/lib/studio/generation-error";
-import { readVideoCreditsDraft, saveVideoCreditsDraft } from "@/lib/studio/credits-resume";
+import { readVideoCreditsDraft, saveVideoCreditsDraft, type VideoCreditsDraft } from "@/lib/studio/credits-resume";
+import { VIDEO_CREATION_RESTORE_EVENT } from "@/lib/studio/creation-restore";
 import { readStudioDraft, STUDIO_MODE_EVENT } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
 import StylePicker from "@/components/StylePicker";
@@ -326,6 +327,29 @@ export default function LiveWallpaperStudio() {
     } catch { /* no storage */ }
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  // A cloud-history restore arrives only after an owner-scoped lookup.
+  // It is an editable draft, not an instruction to submit or spend Credits.
+  useEffect(() => {
+    const restore = (event: Event) => {
+      const saved = (event as CustomEvent<VideoCreditsDraft>).detail;
+      if (!saved) return;
+      publicLoad.current?.abort();
+      setPrompt(saved.prompt);
+      setMotionPrompt(saved.motionPrompt);
+      setStyleId(saved.styleId ? findStyle(saved.styleId)?.id ?? null : null);
+      setDevice(saved.device);
+      setRatio(saved.ratio);
+      setDuration(saved.duration);
+      setDeviceMode("manual");
+      setSourceMode("text");
+      setRefImage(null);
+      setSourceCreationId(null);
+      setRefError(null);
+    };
+    window.addEventListener(VIDEO_CREATION_RESTORE_EVENT, restore);
+    return () => window.removeEventListener(VIDEO_CREATION_RESTORE_EVENT, restore);
+  }, []);
 
   // Automatic device fit. The recommendation is limited to ratios the current
   // provider actually exposes, and it stops applying as soon as the visitor

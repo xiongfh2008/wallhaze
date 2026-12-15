@@ -1542,6 +1542,8 @@
     "orderStillPending": "仍在处理中，请稍后刷新。"
   },
   "creations": {
+    "cloudRestoreFailed": "无法恢复此作品，请返回我的创作后重试。",
+    "cloudRestoreNote": "已恢复保存的文字和可用参数。如需参考素材，请重新选择。原自定义尺寸或素材模式可能无法恢复。",
     "eyebrow": "我的作品",
     "title": "我的作品",
     "subtitle": "你在 Studio 创作的作品——登录后显示账户云端作品，以及保存在本设备的记录。",

@@ -36,6 +36,7 @@ export interface CreateSimilarHandoff {
 
 export interface StudioRestoreRequest {
   resumeCredits?: true;
+  resumeCreation?: true;
   prompt: string | null;
   /** Already resolved through the style catalogue — null means "no style". */
   styleId: StyleId | null;

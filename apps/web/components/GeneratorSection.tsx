@@ -710,13 +710,14 @@ export default function GeneratorSection({
     const onRestore = (event: Event) => {
       const request = (event as CustomEvent<StudioRestoreRequest>).detail;
       if (!request) return;
-      if (request.resumeCredits) {
+      if (request.resumeCredits || request.resumeCreation) {
         setPrompt(request.prompt ?? "");
         setStyleId(request.styleId);
         setCreateSimilar(null);
         setRefImage(null);
         setPresetId(null);
         setCustomSize(null);
+        if (request.resumeCreation) setAutoSelection(null);
       }
       // Structured "Create similar" handoff: the internal template is
       // parked in dedicated state — the editable prompt stays empty (the
