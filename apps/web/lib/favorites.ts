@@ -21,7 +21,7 @@ import {
  *   crash the site.
  */
 
-export type FavoriteSource = "gallery" | "generated";
+export type FavoriteSource = "gallery" | "live-gallery" | "generated";
 
 /** One saved wallpaper, newest first when listed. */
 export interface FavoriteEntry {
@@ -86,7 +86,7 @@ export type FavoriteToggleResult =
 const STORAGE_KEY = "wallhaze:favorites:v1";
 const MAX_FAVORITES = 100;
 
-const SOURCES: readonly FavoriteSource[] = ["gallery", "generated"];
+const SOURCES: readonly FavoriteSource[] = ["gallery", "live-gallery", "generated"];
 const DEVICES: readonly HistoryDevice[] = ["phone", "tablet", "desktop"];
 
 const STYLE_IDS: ReadonlySet<string> = new Set(
@@ -99,8 +99,8 @@ export function favoriteKeyOf(
   sourceId: string | null,
   imageUrl: string
 ): string {
-  return source === "gallery" && sourceId
-    ? `gallery:${sourceId}`
+  return (source === "gallery" || source === "live-gallery") && sourceId
+    ? `${source}:${sourceId}`
     : `generated:${imageUrl}`;
 }
 
@@ -255,10 +255,18 @@ const EMPTY_FAVORITES: FavoriteEntry[] = [];
 let favoritesCache: FavoriteEntry[] | null = null;
 const favoritesListeners = new Set<() => void>();
 
+function syncFavorites(event: StorageEvent) {
+  if (event.key === STORAGE_KEY || event.key === null) notifyFavoritesChanged();
+}
 export function subscribeFavorites(callback: () => void): () => void {
+  if (!favoritesListeners.size && typeof window !== "undefined") {
+    favoritesCache = null;
+    window.addEventListener("storage", syncFavorites);
+  }
   favoritesListeners.add(callback);
   return () => {
     favoritesListeners.delete(callback);
+    if (!favoritesListeners.size && typeof window !== "undefined") window.removeEventListener("storage", syncFavorites);
   };
 }
 

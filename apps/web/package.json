@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit",
+    "wallpapers:import": "node scripts/media/import-wallpaper-batch.mjs",
+    "wallpapers:import:test": "node --test scripts/media/import-wallpaper-batch.test.mjs scripts/media/export-promotion.test.mjs",
     "rights:check": "node scripts/media/check-rights.mjs",
     "rights:build": "node scripts/media/build-rights-registry.mjs",
     "community:import": "node scripts/community/import-submission.mjs",
@@ -22,7 +24,14 @@
     "community:manifest": "node scripts/community/build-gallery-manifest.mjs",
     "moderation:scan-gallery": "node scripts/community/scan-gallery-manifest.mjs",
     "audit:waffo": "node scripts/waffo-audit.mjs",
-    "seo:audit": "node scripts/seo-audit.mjs"
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "wallpapers:preflight": "node scripts/media/preflight-wallpaper-batch.mjs",
+    "wallpapers:similarity": "node scripts/media/prepare-wallpaper-release.mjs scan",
+    "wallpapers:prepare": "node scripts/media/prepare-wallpaper-release.mjs prepare",
+    "wallpapers:integrate": "node scripts/media/integrate-wallpaper-batch.mjs",
+    "wallpapers:loops": "node scripts/media/measure-live-loops.mjs",
+    "wallpapers:campaign": "node scripts/media/promotion-campaign.mjs",
+    "wallpapers:promote": "node scripts/media/export-promotion.mjs"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.2.0",

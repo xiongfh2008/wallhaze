@@ -20,13 +20,23 @@ interface FooterLink {
 export default function Footer() {
   const t = useTranslations("footer");
   const tCommon = useTranslations("common");
+  const tools = useTranslations("wallpaperTools");
+  const live = useTranslations("liveGallery");
+  const detail = useTranslations("detail");
 
   const COLUMNS: Array<{ title: string; links: FooterLink[] }> = [
     {
       title: t("product"),
       links: [
         { label: t("exploreGallery"), href: "/wallpapers" },
+        { label: live("title"), href: "/live-wallpapers" },
+        { label: tools("hubTitle"), href: "/wallpaper-tools" },
         { label: t("resizer"), href: "/wallpaper-resizer" },
+        { label: tools("sizeTitle"), href: "/wallpaper-size" },
+        { label: detail("setupGuide"), href: "/wallpaper-guide" },
+        { label: live("guideTitle"), href: "/live-wallpaper-guide" },
+        { label: tools("gradientTitle"), href: "/gradient-wallpaper-generator" },
+        { label: tools("solidTitle"), href: "/solid-color-wallpaper-generator" },
         { label: t("aiStudio"), href: "/studio" },
         { label: t("pricing"), href: "/pricing" },
         { label: t("submitWallpaper"), href: submissionMailto() },
@@ -41,6 +51,7 @@ export default function Footer() {
         { label: t("about"), href: "/about" },
         { label: t("contact"), href: "/contact" },
         { label: t("help"), href: "/help" },
+        { label: t("community"), href: "/community" },
       ],
     },
     {

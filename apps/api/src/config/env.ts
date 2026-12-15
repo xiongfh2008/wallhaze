@@ -33,6 +33,15 @@ export const envSchema = z.object({
    * never opens purchasing or generation on its own. The API routes enforce
    * these server-side (final interception); the web app only renders state.
    */
+  /** Opt-in welcome pilot for new verified Google signups only. All four settings plus cost caps are required. */
+  WELCOME_CREDITS_ENABLED: z.string().optional(),
+  /** Private read-only dashboard, enabled only with an explicit immutable user-ID allowlist. */
+  OPS_DASHBOARD_ENABLED: z.string().optional(),
+  OPS_DASHBOARD_USER_IDS: z.string().optional(),
+  WELCOME_CREDITS_AMOUNT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
+  WELCOME_CREDITS_DAILY_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
+  WELCOME_CREDITS_TOTAL_LIMIT: z.coerce.number().int().nonnegative().max(2147483647).optional(),
+  WELCOME_CREDITS_VALID_DAYS: z.coerce.number().int().nonnegative().max(90).optional(),
   /** "1" allows users to START new credit purchases. */
   PURCHASES_PUBLIC_ENABLED: z.string().optional(),
   /** "1" allows users to START new generation jobs (AI Studio). */

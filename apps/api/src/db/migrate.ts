@@ -17,6 +17,8 @@ const MIGRATIONS: ReadonlyArray<{ version: number; file: string }> = [
   { version: 7, file: '007_cleanup_claim.sql' },
   { version: 8, file: '008_moderation_logs.sql' },
   { version: 9, file: '009_waffo_manual_review.sql' },
+  { version: 10, file: '010_welcome_credits.sql' },
+  { version: 11, file: '011_welcome_credit_balances.sql' },
 ];
 
 const siblingUrl = (file: string) => new URL(`../../migrations/${file}`, import.meta.url);
@@ -50,6 +52,6 @@ export async function rollbackEmptyDatabase(db: Database): Promise<void> {
   await db.transaction(async tx => {
     await tx.query('LOCK TABLE users IN ACCESS EXCLUSIVE MODE');
     if ((await tx.query('SELECT id FROM users LIMIT 1')).rows.length) throw new Error('rollback refused: populated database');
-    await tx.query('DROP TABLE media_cleanup_runs,credit_ledger,credit_reservations,image_assets,generation_attempts,generation_budgets,generation_control,generation_jobs,payment_webhook_events,payment_orders,payment_products,credit_packages,credit_wallets,account_deletion_requests,auth_sessions,auth_attempts,auth_accounts,users,schema_migrations; DROP FUNCTION reject_ledger_mutation()');
+    await tx.query('DROP TABLE welcome_credit_grants,welcome_credit_control,media_cleanup_runs,credit_ledger,credit_reservations,image_assets,generation_attempts,generation_budgets,generation_control,generation_jobs,payment_webhook_events,payment_orders,payment_products,credit_packages,credit_wallets,account_deletion_requests,auth_sessions,auth_attempts,auth_accounts,users,schema_migrations; DROP FUNCTION reject_ledger_mutation()');
   });
 }

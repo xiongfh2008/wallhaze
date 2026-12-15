@@ -14,14 +14,15 @@ import {
   absoluteLocaleUrl,
   languageAlternates,
   OG_LOCALE,
-  SITE_URL,
+  PUBLIC_ROBOTS,
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { thumbnailUrl } from "@/lib/images";
 import SharePage from "@/components/SharePage";
+import SaveGalleryWallpaper from "@/components/SaveGalleryWallpaper";
 import WallpaperDownloadButton from "@/components/WallpaperDownloadButton";
-import { CREATE_SIMILAR_VARIANTS } from "@/lib/wallpapers";
+import { CREATE_SIMILAR_VARIANTS, GENERIC_REFERENCE_VARIANT, publicGalleryReference } from "@/lib/wallpapers";
 import { buildCreateSimilarHref } from "@/lib/studio/restore";
 import { ASPECT_RATIOS } from "@/lib/sizes";
 import { WallpaperLinkCard } from "@/components/FeaturedWallpapers";
@@ -29,6 +30,9 @@ import WallpaperImage from "@/components/WallpaperImage";
 import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
 import { formatAspectRatio } from "@/lib/media";
+import WallpaperSizeLinks from "@/components/WallpaperSizeLinks";
+import DeviceCreationLinks from "@/components/DeviceCreationLinks";
+import { publicImageFacts, wallpaperImageMetadata } from "@/lib/image-seo";
 import { wallpaperSeo } from "@/lib/wallpaper-seo";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { MEDIA_RIGHTS } from "@/lib/media-rights";
@@ -68,8 +72,8 @@ export async function generateMetadata({
 
   // English source strings are the fallback policy for per-wallpaper copy;
   // translations exist for every preset today and are used when present.
-  const tWallpapers = await getTranslations("galleryWallpapers");
-  const tMeta = await getTranslations("meta");
+  const tWallpapers = await getTranslations({locale,namespace:"galleryWallpapers"});
+  const tMeta = await getTranslations({locale,namespace:"meta"});
   const titleKey = `${wallpaper.id}.title`;
   const altKey = `${wallpaper.id}.alt`;
   const descKey = `${wallpaper.id}.description`;
@@ -90,22 +94,23 @@ export async function generateMetadata({
   // the six non-English locales.
   const seoTitle = pending
     ? `${title} — Wallpaper · License Review`
-    : editorial?.title ?? `${title} — ${tMeta("detailTitleSuffix")}`;
+    : editorial?.title ?? (tWallpapers.has(`${wallpaper.id}.seoTitle`) ? tWallpapers(`${wallpaper.id}.seoTitle`) : `${title} — ${tMeta("detailTitleSuffix")}`);
   // Meta description carries the file's real, verifiable specs (pixel
   // dimensions + download status) — never fabricated numbers.
   const metaDescription = pending
     ? description
-    : editorial?.description ?? `${description} · ${wallpaper.width}×${wallpaper.height}px · ${tMeta("detailDownloadSuffix")}`;
+    : editorial?.description ?? (tWallpapers.has(`${wallpaper.id}.seoDescription`) ? tWallpapers(`${wallpaper.id}.seoDescription`) : `${description} · ${wallpaper.width}×${wallpaper.height}px${wallpaper.canOfferDownload ? " · "+tMeta("detailDownloadSuffix") : ""}`);
 
   const path = `/wallpapers/${wallpaper.id}`;
-  const image = wallpaper.image;
+  const image = pending ? null : wallpaper.image;
 
   return {
-    title: seoTitle,
+    // Intake can provide a complete title. Only unbranded titles need the layout suffix.
+    title: seoTitle.endsWith(" | WallHaze") ? { absolute: seoTitle } : seoTitle,
     description: metaDescription,
     // Pending artwork must not be indexed or exposed through social cards
     // while its display rights are unresolved.
-    ...(pending ? { robots: { index: false, follow: false } } : {}),
+    robots: pending ? { index: false, follow: false } : PUBLIC_ROBOTS,
     alternates: {
       canonical: absoluteLocaleUrl(locale, path),
       languages: languageAlternates(path),
@@ -144,6 +149,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
   const tStyles = await getTranslations("styleLabels");
   const tGroups = await getTranslations("groupLabels");
   const t = await getTranslations("detail");
+  const tLive = await getTranslations("liveGallery");
   const tMeta = await getTranslations("meta");
 
   const titleKey = `${wallpaper.id}.title`;
@@ -174,23 +180,12 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
         ? t("licenseVerified")
         : t("licenseBadge");
 
-  // JSON-LD ImageObject is emitted only for a cleared, publicly displayable
-  // image. Pending pages must not leak a contentUrl to crawlers.
-  //
-  // Recommended-field policy (Search Console ImageObject recommendations),
-  // derived ONLY from the rights evidence shown on this page:
-  //  - creditText: the real author / attribution the license box displays;
-  //  - license: a real license URL (CC0 deed) or the site terms section that
-  //    defines the license grant — never a bare license NAME (schema.org
-  //    license expects a document URL);
-  //  - copyrightNotice: only where the rights record supports it — CC0 works
-  //    state the real author's public-domain dedication (never "© WallHaze"),
-  //    originals state the project's own copyright backed by the registry's
-  //    self-authored evidence;
-  //  - acquireLicensePage: the Terms "Wallpaper Downloads and Permitted Use"
-  //    section — a real, existing page describing how use rights are granted
-  //    (free personal use / CC0 terms); never a fabricated purchase flow.
-  const termsLicenseUrl = `${SITE_URL}/terms#downloads`;
+  const imageFacts = publicImageFacts(wallpaper);
+  const tDevices = await getTranslations("devices");
+  const termsHref = "/terms#downloads";
+  const devicesLabel = wallpaper.nativeDevices.map(device => tDevices(device)).join(" / ");
+  const descKey = wallpaper.id+".description";
+  const editorialDescription = editorial?.description ?? (tWallpapers.has(descKey) ? tWallpapers(descKey) : description);
 
   // "Create similar" Studio handoff: style continuation with the wallpaper
   // as the REFERENCE image. The handoff is STRUCTURED — wallpaper slug,
@@ -211,7 +206,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
     }
     return best;
   };
-  const variants = CREATE_SIMILAR_VARIANTS[wallpaper.id];
+  const variants = CREATE_SIMILAR_VARIANTS[wallpaper.id] ?? (publicGalleryReference(wallpaper.id) ? [GENERIC_REFERENCE_VARIANT] : undefined);
   const buildVariantHref = (variantId: string) =>
     wallpaper.image
       ? buildCreateSimilarHref({
@@ -226,75 +221,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
         })
       : null;
   const faithfulHref = variants ? buildVariantHref(variants[0].id) : null;
-  /**
-   * copyrightNotice for original artwork, driven by the asset-rights registry:
-   *  - human-authored (aiGenerated=false) → a real © WallHaze notice;
-   *  - AI-generated → NO © claim (WallHaze does not assert copyright over
-   *    model output) — an honest attribution + the license document instead;
-   *  - no/unknown record → the notice is omitted entirely (conservative:
-   *    never fill a rights statement without evidence).
-   */
-  const originalCopyrightNotice = (
-    imagePath: string | null
-  ): { copyrightNotice?: string } => {
-    const record = MEDIA_RIGHTS.find((asset) => asset.path === imagePath);
-    if (!record || record.aiGenerated === "unknown") return {};
-    if (record.aiGenerated === true) {
-      return {
-        copyrightNotice:
-          "Original AI-generated artwork by WallHaze — no copyright claim asserted; licensed per the WallHaze Terms",
-      };
-    }
-    return {
-      copyrightNotice:
-        "© WallHaze — self-authored artwork, licensed per the WallHaze Terms",
-    };
-  };
-  const isCc0Source =
-    wallpaper.source?.licenseUrl?.includes("creativecommons.org") ||
-    wallpaper.source?.license.toUpperCase().includes("CC0");
-  const jsonLd = wallpaper.image
-    ? {
-        "@context": "https://schema.org",
-        "@type": "ImageObject",
-        name: title,
-        description,
-        contentUrl: wallpaper.image.startsWith("http")
-          ? wallpaper.image
-          : `${SITE_URL}${wallpaper.image}`,
-        url: absoluteLocaleUrl(locale, `/wallpapers/${wallpaper.id}`),
-        width: { "@type": "QuantitativeValue", value: wallpaper.width, unitCode: "E37" },
-        height: { "@type": "QuantitativeValue", value: wallpaper.height, unitCode: "E37" },
-        acquireLicensePage: termsLicenseUrl,
-        ...(wallpaper.source
-          ? {
-              creditText: wallpaper.source.author,
-              // Google's image-license metadata recommends `creator`; the
-              // registry's audited author IS the real creator — authorship
-              // attribution, never a copyright claim.
-              creator: { "@type": "Person", name: wallpaper.source.author },
-              license: wallpaper.source.licenseUrl ?? termsLicenseUrl,
-              ...(isCc0Source
-                ? {
-                    // Real author evidence from the audited source record —
-                    // the dedication statement, never a WallHaze © claim.
-                    copyrightNotice: `${wallpaper.source.author} dedicated this work to the public domain under ${wallpaper.source.license}`,
-                  }
-                : {}),
-            }
-          : wallpaper.license === "self-authored"
-            ? {
-                // Original WallHaze artwork: the license grant lives in the
-                // site terms (Downloads and Permitted Use section) — a real,
-                // verifiable document URL, never a fabricated license.
-                creator: { "@type": "Organization", name: "WallHaze" },
-                creditText: "WallHaze",
-                ...originalCopyrightNotice(wallpaper.image),
-                license: termsLicenseUrl,
-              }
-            : {}),
-      }
-    : null;
+  const jsonLd=wallpaperImageMetadata(wallpaper,locale,{name:title,description:editorialDescription});
 
   // Real hierarchy only: Home → Wallpapers → this artwork.
   const breadcrumbLd = {
@@ -409,11 +336,13 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                 <p className="text-xs leading-relaxed text-zinc-400">
                   {t("downloadOriginalNote", { width: wallpaper.width, height: wallpaper.height })}
                 </p>
+                {wallpaper.image.startsWith("/images/") && <WallpaperSizeLinks artwork={wallpaper.id} initialDevice={wallpaper.nativeDevices[0] ?? "phone"} />}
                 <div className="flex flex-wrap items-center gap-3">
                   <Link href={`/wallpaper-resizer?art=${wallpaper.id}`} prefetch={false}
                     className="inline-flex min-h-10 items-center rounded-full border border-violet-400/30 bg-violet-400/5 px-4 text-sm text-violet-200 hover:border-violet-300">
                     {t("resize")}
                   </Link>
+                  <SaveGalleryWallpaper key={"save-"+wallpaper.id} id={wallpaper.id} />
                   <SharePage key={wallpaper.id} title={title} surface="detail" wallpaperId={wallpaper.id}
                     url={absoluteLocaleUrl(locale, `/wallpapers/${wallpaper.id}`)} />
                 </div>
@@ -471,8 +400,16 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
             </dl>
 
             <p className="mt-6 leading-relaxed text-zinc-400">
-              {description}
+              {editorialDescription}
             </p>
+
+            {imageFacts && <section aria-labelledby="file-facts-title" className="mt-6 rounded-2xl border border-white/10 p-4">
+              <h2 id="file-facts-title" className="font-semibold">{t("fileFacts")}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">{t("fileSummary",{title,width:wallpaper.width,height:wallpaper.height,format:imageFacts.format,devices:devicesLabel})}</p>
+              {imageFacts.record.bytes && <p className="mt-2 text-sm text-zinc-400">{t("fileSize",{size:(imageFacts.record.bytes/1024).toLocaleString(locale,{maximumFractionDigits:1})})}</p>}
+              {imageFacts.downloadable ? <p className="mt-2 text-sm text-zinc-300">{t("freePersonal")} <Link href={termsHref} className="text-violet-300 underline">{tCollections("termsLink")}</Link></p> : <p className="mt-2 text-sm text-zinc-400">{t("displayOnly")}</p>}
+              {imageFacts.downloadable && <p className="mt-2 text-sm"><Link href="/wallpaper-size" className="text-violet-300 underline">{tCollections("sizeGuideLink")}</Link>{" · "}<Link href="/wallpaper-guide" className="text-violet-300 underline">{t("setupGuide")}</Link></p>}
+            </section>}
 
             {/* Licensing: honest per-wallpaper status, never auto-approved. */}
             <div
@@ -561,6 +498,8 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
                 </Link>
               )}
             </div>
+            {wallpaper.canOfferDownload && wallpaper.image && <DeviceCreationLinks artwork={wallpaper.id} />}
+            {publicGalleryReference(wallpaper.id) && <Link href={`/studio?media=video&art=${wallpaper.id}`} prefetch={false} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-violet-400/30 px-4 text-sm text-violet-200 hover:bg-white/10">{tLive("animate")}</Link>}
             {wallpaper.canOfferDownload && variants && variants.length > 1 && wallpaper.image ? (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">
@@ -630,7 +569,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
         <script
           type="application/ld+json"
           // Static JSON derived from validated static data — no user input.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ldNodes) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ldNodes).replace(/</g,"\\u003c") }}
         />
       ) : null}
     </div>

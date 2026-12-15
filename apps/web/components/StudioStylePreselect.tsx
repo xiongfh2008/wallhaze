@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { readCreditsDraft } from "@/lib/studio/credits-resume";
 import { STYLE_SELECT_EVENT } from "@/lib/styles";
 import {
   STUDIO_RESTORE_EVENT,
@@ -26,12 +27,17 @@ export default function StudioStylePreselect() {
   useEffect(() => {
     // Unknown/illegal ids degrade to null — the studio simply starts
     // unstyled, it never crashes on a hand-edited URL.
-    const requested = parseStudioRestore(searchParams);
-    if (!hasRestore(requested)) return;
+    const resume = searchParams.get("resume") === "credits";
+    if (resume && searchParams.get("media") === "video") return;
+    if (!resume && !hasRestore(parseStudioRestore(searchParams))) return;
     // The generator registers its listeners in its own mount effect; a
     // macrotask delay guarantees this dispatch happens after those
     // subscriptions exist, regardless of sibling effect order.
     const timer = window.setTimeout(() => {
+      let requested = parseStudioRestore(searchParams);
+      if (resume) {
+        try { const saved = readCreditsDraft(window.sessionStorage, true); if (!saved) return; requested = saved; } catch { return; }
+      }
       if (requested.styleId) {
         window.dispatchEvent(
           new CustomEvent(STYLE_SELECT_EVENT, { detail: requested.styleId })

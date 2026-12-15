@@ -1,4 +1,148 @@
 {
+  "downloads": {
+    "title": "下载历史",
+    "hint": "仅在此浏览器记录最近 {count} 次免费壁纸下载操作。「已开始下载」表示已交给浏览器处理，是否保存成功请查看下载列表。",
+    "empty": "还没有下载记录。",
+    "clear": "清空记录",
+    "confirm": "清空本浏览器的壁纸下载记录？已下载文件和收藏不受影响。",
+    "again": "重新下载",
+    "remove": "删除记录",
+    "busy": "正在处理…",
+    "started": "已开始下载",
+    "opened": "已在新标签页打开",
+    "failed": "下载失败",
+    "image": "静态壁纸",
+    "video": "动态壁纸",
+    "creations": "AI 图片与视频"
+  },
+  "liveGallery": {
+    "browseAll": "浏览全部 {count} 张动态壁纸",
+    "categories": "分类",
+    "fantasy": "奇幻与哥特",
+    "anime": "动漫与机甲",
+    "future": "科幻与赛博朋克",
+    "detailTitle": "{name}－免费动态壁纸",
+    "detailDescription": "预览并下载{name}，原创无声 {width} × {height} MP4 循环视频，适合电脑壁纸，下载无需积分。",
+    "related": "更多动态壁纸",
+    "guideTitle": "如何设置动态壁纸",
+    "guideIntro": "先下载 MP4，再使用兼容的系统功能或壁纸应用。WallHaze 不会自动在设备上安装壁纸。",
+    "windows": "下载 MP4，通过 Lively Wallpaper 等支持视频的壁纸应用打开，选择视频和目标显示器后应用。Windows 常规静态壁纸设置不能直接安装 MP4。",
+    "mac": "macOS 提供内置动态航拍壁纸，但普通壁纸选择器并不是通用 MP4 安装器。下载的视频需使用兼容的动态壁纸应用，并检查系统版本和权限。",
+    "android": "支持此功能的三星 Galaxy 机型可在相册选择下载的视频，通过壁纸选项设置锁屏。其他 Android 设备因厂商而异，请使用支持的系统功能或应用。横屏视频在手机上可能被裁剪。",
+    "ios": "在支持的 iOS 版本上，先通过兼容工具将 MP4 转成实况照片并保存到相册，再进入设置 > 墙纸，添加实况照片作为锁屏墙纸。普通 MP4 不是实况照片，动态效果取决于设备及系统支持。",
+    "source": "查看官方或项目指南",
+    "battery": "动态壁纸可能增加耗电和资源占用。应用支持时可在电池供电时暂停。当前免费素材为电脑横屏原版。",
+    "animate": "将此壁纸转为动态壁纸 · 需要积分",
+    "title": "免费动态壁纸",
+    "intro": "预览并下载适合电脑屏幕的原创无声 MP4 循环视频。下载无需注册或消耗 AI 积分。",
+    "staticLink": "浏览静态壁纸",
+    "setupTitle": "设置动态壁纸",
+    "create": "创作自己的动态壁纸 · 需要积分",
+    "note": "这些是已经生成的 AI 视频，不会发起新生成。请使用设备支持的壁纸应用或系统功能；MP4 文件本身不会自动设置壁纸。",
+    "haunted-manor": "幽灵庄园",
+    "sakura-night-anime": "樱花之夜",
+    "seoul-neon-rain": "首尔霓虹雨",
+    "mecha-awakening": "机甲觉醒",
+    "interstellar-frontier": "星际边境",
+    "dragon-realm": "巨龙领域"
+  },
+  "wallpaperDiscovery": {
+    "color": "色彩",
+    "scene": "场景 / 主体",
+    "mood": "氛围",
+    "blue": "蓝色",
+    "purple": "紫色",
+    "pink": "粉色",
+    "black": "黑色",
+    "yellow": "黄色",
+    "night": "夜景",
+    "rain": "雨景",
+    "forest": "森林",
+    "ocean": "海洋",
+    "animals": "动物",
+    "characters": "人物",
+    "vehicles": "车辆",
+    "cozy": "治愈",
+    "dreamy": "梦幻",
+    "playful": "俏皮",
+    "dark": "暗色",
+    "releases": "已记录的近期发布优先（按设备分组）",
+    "featured": "编辑精选优先（按设备分组）",
+    "tagNote": "编辑标签依据作品描述整理，未知颜色或氛围不作猜测。",
+    "dateNote": "部分图片缺少可靠的发布日期。",
+    "green": "绿色",
+    "red": "红色",
+    "orange": "橙色",
+    "white": "白色",
+    "city": "城市",
+    "space": "太空",
+    "mountains": "山脉",
+    "water": "水域",
+    "sky": "天空",
+    "flowers": "花卉",
+    "architecture": "建筑",
+    "abstract": "抽象",
+    "desert": "沙漠"
+  },
+  "wallpaperTools": {
+    "palettes": "配色预设",
+    "sunset": "日落",
+    "ocean": "海洋",
+    "pastel": "柔和粉彩",
+    "forest": "森林",
+    "dark": "深色",
+    "hexError": "请输入有效的六位 HEX 色值，例如 #AABBCC。",
+    "modelHeading": "部分设备型号",
+    "modelNote": "厂商公布的竖屏显示像素尺寸，可用作壁纸裁剪起点；系统缩放、裁剪与布局可能改变可见区域。规格核对日期：2026 年 12 月 14 日。",
+    "source": "厂商规格",
+    "setupTitle": "如何设置壁纸",
+    "setupIntro": "先从 WallHaze 保存图片或使用免费工具制作，再按设备操作；不同系统版本的菜单名称可能不同。",
+    "setupIos": "iPhone：打开设置中的墙纸，添加照片作为新墙纸，调整裁剪后选择锁屏与主屏幕的组合。",
+    "setupAndroid": "Pixel：长按主屏幕空白处，打开壁纸和样式，选择新图片及应用的屏幕。其他 Android 手机的菜单可能不同。",
+    "setupWindows": "Windows：打开设置中的个性化，选择图片作为背景；也可以右键点击已保存的图片并设为桌面背景。",
+    "setupMac": "Mac：在系统设置中打开墙纸，添加或选择已保存的照片，确认显示效果。",
+    "setupTip": "先确定屏幕分辨率，再预览裁剪，避免时钟和图标遮挡重要主体。放大小尺寸原图不会增加真实细节。",
+    "hubTitle": "免费壁纸工具",
+    "hubIntro": "调整尺寸、预览、查询屏幕尺寸或制作色彩背景。四项工具均在浏览器运行，无需 AI 积分。",
+    "resizerTitle": "壁纸调整与预览",
+    "resizerIntro": "裁剪图片以适应屏幕，保存前预览模拟锁屏效果。",
+    "studioTitle": "想创作专属壁纸？",
+    "studioIntro": "前往 AI 工作室创作自己的风格。AI 生成消耗积分，免费工具仍可免费使用。",
+    "studioAction": "探索 AI 工作室",
+    "deviceSizeTitle": "调整为其他设备尺寸",
+    "customSize": "自定义尺寸",
+    "openTool": "打开工具",
+    "gradientTitle": "渐变壁纸生成器",
+    "gradientIntro": "免费在浏览器制作渐变壁纸，自选两种颜色、方向和输出尺寸。",
+    "solidTitle": "纯色壁纸生成器",
+    "solidIntro": "创建适用于手机和电脑的纯色背景，自选尺寸并免费下载 PNG。",
+    "colorGuide": "选择颜色和画布尺寸，预览后下载 PNG，再通过设备设置设为壁纸。",
+    "firstColor": "颜色",
+    "secondColor": "第二种颜色",
+    "angle": "方向角度",
+    "width": "宽度",
+    "height": "高度",
+    "limits": "每边使用 64–4096 像素整数，总像素不超过 1200 万。",
+    "preview": "壁纸预览",
+    "download": "下载 PNG",
+    "loading": "处理中…",
+    "started": "下载已开始。",
+    "exportError": "无法导出图片，请选择更小的尺寸。",
+    "clock": "预览锁屏时钟",
+    "sizeTitle": "壁纸尺寸查询与指南",
+    "sizeIntro": "查询手机、平板和电脑常用壁纸尺寸，估算当前屏幕分辨率，将图片裁剪为合适尺寸。",
+    "estimateNote": "浏览器只能估算屏幕分辨率；系统缩放、屏幕方向和设备设置可能影响结果。",
+    "estimate": "估算我的屏幕尺寸",
+    "presetHeading": "常用壁纸尺寸",
+    "presetNote": "以下为常见画布尺寸，并非所有型号的保证适配尺寸，请核对设备显示设置。",
+    "device": "设备",
+    "resolution": "分辨率（像素）",
+    "resize": "调整尺寸并预览",
+    "guideHeading": "如何制作适合屏幕的壁纸",
+    "sizeGuide": "选择屏幕像素宽高，导出前预览裁剪。不同宽高比可能裁掉边缘，放大可能使细节变软。",
+    "privacyNote": "工具在浏览器本地运行，无需上传图片、注册、积分或 AI 生成。",
+    "error": "无法估算屏幕尺寸。"
+  },
   "meta": {
     "homeTitle": "免费精选壁纸，适用于手机和电脑 | WallHaze",
     "homeDescription": "探索动漫、梦核与科幻壁纸，预览在手机、平板或电脑上的效果，免费下载原图。",
@@ -43,6 +187,8 @@
     "detailTitleSuffix": "免费壁纸"
   },
   "nav": {
+    "liveWallpapers": "动态壁纸",
+    "tools": "工具",
     "mainAria": "主导航",
     "mobileAria": "移动端导航",
     "studio": "AI 工作室",
@@ -216,6 +362,12 @@
     "resize": "调整尺寸与预览"
   },
   "detail": {
+    "fileFacts": "原图信息",
+    "fileSummary": "{title} 为 {width} × {height} 像素的 {format} 壁纸，原生适配类型：{devices}。",
+    "fileSize": "原图文件大小：{size} KiB。",
+    "freePersonal": "允许的个人用途可免费下载原图，无需注册。",
+    "displayOnly": "仅供浏览，不提供原图下载。",
+    "setupGuide": "壁纸设置教程",
     "backToGallery": "返回画廊",
     "download": "下载",
     "downloading": "下载中…",
@@ -327,7 +479,7 @@
     "openImage": "打开原图",
     "download": "下载",
     "downloading": "下载中…",
-    "downloadSaved": "壁纸已保存到下载。",
+    "downloadSaved": "已开始下载",
     "restoreConfirm": "复用这些设置？当前提示词将被替换。",
     "clearHistoryConfirm": "清空全部生成历史？此操作无法撤销。",
     "restoreTitle": "复用这些设置",
@@ -1198,9 +1350,165 @@
       "title": "向阳的一步",
       "alt": "棕色短发少女穿白色T恤、蓝色长裙和运动鞋，背彩色斜挎包，笑着向前迈步，背景是温暖的手绘纸张。",
       "description": "少女迎面踏出轻快的一步，蓝裙摆和短发随动作扬起，简洁纸张底色衬托细致墨线与明快色点。"
+    },
+    "alpine-lake-sunrise-h759cb58638": {
+      "title": "雪山湖畔的晨光",
+      "alt": "晨光照亮雪山，松林与薄雾环绕碧绿湖面，近处点缀野花。",
+      "description": "一幅 AI 创作的高山湖泊风景，金色晨光洒向雪峰，松林、薄雾与碧绿湖水营造宁静氛围。接近 9:16 的竖屏构图在上方保留天空空间，适合手机锁屏。原图 941 × 1672 像素。",
+      "seoTitle": "雪山湖泊日出自然风景手机壁纸 | WallHaze",
+      "seoDescription": "欣赏晨光中的雪山、松林和宁静湖面，自然风景竖屏手机壁纸，原图 941 × 1672 像素。"
+    },
+    "amber-coupe-salt-flats-h477bd60d0f": {
+      "title": "盐滩上的琥珀色跑车",
+      "alt": "橙色概念跑车停在龟裂的盐滩上，深色玻璃车顶旁拖着长影，车后留有弧形轮迹。",
+      "description": "俯视视角让橙色车身和弯曲的轮迹连成一道斜线。冷灰色地面衬出清晰轮廓，上部留白适合锁屏时钟。",
+      "seoTitle": "极简汽车手机壁纸，俯瞰盐滩上的橙色跑车 | WallHaze",
+      "seoDescription": "低角度阳光照亮橙色概念跑车，深色车顶与盐滩纹理形成对比。适合喜欢俯拍构图和暖色车漆的手机用户。"
+    },
+    "amber-ridge-caravan-h46b8f3d8e0": {
+      "title": "琥珀色沙脊上的驼队",
+      "alt": "三只骆驼沿橙色沙脊排成一列，长长的影子斜落在带有风纹的沙面上。",
+      "description": "足迹沿着沙脊向远处延伸。驼队身后，一道被晨光勾亮的弧线将沙丘分成明暗两面。",
+      "seoTitle": "金色沙丘与驼队手机壁纸，暖橙沙漠晨光 | WallHaze",
+      "seoDescription": "免费下载沙漠风景竖屏 PNG。三只骆驼走过金色沙脊，橙色光带与深紫色阴影交织成一幅虚构的沙海景象。"
+    },
+    "christmas-velvet-bow-h20142c57de": {
+      "title": "酒红丝绒结与金铃",
+      "alt": "深红底色上，一枚小金铃垂在丝绒蝴蝶结下，结边插着绿枝和三颗红果。",
+      "description": "侧光勾出丝绒的绒毛和褶皱。结扣落在中线下方，上半屏留着大片安静的酒红色。",
+      "seoTitle": "红色圣诞蝴蝶结手机壁纸，丝绒与金铃 | WallHaze",
+      "seoDescription": "免费下载酒红色圣诞竖屏 PNG 壁纸。松枝、红果和小铃铛集中在下方，适合搭配浅色锁屏时间。"
+    },
+    "cloud-whale-wildflower-field-h2ff926ec7d": {
+      "title": "草坡上空的云鲸",
+      "alt": "一团鲸鱼形状的白云漂在蓝天里，下方的雏菊草坡上摆着一张红色长椅。",
+      "description": "长椅小得像一个刻度，让云鲸显得格外庞大。鲸首和尾鳍接近两侧边缘，窄屏建议按宽度显示整张图。",
+      "seoTitle": "梦核云鲸手机壁纸，蓝天草坡与红色长椅 | WallHaze",
+      "seoDescription": "免费下载鲸鱼云竖屏 PNG 壁纸。蓝天、绿草和白色雏菊之间，空长椅正对着一头由积云组成的鲸鱼。"
+    },
+    "crimson-coupe-coastal-pass-ha2d16f8d95": {
+      "title": "雾海悬崖边的深红双门跑车",
+      "alt": "深红色双门跑车侧身停在海崖上，远处是层层雾气和拍打礁石的白浪。",
+      "description": "银色轮毂衬着深红车身，远处的海岬逐渐隐入薄雾。跑车位于画面下半部，上方留出大片灰色天空。这是一幅 AI 生成的海岸场景。",
+      "seoTitle": "深红跑车手机壁纸，海边悬崖与薄雾 | WallHaze",
+      "seoDescription": "免费下载深红色双门跑车竖屏 PNG 壁纸。冷灰天空、墨绿海面和浪花衬出车身侧面的线条，适合用作手机锁屏。"
+    },
+    "emerald-fastback-light-hf504e03c1e": {
+      "title": "斜光下的祖母绿溜背车",
+      "alt": "一辆深绿色复古双门车斜背向镜头，车尾镀铬饰条和辐条轮圈映着金色斜光。",
+      "description": "一束暖光扫过水泥墙，车身曲线倒映在深色地面上。车头和车尾都靠近画面边缘，窄屏适合完整显示。",
+      "seoTitle": "复古绿色跑车手机壁纸，暗色车库与金色斜光 | WallHaze",
+      "seoDescription": "免费下载祖母绿溜背车竖屏 PNG 壁纸。细长尾灯、辐条轮圈和深色背景，适合偏爱经典车造型的用户。"
+    },
+    "fox-christmas-snow-globe-hef5714072e": {
+      "title": "水晶球里的小睡狐",
+      "alt": "木座水晶球里，一只橘红色小狐狸蜷在挂灯的雪松下睡觉。",
+      "description": "玻璃球内的雪粒映着细碎金光，球外的桌上放着一枚松果。上方是虚化的深绿色背景，白色时钟很醒目。",
+      "seoTitle": "圣诞水晶球手机壁纸，雪松下熟睡的小狐狸 | WallHaze",
+      "seoDescription": "下载免费的竖屏 PNG 壁纸。暖黄树灯、透明玻璃和蜷成一团的小狐狸，适合喜欢温暖冬日小景的你。"
+    },
+    "ginger-cat-koi-garden-hb5cdeeae5d": {
+      "title": "橘猫看锦鲤",
+      "alt": "橘色虎斑猫坐在洒满阳光的木台阶上，望着碧绿池水中的两条红白锦鲤。",
+      "description": "枫叶的影子落在猫背和木板上，池边开着蓝色绣球花。画面上方是一片幽蓝的水面，适合摆放锁屏时钟。",
+      "seoTitle": "橘猫与锦鲤动漫手机壁纸 | WallHaze",
+      "seoDescription": "免费下载橘猫看锦鲤的竖屏 PNG 壁纸。阳光洒在木台阶上，波纹在两条锦鲤身边散开，适合喜欢治愈系庭院插画的你。"
+    },
+    "glacier-blue-rally-h1741db6505": {
+      "title": "飞雪中的冰蓝拉力车",
+      "alt": "冰蓝色拉力车在雪地转弯，琥珀色前灯和两枚圆形辅助灯照亮飞雪。",
+      "description": "车尾扬起的雪雾越过尾翼，后方是覆霜的针叶林。窄屏建议完整显示，保留车头和两侧车身。",
+      "seoTitle": "雪地拉力赛车手机壁纸，冰蓝车身与琥珀车灯 | WallHaze",
+      "seoDescription": "免费下载雪地赛车竖屏 PNG 壁纸。林间弯道、飞散的雪粉和暖色车灯，定格拉力车过弯的一瞬。"
+    },
+    "greenhouse-flower-keeper-h8779edbf90": {
+      "title": "温室里的小园丁",
+      "alt": "头顶长着嫩芽的小机器人提着黄色水壶，在玻璃温室里给粉色花朵浇水。",
+      "description": "向日葵探向石板小径，阳光穿过弧形玻璃顶，在小园丁脚边留下斑驳叶影。上方能看到一片清透的蓝天。",
+      "seoTitle": "动漫花房手机壁纸，给花浇水的小机器人 | WallHaze",
+      "seoDescription": "免费下载阳光温室竖屏 PNG 插画。嫩芽机器人、黄色水壶、向日葵与粉色花丛，为手机锁屏添一抹明亮的春色。"
+    },
+    "jellyfish-midnight-corridor-h0eae9db78c": {
+      "title": "午夜走廊的发光水母",
+      "alt": "一只粉色水母悬在紫色走廊的半空中，地面的浅水映出触须和细碎光纹。",
+      "description": "两侧空门渐渐消失在蓝雾里。水母伞体的柔光照亮了墙面，深色天花板给锁屏时间留出空间。",
+      "seoTitle": "梦核水母手机壁纸，紫色走廊与粉色倒影 | WallHaze",
+      "seoDescription": "免费下载阈限空间风格竖屏 PNG。粉色水母漂浮在空走廊里，触须垂向泛着涟漪的水面，适合深色锁屏。"
+    },
+    "lantern-lane-christmas-tree-h8b4f7feae8": {
+      "title": "雪村广场的圣诞树",
+      "alt": "雪地里，一盏路灯照着木雪橇，木屋之间的圣诞树顶亮着金星。",
+      "description": "脚印绕过雪橇，通往挂满金灯的松树。树顶上方是深蓝色的暮空，适合放浅色锁屏时钟。",
+      "seoTitle": "雪村圣诞树手机壁纸，蓝调夜色与暖黄灯光 | WallHaze",
+      "seoDescription": "免费下载雪夜圣诞树竖屏 PNG 壁纸。积雪的小广场、老路灯和木屋窗光组成一幅冬日小镇夜景。"
+    },
+    "maple-bridge-traveler-hbe5d37e05c": {
+      "title": "枫桥上的纸伞",
+      "alt": "一位穿青色长外套的旅人撑着纸伞走过红桥，桥下是碧绿溪水和岩石。",
+      "description": "几片红枫从伞边飘过，远山隐进淡金色的秋雾里。画面上方留白较多，适合深色锁屏时钟。",
+      "seoTitle": "秋日动漫手机壁纸，红枫桥与撑伞的旅人 | WallHaze",
+      "seoDescription": "免费下载秋季动漫风竖屏 PNG。红桥横跨碧溪，纸伞和枫叶映在浅金色的山雾中，带有水彩纸的细腻质感。"
+    },
+    "misty-forest-waterfall-hd06d016d71": {
+      "title": "雾林初光",
+      "alt": "阳光穿过林雾，白色瀑布沿深色岩壁分层落入碧绿水潭。",
+      "description": "瀑布沿画面右侧蜿蜒而下，左边透进来的晨光照亮蕨叶和青苔。上方林梢渐渐隐入薄雾。",
+      "seoTitle": "雾林瀑布手机壁纸，晨光下的翡翠绿水潭 | WallHaze",
+      "seoDescription": "层层林雾、深色岩壁和一线白瀑构成清凉的绿色系竖屏风景，适合喜欢森林与流水的自然壁纸爱好者。"
+    },
+    "paper-snowman-cardinal-h8e6543b57a": {
+      "title": "剪纸雪人与红雀",
+      "alt": "戴红毛线帽、围红围巾的雪人伸出树枝手臂，一只红雀停在枝头。",
+      "description": "层叠的纸雕雪坡围住雪人，左侧小屋露出一扇暖黄的窗。奶油色天空适合深色时钟。",
+      "seoTitle": "圣诞雪人手机壁纸，纸雕雪景与红雀 | WallHaze",
+      "seoDescription": "免费下载剪纸风圣诞竖屏 PNG。雪人、红雀和层层松树带着纸张纹理，奶白底色让红围巾更加醒目。"
+    },
+    "pastel-stairs-cloud-h7123439929": {
+      "title": "云端站台",
+      "alt": "粉色阶梯从青绿的草坡通向一朵白云，天空湛蓝。",
+      "description": "台阶尽头没有房子，只有低低悬着的一朵云。草坪上的三角形长影让这处不合常理的梦境有了真实的光感。",
+      "seoTitle": "梦核手机壁纸，草地上通往白云的粉色阶梯 | WallHaze",
+      "seoDescription": "明亮草坡上，一段淡粉色台阶消失在云底。竖屏画面上半部保留大片蓝天，适合摆放锁屏时钟。"
+    },
+    "sakura-neon-rain-sports-car-hd2e775d370": {
+      "title": "樱花霓虹雨夜跑车",
+      "alt": "雨夜街道上的深色跑车，周围是樱花、灯笼与远处的塔楼。",
+      "description": "深色跑车停在樱花与灯笼点缀的雨夜街道上，湿润路面映出霓虹光彩。这是一幅 AI 创作的近 9:16 手机壁纸，原图 941 × 1672 像素。",
+      "seoTitle": "樱花霓虹雨夜跑车手机壁纸 | WallHaze",
+      "seoDescription": "欣赏樱花、霓虹倒影与深色跑车构成的电影感手机壁纸，原图 941 × 1672 像素。"
+    },
+    "sea-train-sunset-hc61a365094": {
+      "title": "落日海岸线",
+      "alt": "青绿色列车沿海湾转弯，晚霞映亮车窗，小径旁开着橙色花朵。",
+      "description": "夕阳在海面铺出一条金色光带，列车从山坡下驶过。天空留在画面上方，锁屏时钟不容易挡住车身。",
+      "seoTitle": "海边列车与夏日晚霞动漫手机壁纸 | WallHaze",
+      "seoDescription": "青绿色列车驶过海岸弯道，橙色花丛与粉色积云相映。竖屏构图适合喜欢海景与铁路的动漫爱好者。"
+    },
+    "sea-turtle-light-shafts-hf719045b83": {
+      "title": "穿过海面光束的海龟",
+      "alt": "一只橄榄金色背甲的海龟向左游过，阳光从右上方的海面洒下，远处隐约可见珊瑚礁。",
+      "description": "波光落在龟甲的纹路上，水色从浅青渐变为深蓝。海龟两侧的鳍接近边缘，长屏建议完整显示。",
+      "seoTitle": "蓝色海洋海龟手机壁纸，水下光束与珊瑚礁 | WallHaze",
+      "seoDescription": "免费下载海龟竖屏 PNG 壁纸。这幅 AI 生成的海底画面中，金色背甲与层层蓝色海水形成鲜明对比。"
+    },
+    "shooting-star-observatory-heaca8cc45a": {
+      "title": "天文台上空的流星",
+      "alt": "红围巾随风飘动，一位女子站在长满银色野草的山脊上，仰望划过天文台上空的流星。",
+      "description": "蓝紫色星带斜穿夜空，山那头的天文台亮着一盏暖黄的灯。深蓝色天空占据画面上方，给锁屏时钟留出空间。",
+      "seoTitle": "动漫星空手机壁纸，山顶天文台与流星 | WallHaze",
+      "seoDescription": "免费下载这张动漫夜景竖屏 PNG 壁纸。红围巾、远处的圆顶天文台和流星点亮了深蓝色的群山之夜。"
+    },
+    "sunlit-arches-pool-h18a8f542b4": {
+      "title": "金黄拱廊下的泳池",
+      "alt": "橙色泳圈漂在清澈的蓝绿色池水上，金黄色拱廊尽头露出蓝天和一朵白云。",
+      "description": "水光沿着池边的瓷砖爬上墙面，空无一人的泳池像是通往云端。上半部留有大块暖黄色空间，适合搭配深色锁屏时钟。",
+      "seoTitle": "梦核泳池手机壁纸，金黄拱廊与橙色泳圈 | WallHaze",
+      "seoDescription": "免费下载这张梦核泳池竖屏 PNG 壁纸。蓝绿池水、橙色泳圈和拱门外的白云，营造出安静又有些陌生的夏日氛围。"
     }
   },
   "auth": {
+    "welcomeOfferTitle": "符合条件的新用户可获 {credits} 体验积分",
+    "welcomeOfferTerms": "仅限首次通过 Google 验证注册的新账号，以注册时剩余活动额度为准。发放后 {days} 天内有效，仅用于静态图片生成，无需购买。",
     "loginTitle": "登录 WallHaze",
     "loginSubtitle": "访问你的账户、Credits 与已保存的作品。",
     "signupTitle": "创建你的 WallHaze 账户",
@@ -1295,6 +1603,12 @@
     "googleLinkChecking": "正在检查 Google 绑定状态…"
   },
   "wallet": {
+    "paidAvailable": "付费／非赠送积分",
+    "welcomeAvailable": "免费体验积分",
+    "welcomeExpiry": "到期时间：{date} UTC",
+    "welcomeImageOnly": "仅用于静态图片生成，优先于付费积分使用。",
+    "resumeStudio": "返回继续创作",
+    "resumeStudioNote": "恢复本标签页两小时内保存的文字和受支持的设备设置。上传图片与自定义尺寸需重新选择。请核实积分余额并自行确认生成。",
     "eyebrow": "Credits",
     "title": "Credits 中心",
     "subtitle": "AI 壁纸生成共用同一个余额——在此购买 Credits，在工作室中使用。",
@@ -1336,6 +1650,10 @@
     "balanceValue": "{credits, number} 积分",
     "packageCredits": "{credits, number} 积分",
     "reason": {
+      "welcome": {
+        "granted": "发放体验积分",
+        "expired": "体验积分到期"
+      },
       "purchase": "购买积分",
       "generation": {
         "reserved": "生成预占",
@@ -1391,9 +1709,15 @@
     "orderId": "订单号",
     "orderPackage": "套餐",
     "orderCreated": "创建时间",
-    "orderStillPending": "仍在处理中，请稍后刷新。"
+    "orderChecking": "正在核对付款状态…",
+    "orderUnverified": "暂时无法核实付款结果。请先核对订单和扣款记录，避免重复支付。",
+    "orderPaid": "已确认付款，可在下方查看积分余额。",
+    "orderStopped": "请先核对订单和扣款记录，再决定是否重试。",
+    "orderStillPending": "付款仍在处理中，请稍后刷新订单，暂时不要重复支付。"
   },
   "creations": {
+    "cloudRestoreFailed": "无法恢复此作品，请返回我的创作后重试。",
+    "cloudRestoreNote": "已恢复保存的文字和可用参数。如需参考素材，请重新选择。原自定义尺寸或素材模式可能无法恢复。",
     "eyebrow": "我的作品",
     "title": "我的作品",
     "subtitle": "你在 Studio 创作的作品——登录后显示账户云端作品，以及保存在本设备的记录。",
@@ -1404,7 +1728,7 @@
     "localNotice": "保存在此浏览器本地（最多 20 条）。不备份、不同步——清除浏览器数据后会一并移除。",
     "cloudNotice": "登录后，云端作品属于你的账户。下方设备本地记录不会被自动上传。",
     "download": "下载",
-    "downloadSaved": "作品已保存到下载。",
+    "downloadSaved": "已开始下载",
     "againAction": "再次创作",
     "sizeLabel": "尺寸",
     "deleteAction": "删除",
@@ -1441,7 +1765,9 @@
     "retentionPolicy": "新生成的云端作品默认保存 30 天，请及时下载需要保留的作品。",
     "retentionDays": "{days, plural, =0 {今天到期} other {剩余 # 天}}",
     "retentionExpired": "已过期 — 云端文件已清理",
-    "retentionExpiredBody": "该作品已超过 30 天云端保存期，云端文件不再可用；已下载到本地的文件不受影响。"
+    "retentionExpiredBody": "该作品已超过 30 天云端保存期，云端文件不再可用；已下载到本地的文件不受影响。",
+    "cloudLoadMore": "加载更多创作",
+    "cloudLoadedCount": "已加载 {count} 件作品"
   },
   "about": {
     "eyebrow": "关于",
@@ -1549,7 +1875,7 @@
       "你的控制权：你可以随时在 Google 账户权限设置中撤销 WallHaze 的访问权限，并在 WallHaze 账户设置中解除 Google 绑定。撤销授权本身不会删除你的 WallHaze 账户——见第 7 节。"
     ],
     "cookiesTitle": "4. Cookie 与身份验证",
-    "cookiesBody": "仅当你在页脚同意后，我们才会在当前浏览器中保存该选择并启用 Microsoft Clarity。它可能通过分析 Cookie 和会话回放帮助我们了解访问页面、来源渠道、点击及下载尝试。我们会将广告存储设为拒绝。你可以随时在页脚撤回同意。 登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。",
+    "cookiesBody": "仅当你在页脚同意后，我们才会在当前浏览器中保存该选择并启用 Microsoft Clarity。它可能通过分析 Cookie 和会话回放帮助我们了解访问页面、来源渠道、点击及下载尝试。我们会将广告存储设为拒绝。你可以随时在页脚撤回同意。 登录后，API 会设置一个仅限 HTTP 访问（HTTP-only）、同站发送并在 HTTPS 下标记为 Secure 的会话 Cookie；它最多让你保持登录 30 天，或直到你退出登录，并且会话令牌绝不存储在浏览器本地存储中。Google 登录流程还会额外设置一个短时（约 10 分钟）的 HTTP-only State Cookie，仅限于 OAuth 路径，用于保护重定向过程。与 Cookie 无关的是，浏览器本地存储会保存设备本地数据：收藏、生成历史和你在工作室的尺寸偏好。 免费壁纸的下载记录仅保存在本浏览器，可在「我的创作」中清空。",
     "useTitle": "5. 我们如何使用信息",
     "useBody": "我们处理上述数据的目的是：",
     "useItems": [
@@ -2015,6 +2341,52 @@
     "recommendationReset": "推荐设置已恢复。"
   },
   "collections": {
+    "space": {
+      "title": "宇宙星空壁纸",
+      "metaTitle": "免费宇宙星空壁纸，手机星云与电脑银河背景",
+      "intro": "手机锁屏可以试试漂浮的宇航员或紫色星云中的空间站。横屏桌面适合铺开黑洞的光环，或一整片蓝绿色星云。",
+      "metaDescription": "按设备挑选宇宙壁纸，从竖屏星空到横屏行星和银河。查看每张原图的像素尺寸，再免费下载。"
+    },
+    "relatedCollections": "探索相关壁纸合集",
+    "sharedWallpapers": "{count} 张共有壁纸",
+    "tablet": {
+      "title": "免费平板壁纸",
+      "metaTitle": "免费平板壁纸｜iPad 与安卓平板",
+      "intro": "浏览适合平板的免费原图，下载前查看实际像素尺寸并预览适配效果。",
+      "metaDescription": "浏览适合平板的免费原图，下载前查看实际像素尺寸并预览适配效果。"
+    },
+    "1920x1080": {
+      "title": "1920 × 1080 壁纸",
+      "metaTitle": "免费 1920 × 1080 全高清电脑壁纸",
+      "intro": "免费下载原生 1920 × 1080 横屏壁纸，本合集所有图片均为该实际像素尺寸。",
+      "metaDescription": "免费下载原生 1920 × 1080 横屏壁纸，本合集所有图片均为该实际像素尺寸。"
+    },
+    "sizeHelp": "需要其他屏幕尺寸？原图保持不变，可使用免费裁剪工具导出适配后的副本。",
+    "sizeGuideLink": "壁纸尺寸指南",
+    "nature": {
+      "title": "自然风景壁纸",
+      "metaTitle": "免费自然风景壁纸｜手机与电脑",
+      "intro": "探索森林、山峦、湖泊、海底世界和极光壁纸。查看原图尺寸，免费下载符合条件的原图，无需注册。",
+      "metaDescription": "探索森林、山峦、湖泊、海底世界和极光壁纸。查看原图尺寸，免费下载符合条件的原图，无需注册。"
+    },
+    "dark": {
+      "title": "暗黑风格壁纸",
+      "metaTitle": "免费暗黑风格壁纸｜手机与电脑",
+      "intro": "探索暗色山景、哥特城堡、暗黑奇幻和深色抽象艺术。按设备选择合适比例，免费下载原图。",
+      "metaDescription": "探索暗色山景、哥特城堡、暗黑奇幻和深色抽象艺术。按设备选择合适比例，免费下载原图。"
+    },
+    "phone": {
+      "title": "免费手机壁纸",
+      "metaTitle": "免费手机壁纸",
+      "intro": "浏览原生竖版手机壁纸，免注册免费下载符合授权的原图。",
+      "metaDescription": "浏览原生竖版手机壁纸，免注册免费下载符合授权的原图。"
+    },
+    "desktop": {
+      "title": "免费电脑壁纸",
+      "metaTitle": "免费电脑壁纸",
+      "intro": "浏览适合电脑的横版壁纸，查看原图分辨率并免费下载。",
+      "metaDescription": "浏览适合电脑的横版壁纸，查看原图分辨率并免费下载。"
+    },
     "browseLabel": "精选合集",
     "dreamcore": {
       "metaTitle": "梦核壁纸 · 手机、桌面",
@@ -2091,5 +2463,19 @@
     "preview": "壁纸裁剪预览",
     "guideTitle": "如何让壁纸适配屏幕",
     "guide": "选择屏幕分辨率，或手动输入宽度和高度。使用缩放和位置滑块，让画面主体避开时钟。时钟仅供竖屏预览，下载的 JPG 只包含裁剪后的图片，透明区域会显示为黑色。"
+  },
+  "savedWallpapers": {
+    "title": "我的收藏",
+    "local": "仅保存在当前浏览器，最多100项，不同步、不备份。",
+    "empty": "还没有收藏壁纸。",
+    "browse": "浏览壁纸",
+    "save": "收藏壁纸",
+    "remove": "取消收藏",
+    "view": "查看收藏",
+    "added": "已收藏到当前设备。",
+    "removed": "已取消收藏。",
+    "limit": "收藏已满，请先移除一项。",
+    "unavailable": "浏览器存储不可用，请重试。",
+    "withdrawn": "壁纸已不可用"
   }
 }

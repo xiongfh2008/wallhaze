@@ -899,5 +899,137 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantEntry> = {
       480
     ],
     "natural": 768
+  },
+  "/images/wallpapers/alpine-lake-sunrise-h759cb58638.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/amber-coupe-salt-flats-h477bd60d0f.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/amber-ridge-caravan-h46b8f3d8e0.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/christmas-velvet-bow-h20142c57de.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/cloud-whale-wildflower-field-h2ff926ec7d.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/crimson-coupe-coastal-pass-ha2d16f8d95.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/emerald-fastback-light-hf504e03c1e.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/fox-christmas-snow-globe-hef5714072e.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/ginger-cat-koi-garden-hb5cdeeae5d.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/glacier-blue-rally-h1741db6505.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/greenhouse-flower-keeper-h8779edbf90.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/jellyfish-midnight-corridor-h0eae9db78c.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/lantern-lane-christmas-tree-h8b4f7feae8.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/maple-bridge-traveler-hbe5d37e05c.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/misty-forest-waterfall-hd06d016d71.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/paper-snowman-cardinal-h8e6543b57a.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/pastel-stairs-cloud-h7123439929.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/sakura-neon-rain-sports-car-hd2e775d370.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/sea-train-sunset-hc61a365094.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/sea-turtle-light-shafts-hf719045b83.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/shooting-star-observatory-heaca8cc45a.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
+  },
+  "/images/wallpapers/sunlit-arches-pool-h18a8f542b4.png": {
+    "widths": [
+      640
+    ],
+    "natural": 941
   }
 };

@@ -38,6 +38,9 @@ interface WalletRow {
   balance: number | string;
   reserved: number | string;
   debt: number | string;
+  welcome_balance: number | string;
+  welcome_reserved: number | string;
+  welcome_expired: boolean | null;
 }
 
 interface LedgerRow {
@@ -52,6 +55,7 @@ interface ReservationRow {
   user_id: string;
   amount: number | string;
   status: string;
+  welcome_amount: number | string;
 }
 
 const num = (value: number | string): number => Number(value);
@@ -64,7 +68,7 @@ async function lockWallet(tx: Sql, userId: string): Promise<WalletRow> {
   );
   const rows = (
     await tx.query<WalletRow>(
-      "SELECT balance,reserved,debt FROM credit_wallets WHERE user_id=$1 FOR UPDATE",
+      "SELECT balance,reserved,debt,welcome_balance,welcome_reserved,welcome_expires_at<=now() AS welcome_expired FROM credit_wallets WHERE user_id=$1 FOR UPDATE",
       [userId]
     )
   ).rows;
@@ -77,7 +81,7 @@ async function lockReservation(
 ): Promise<ReservationRow> {
   const rows = (
     await tx.query<ReservationRow>(
-      "SELECT job_id,user_id,amount,status FROM credit_reservations WHERE job_id=$1 FOR UPDATE",
+      "SELECT job_id,user_id,amount,status,welcome_amount FROM credit_reservations WHERE job_id=$1 FOR UPDATE",
       [jobId]
     )
   ).rows;
@@ -121,6 +125,37 @@ async function appendLedger(
       deltas.debt ?? 0,
     ]
   );
+}
+
+/** Expire only unheld promotional credits. A job reserved before expiry
+ * can settle normally; an expired released hold is removed, not reissued.
+ * Caller holds the wallet row lock, and all changes share the transaction.
+ */
+async function expireWelcome(tx: Sql, userId: string, wallet: WalletRow): Promise<WalletRow> {
+  const amount = wallet.welcome_expired ? num(wallet.welcome_balance)-num(wallet.welcome_reserved) : 0;
+  if (amount <= 0) return wallet;
+  await appendLedger(tx,userId,"welcome:expire:"+randomUUID(),"welcome.expired",amount,{balance:-amount});
+  await tx.query("UPDATE credit_wallets SET balance=balance-$1,welcome_balance=welcome_balance-$1,updated_at=now() WHERE user_id=$2",[amount,userId]);
+  return {...wallet,balance:num(wallet.balance)-amount,welcome_balance:num(wallet.welcome_balance)-amount};
+}
+
+/** Operational expiry uses the same locked, audited mutation as settlement. */
+export async function expireWelcomeForUser(tx:Sql,userId:string):Promise<number> {
+  const wallet=await lockWallet(tx,userId);
+  const before=num(wallet.welcome_balance);
+  const after=await expireWelcome(tx,userId,wallet);
+  return before-num(after.welcome_balance);
+}
+
+/** One promotional lot per new account; only this entry point creates it. */
+export async function creditWelcome(tx: Sql,userId: string,amount: number,validDays: number): Promise<void> {
+  assertPositiveAmount(amount);
+  if (!Number.isInteger(validDays) || validDays<1 || validDays>90) throw new AppError("VALIDATION_ERROR","Invalid welcome credit validity");
+  const wallet=await lockWallet(tx,userId);
+  if (num(wallet.balance)!==0 || num(wallet.debt)!==0 || num(wallet.reserved)!==0 || wallet.welcome_expired!==null)
+    throw new AppError("CONFLICT","Welcome credits require a new empty wallet");
+  await credit(tx,userId,amount,"welcome:v1","welcome.granted");
+  await tx.query("UPDATE credit_wallets SET welcome_balance=$1,welcome_expires_at=now()+($2::int * interval '1 day') WHERE user_id=$3",[amount,validDays,userId]);
 }
 
 function assertPositiveAmount(amount: number): void {
@@ -202,18 +237,18 @@ export async function reserve(
   assertPositiveAmount(amount);
   const existing = (
     await tx.query<ReservationRow>(
-      "SELECT job_id,user_id,amount,status FROM credit_reservations WHERE job_id=$1",
+      "SELECT job_id,user_id,amount,status,welcome_amount FROM credit_reservations WHERE job_id=$1",
       [jobId]
     )
   ).rows[0];
   if (existing) {
-    if (existing.status === "held" && num(existing.amount) === amount) return;
+    if (existing.user_id === userId && existing.status === "held" && num(existing.amount) === amount) return;
     throw new AppError(
       "CONFLICT",
       `idempotency conflict: reservation for job ${jobId} is ${existing.status}`
     );
   }
-  const wallet = await lockWallet(tx, userId);
+  const wallet = await expireWelcome(tx,userId,await lockWallet(tx,userId));
   const user = (
     await tx.query<{ status: string }>("SELECT status FROM users WHERE id=$1", [
       userId,
@@ -226,12 +261,16 @@ export async function reserve(
       "Spending is frozen while credit debt is outstanding"
     );
   }
-  if (num(wallet.balance) - num(wallet.reserved) < amount) {
-    throw new AppError("CONFLICT", "Insufficient credits");
-  }
+  const job=(await tx.query<{media_type:string;user_id:string}>("SELECT media_type,user_id FROM generation_jobs WHERE id=$1",[jobId])).rows[0];
+  if (!job || job.user_id!==userId) throw new AppError("NOT_FOUND","Generation job not found");
+  const freeAvailable=num(wallet.welcome_balance)-num(wallet.welcome_reserved);
+  const paidAvailable=num(wallet.balance)-num(wallet.reserved)-freeAvailable;
+  // The media type is read from the persisted job, not a client hint.
+  const welcomeAmount=job.media_type==="image" ? Math.min(freeAvailable,amount) : 0;
+  if (paidAvailable < amount-welcomeAmount) throw new AppError("CONFLICT","Insufficient credits");
   await tx.query(
-    "INSERT INTO credit_reservations(job_id,user_id,amount) VALUES($1,$2,$3)",
-    [jobId, userId, amount]
+    "INSERT INTO credit_reservations(job_id,user_id,amount,welcome_amount) VALUES($1,$2,$3,$4)",
+    [jobId,userId,amount,welcomeAmount]
   );
   await appendLedger(
     tx,
@@ -242,8 +281,8 @@ export async function reserve(
     { reserved: amount }
   );
   await tx.query(
-    "UPDATE credit_wallets SET reserved=reserved+$1,updated_at=now() WHERE user_id=$2",
-    [amount, userId]
+    "UPDATE credit_wallets SET reserved=reserved+$1,welcome_reserved=welcome_reserved+$3,updated_at=now() WHERE user_id=$2",
+    [amount,userId,welcomeAmount]
   );
 }
 
@@ -262,7 +301,7 @@ export async function capture(
   }
   if (reservation.status !== "held") return;
   const amount = num(reservation.amount);
-  await lockWallet(tx, userId);
+  await expireWelcome(tx,userId,await lockWallet(tx,userId));
   await appendLedger(
     tx,
     userId,
@@ -272,8 +311,8 @@ export async function capture(
     { balance: -amount, reserved: -amount }
   );
   await tx.query(
-    "UPDATE credit_wallets SET balance=balance-$1,reserved=reserved-$1,updated_at=now() WHERE user_id=$2",
-    [amount, userId]
+    "UPDATE credit_wallets SET balance=balance-$1,reserved=reserved-$1,welcome_balance=welcome_balance-$3,welcome_reserved=welcome_reserved-$3,updated_at=now() WHERE user_id=$2",
+    [amount,userId,num(reservation.welcome_amount)]
   );
   await tx.query(
     "UPDATE credit_reservations SET status='captured',updated_at=now() WHERE job_id=$1",
@@ -308,13 +347,14 @@ export async function release(
     { reserved: -amount }
   );
   await tx.query(
-    "UPDATE credit_wallets SET reserved=reserved-$1,updated_at=now() WHERE user_id=$2",
-    [amount, userId]
+    "UPDATE credit_wallets SET reserved=reserved-$1,welcome_reserved=welcome_reserved-$3,updated_at=now() WHERE user_id=$2",
+    [amount,userId,num(reservation.welcome_amount)]
   );
   await tx.query(
     "UPDATE credit_reservations SET status='released',updated_at=now() WHERE job_id=$1",
     [jobId]
   );
+  await expireWelcome(tx,userId,await lockWallet(tx,userId));
 }
 
 /**
@@ -340,7 +380,9 @@ export async function refund(
       `idempotency key already applied with amount ${num(prior.amount)}`
     );
   }
-  const available = num(wallet.balance) - num(wallet.reserved);
+  // Payment reversals may reclaim only paid, unheld credits, never promotional funds.
+  const current=await expireWelcome(tx,userId,wallet);
+  const available = num(current.balance)-num(current.reserved)-(num(current.welcome_balance)-num(current.welcome_reserved));
   const taken = Math.max(0, Math.min(available, amount));
   const shortfall = amount - taken;
   await appendLedger(tx, userId, idempotencyKey, reason, amount, {

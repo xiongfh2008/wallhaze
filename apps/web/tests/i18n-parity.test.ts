@@ -34,6 +34,11 @@ function readMessages(locale: string): Record<string, unknown> {
 /** Route registry — single source of truth for this test. */
 const PUBLIC_CONTENT_ROUTES = [
   "/wallpaper-resizer",
+  "/wallpaper-tools",
+  "/wallpaper-size",
+  "/gradient-wallpaper-generator",
+  "/solid-color-wallpaper-generator",
+  "/wallpaper-guide",
   "/about",
   "/faq",
   "/help",
@@ -115,7 +120,8 @@ describe("sitemap", () => {
     const wallpapers = paths.filter(
       (p) => p.startsWith("/wallpapers/") && !p.startsWith("/wallpapers/collections/")
     );
-    expect(wallpapers).toHaveLength(94); // + 3 paper-sunshine wallpapers (2026-11-15 owner release)
+    const { PUBLIC_WALLPAPERS } = await import("../lib/wallpapers");
+    expect(new Set(wallpapers)).toEqual(new Set(PUBLIC_WALLPAPERS.map(w => `/wallpapers/${w.id}`))); // + 3 paper-sunshine wallpapers (2026-11-15 owner release)
     // Curated collections: exactly the slugs defined in lib/collections.ts.
     const { WALLPAPER_COLLECTIONS } = await import("../lib/collections");
     const collectionPaths = paths.filter((p) => p.startsWith("/wallpapers/collections/"));
@@ -129,34 +135,24 @@ describe("sitemap", () => {
     }
   });
 
-  it("attaches exactly one absolute image node to every cleared wallpaper URL, and to nothing else", async () => {
+  it("attaches exactly one absolute image node to every cleared static or live detail URL and nothing else", async () => {
     const { default: buildSitemap } = await import("../app/sitemap");
     const { PUBLIC_WALLPAPERS } = await import("../lib/wallpapers");
-    const entries = buildSitemap();
-
-    const withImages = entries.filter((e) => e.images?.length);
-    // One image node per locale variant of every cleared detail page (66 × 7).
-    expect(withImages).toHaveLength(PUBLIC_WALLPAPERS.length * 7);
-    expect(withImages.every((e) => e.images!.length === 1)).toBe(true);
-
-    const wallpaperUrls = new Set(
-      PUBLIC_WALLPAPERS.flatMap((w) => [
-        `https://wallhaze.com/wallpapers/${w.id}`,
-        ...["zh", "ja", "ko", "es", "fr", "de"].map(
-          (l) => `https://wallhaze.com/${l}/wallpapers/${w.id}`
-        ),
-      ])
-    );
-    for (const entry of withImages) {
-      expect(wallpaperUrls.has(entry.url), `${entry.url} must be a wallpaper detail URL`).toBe(true);
-      const [image] = entry.images!;
-      expect(image.startsWith("https://wallhaze.com/images/"), image).toBe(true);
-      const slug = entry.url.replace(/.*\/wallpapers\//, "");
-      const wallpaper = PUBLIC_WALLPAPERS.find((w) => w.id === slug);
-      expect(image, slug).toBe(`https://wallhaze.com${wallpaper!.image}`);
+    const { publicLiveWallpapers } = await import("../lib/public-live-wallpapers");
+    const expected = new Map<string,string>();
+    for (const locale of LOCALES) {
+      const prefix = locale === "en" ? "" : "/" + locale;
+      for (const w of PUBLIC_WALLPAPERS) expected.set("https://wallhaze.com" + prefix + "/wallpapers/" + w.id, "https://wallhaze.com" + w.image);
+      for (const w of publicLiveWallpapers()) expected.set("https://wallhaze.com" + prefix + "/live-wallpapers/" + w.id, "https://wallhaze.com" + w.poster);
     }
-    // Non-detail URLs (home, gallery, legal, studio…) carry no image nodes.
-    const nonWallpaper = entries.filter((e) => !e.url.includes("/wallpapers/"));
-    expect(nonWallpaper.every((e) => !e.images?.length)).toBe(true);
+    const entries = buildSitemap();
+    const withImages = entries.filter(e => e.images?.length);
+    expect(withImages).toHaveLength(expected.size);
+    expect(new Set(withImages.map(e => e.url)).size).toBe(expected.size);
+    for (const entry of withImages) {
+      expect(expected.has(entry.url), entry.url).toBe(true);
+      expect(entry.images).toEqual([expected.get(entry.url)]);
+    }
+    for (const entry of entries.filter(e => !expected.has(e.url))) expect(entry.images?.length ?? 0).toBe(0);
   });
 });

@@ -20,8 +20,8 @@ const PLAN = {
   wallpapers: {
     widths: [640, 960, 1280, 1920],
     quality: 80,
-    /** Wallpaper originals are download assets — derive from JPG/PNG only. */
-    sourcePattern: /\.(jpe?g|png)$/i,
+    /** Originals include approved WebP; the derivative-name guard excludes generated variants. */
+    sourcePattern: /\.(jpe?g|png|webp)$/i,
   },
   styles: {
     widths: [480],

@@ -22,7 +22,7 @@ describe("gallery analytics", () => {
     recordArrival("/wallpapers");
     recordArrival("/studio");
     expect(dataLayer).toEqual([{
-      event: "chatgpt_arrival", landing_page: "/wallpapers", surface: "gallery", language: "",
+      event: "chatgpt_arrival", landing_page: "/wallpapers", surface: "gallery", language: "", source: "chatgpt",
     }]);
   });
 
@@ -64,6 +64,18 @@ describe("outbound promotion measurement", () => {
     expect(JSON.stringify([dataLayer, clarity.mock.calls])).not.toContain("private");
   });
 
+  it("retains ChatGPT source for tool exports within the same document", async () => {
+    vi.resetModules();
+    const events = await import("@/lib/gallery-events");
+    const dataLayer: object[] = [];
+    vi.stubGlobal("dataLayer", dataLayer);
+    window.history.replaceState(null, "", "/gradient-wallpaper-generator?utm_source=chatgpt.com");
+    events.recordArrival("/gradient-wallpaper-generator");
+    window.history.replaceState(null, "", "/credits");
+    events.trackGalleryEvent("checkout_started", { surface: "credits" });
+    expect(dataLayer).toMatchObject([{ event: "chatgpt_arrival", source: "chatgpt", surface: "tools" }, { event: "checkout_started", source: "chatgpt" }]);
+  });
+
   it("does not match spoofed or unknown social sources", async () => {
     const { socialSource } = await import("@/lib/gallery-events");
     expect(socialSource("", "https://bsky.app/profile/name")).toBe("bluesky");
@@ -72,4 +84,35 @@ describe("outbound promotion measurement", () => {
     expect(socialSource("", "https://bsky.app.example.org/")).toBeNull();
     expect(socialSource("?utm_source=anything", "")).toBeNull();
   });
+});
+
+describe("video funnel event privacy", () => {
+  it("keeps the public ID and media type, not URLs or query content", async () => {
+    vi.resetModules();
+    const events=await import("@/lib/gallery-events");
+    const dataLayer: object[]=[];
+    vi.stubGlobal("dataLayer",dataLayer);
+    window.history.replaceState(null,"","/live-wallpapers/haunted-manor?utm_source=chatgpt.com&prompt=private-text");
+    events.recordArrival("/live-wallpapers/haunted-manor");
+    events.trackGalleryEvent("live_preview_play",{surface:"detail",wallpaper_id:"haunted-manor",media_type:"video"});
+    events.trackGalleryEvent("live_download_click",{surface:"detail",wallpaper_id:"haunted-manor",media_type:"video"});
+    events.trackGalleryEvent("topup_intent",{surface:"studio",media_type:"video"});
+    expect(dataLayer).toMatchObject([
+      {event:"chatgpt_arrival",surface:"detail",source:"chatgpt"},
+      {event:"live_preview_play",media_type:"video",wallpaper_id:"haunted-manor"},
+      {event:"live_download_click",media_type:"video"},
+      {event:"topup_intent",media_type:"video"},
+    ]);
+    expect(JSON.stringify(dataLayer)).not.toContain("private-text");
+  });
+});
+
+it("accepts controlled live campaigns and the matching public slug only", async () => {
+  vi.resetModules();
+  const events = await import("@/lib/gallery-events");
+  const dataLayer: object[] = [];
+  vi.stubGlobal("dataLayer", dataLayer);
+  window.history.replaceState(null,"","/live-wallpapers/haunted-manor?utm_source=bluesky&utm_campaign=live_wallpapers_w01&utm_content=haunted-manor");
+  events.recordArrival("/live-wallpapers/haunted-manor");
+  expect(dataLayer).toMatchObject([{event:"social_arrival",source:"bluesky",campaign:"live_wallpapers_w01",campaign_content:"haunted-manor"}]);
 });

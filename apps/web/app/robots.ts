@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://wallhaze.com/sitemap.xml",
+    sitemap: ["https://wallhaze.com/sitemap.xml", "https://wallhaze.com/video-sitemap.xml"],
   };
 }

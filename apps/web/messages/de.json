@@ -1,4 +1,148 @@
 {
+  "downloads": {
+    "title": "Downloadverlauf",
+    "hint": "Dieser Browser speichert die letzten {count} Downloadversuche für kostenlose Hintergrundbilder. Gestartet bedeutet, dass die Anfrage beim Browser angekommen ist. Den Abschluss siehst du in der Downloadliste.",
+    "empty": "Noch keine Downloads.",
+    "clear": "Verlauf löschen",
+    "confirm": "Den Verlauf für Hintergrundbilder in diesem Browser löschen? Dateien und Favoriten bleiben erhalten.",
+    "again": "Erneut herunterladen",
+    "remove": "Entfernen",
+    "busy": "Startet…",
+    "started": "Download gestartet",
+    "opened": "In neuem Tab geöffnet",
+    "failed": "Download fehlgeschlagen",
+    "image": "Bild",
+    "video": "Video",
+    "creations": "KI-Bilder und Videos"
+  },
+  "liveGallery": {
+    "browseAll": "Alle {count} Live-Wallpaper ansehen",
+    "categories": "Kategorien",
+    "fantasy": "Fantasy und Gothic",
+    "anime": "Anime und Mecha",
+    "future": "Science-Fiction und Cyberpunk",
+    "detailTitle": "{name} – Kostenloses Live-Wallpaper",
+    "detailDescription": "Vorschau und Download von {name}, einer originalen stummen MP4-Schleife in {width} × {height} für den Desktop. Der Download kostet keine Credits.",
+    "related": "Weitere Live-Wallpaper",
+    "guideTitle": "Live-Wallpaper einrichten",
+    "guideIntro": "Lade die MP4-Datei herunter und nutze eine kompatible Systemfunktion oder Wallpaper-App. WallHaze installiert keine Wallpaper auf deinem Gerät.",
+    "windows": "Lade die MP4-Datei herunter und öffne sie in einer kompatiblen App wie Lively Wallpaper. Wähle Video und Monitor aus und wende sie an. Die statische Windows-Hintergrundeinstellung installiert keine MP4-Dateien.",
+    "mac": "macOS bietet integrierte animierte Luftaufnahmen, aber die normale Wallpaper-Auswahl unterstützt nicht beliebige MP4-Dateien. Nutze eine kompatible App und prüfe Systemversion und Berechtigungen.",
+    "android": "Wähle auf unterstützten Samsung-Galaxy-Geräten das Video in der Galerie und die Sperrbildschirm-Wallpaper-Option. Andere Android-Geräte unterscheiden sich. Querformatvideos können auf Smartphones beschnitten werden.",
+    "ios": "Konvertiere auf unterstützten iOS-Versionen die MP4-Datei mit einem kompatiblen Verfahren in ein Live Photo und speichere es in Fotos. Füge es unter Einstellungen > Hintergrundbild dem Sperrbildschirm hinzu. Eine MP4-Datei ist kein Live Photo; Bewegung hängt von Gerät und System ab.",
+    "source": "Offizielle oder Projekt-Anleitung lesen",
+    "battery": "Animierte Wallpaper können mehr Akku und Rechenleistung benötigen. Pausiere sie im Akkubetrieb, wenn die App dies unterstützt. Die aktuellen kostenlosen Videos sind Desktop-Querformate.",
+    "animate": "Dieses Wallpaper animieren · Credits erforderlich",
+    "title": "Kostenlose Live-Wallpaper",
+    "intro": "Sieh dir originale stumme MP4-Schleifen für den Desktop an und lade sie herunter. Dafür brauchst du weder Konto noch KI-Credits.",
+    "staticLink": "Statische Wallpaper ansehen",
+    "setupTitle": "Live-Wallpaper einrichten",
+    "create": "Eigenes Live-Wallpaper erstellen · Credits erforderlich",
+    "note": "Diese KI-Videos wurden bereits erstellt; es wird nichts neu generiert. Nutze eine kompatible Wallpaper-App oder Systemfunktion. Die MP4-Datei richtet das Wallpaper nicht automatisch ein.",
+    "haunted-manor": "Spukvilla",
+    "sakura-night-anime": "Sakura-Nacht",
+    "seoul-neon-rain": "Neonregen in Seoul",
+    "mecha-awakening": "Mecha-Erwachen",
+    "interstellar-frontier": "Interstellare Grenze",
+    "dragon-realm": "Drachenreich"
+  },
+  "wallpaperDiscovery": {
+    "color": "Farbe",
+    "scene": "Szene / Motiv",
+    "mood": "Stimmung",
+    "blue": "Blau",
+    "purple": "Violett",
+    "pink": "Rosa",
+    "black": "Schwarz",
+    "yellow": "Gelb",
+    "night": "Nacht",
+    "rain": "Regen",
+    "forest": "Wald",
+    "ocean": "Meer",
+    "animals": "Tiere",
+    "characters": "Figuren",
+    "vehicles": "Fahrzeuge",
+    "cozy": "Gemütlich",
+    "dreamy": "Verträumt",
+    "playful": "Verspielt",
+    "dark": "Dunkel",
+    "releases": "Belegte Veröffentlichungen zuerst (je Gerät)",
+    "featured": "Redaktionelle Auswahl zuerst (je Gerät)",
+    "tagNote": "Tags basieren auf Bildbeschreibungen; unbekannte Farben oder Stimmungen werden nicht erfunden.",
+    "dateNote": "Das Veröffentlichungsdatum ist nicht für jedes Bild bekannt.",
+    "green": "Grün",
+    "red": "Rot",
+    "orange": "Orange",
+    "white": "Weiß",
+    "city": "Stadt",
+    "space": "Weltraum",
+    "mountains": "Berge",
+    "water": "Wasser",
+    "sky": "Himmel",
+    "flowers": "Blumen",
+    "architecture": "Architektur",
+    "abstract": "Abstrakt",
+    "desert": "Wüste"
+  },
+  "wallpaperTools": {
+    "palettes": "Farbvorlagen",
+    "sunset": "Sonnenuntergang",
+    "ocean": "Ozean",
+    "pastel": "Pastell",
+    "forest": "Wald",
+    "dark": "Dunkel",
+    "hexError": "Gib eine gültige sechsstellige HEX-Farbe ein, z. B. #AABBCC.",
+    "modelHeading": "Ausgewählte Gerätemodelle",
+    "modelNote": "Offizielle Displayauflösung im Hochformat als Ausgangspunkt für den Zuschnitt. Skalierung, Zoom und Layout des Systems können den sichtbaren Bereich verändern. Geprüft am 14.12.2026.",
+    "source": "Herstellerangaben",
+    "setupTitle": "Hintergrundbild einstellen",
+    "setupIntro": "Speichere ein Bild von WallHaze oder erstelle es mit den kostenlosen Tools. Folge den Schritten für dein Gerät; Menünamen können je nach Version abweichen.",
+    "setupIos": "iPhone: Öffne Hintergrundbild in Einstellungen, füge ein Foto hinzu, passe den Ausschnitt an und wähle die Anordnung für Sperr- und Home-Bildschirm.",
+    "setupAndroid": "Pixel: Halte eine freie Stelle auf dem Startbildschirm gedrückt, öffne Hintergrund und Stil und wähle Bild und Zielbildschirm. Andere Android-Geräte können abweichen.",
+    "setupWindows": "Windows: Öffne Personalisierung in Einstellungen und wähle ein Hintergrundbild. Alternativ klicke mit der rechten Maustaste auf ein gespeichertes Bild, um es als Desktophintergrund festzulegen.",
+    "setupMac": "Mac: Öffne Hintergrundbild in den Systemeinstellungen, füge dein gespeichertes Foto hinzu oder wähle es aus und prüfe den Ausschnitt.",
+    "setupTip": "Nutze die Bildschirmauflösung als Ausgangspunkt, prüfe den Ausschnitt und halte wichtige Motive von Uhr und Symbolen frei. Vergrößern fügt keine echten Details hinzu.",
+    "hubTitle": "Kostenlose Hintergrundbild-Tools",
+    "hubIntro": "Größe ändern, Vorschau, Bildschirmgröße ermitteln oder Farbhintergrund erstellen. Alle vier Tools laufen im Browser ohne KI-Credits.",
+    "resizerTitle": "Hintergrundbild anpassen und ansehen",
+    "resizerIntro": "Schneide dein Bild passend zu und prüfe vor dem Speichern die simulierte Sperrbildschirm-Vorschau.",
+    "studioTitle": "Lust auf ein persönliches Hintergrundbild?",
+    "studioIntro": "Erstelle deinen Stil im KI-Studio. KI-Generierung kostet Credits; kostenlose Tools bleiben kostenlos.",
+    "studioAction": "KI-Studio entdecken",
+    "deviceSizeTitle": "Für ein anderes Gerät anpassen",
+    "customSize": "Benutzerdefinierte Größe",
+    "openTool": "Tool öffnen",
+    "gradientTitle": "Farbverlauf-Hintergrundbild erstellen",
+    "gradientIntro": "Erstelle kostenlos einen Farbverlauf im Browser. Wähle zwei Farben, Richtung und Ausgabegröße.",
+    "solidTitle": "Einfarbiges Hintergrundbild erstellen",
+    "solidIntro": "Erstelle einen einfarbigen Handy- oder PC-Hintergrund und lade das PNG gratis herunter.",
+    "colorGuide": "Wähle Farben und Bildgröße, prüfe die Vorschau und lade das PNG herunter. Lege es in den Geräteeinstellungen als Hintergrund fest.",
+    "firstColor": "Farbe",
+    "secondColor": "Zweite Farbe",
+    "angle": "Winkel",
+    "width": "Breite",
+    "height": "Höhe",
+    "limits": "Ganze Zahlen von 64 bis 4096 px pro Seite, insgesamt bis zu 12 Megapixel.",
+    "preview": "Hintergrundbild-Vorschau",
+    "download": "PNG herunterladen",
+    "loading": "Wird vorbereitet…",
+    "started": "Download gestartet.",
+    "exportError": "Export fehlgeschlagen. Wähle eine kleinere Größe.",
+    "clock": "Sperrbildschirm-Uhr anzeigen",
+    "sizeTitle": "Hintergrundbild-Größen und Auflösung",
+    "sizeIntro": "Finde gängige Größen für Handy, Tablet und PC, schätze deine Bildschirmauflösung und passe ein Bild an den Bildschirm an.",
+    "estimateNote": "Der Browser liefert einen Schätzwert. Skalierung, Ausrichtung und Geräteeinstellungen können ihn beeinflussen.",
+    "estimate": "Bildschirmgröße schätzen",
+    "presetHeading": "Gängige Hintergrundbild-Größen",
+    "presetNote": "Dies sind Beispielgrößen, keine Garantie für jedes Gerät. Prüfe die Anzeigeeinstellungen.",
+    "device": "Gerät",
+    "resolution": "Auflösung (px)",
+    "resize": "Größe anpassen und Vorschau",
+    "guideHeading": "Hintergrundbild an den Bildschirm anpassen",
+    "sizeGuide": "Gib Breite und Höhe in Pixeln ein und prüfe den Ausschnitt. Ein anderes Seitenverhältnis kann Ränder abschneiden; Vergrößerung kann Details unschärfer machen.",
+    "privacyNote": "Alles läuft im Browser, ohne Bild-Upload, Konto, Credits oder KI-Generierung.",
+    "error": "Die Bildschirmauflösung konnte nicht geschätzt werden."
+  },
   "meta": {
     "homeTitle": "Kostenlose Hintergrundbilder für Handy und Desktop | WallHaze",
     "homeDescription": "Entdecke Anime-, Dreamcore- und Sci-Fi-Motive. Prüfe die Vorschau für Handy, Tablet oder Desktop und lade das Original kostenlos herunter.",
@@ -43,6 +187,8 @@
     "detailTitleSuffix": "Gratis Wallpaper"
   },
   "nav": {
+    "liveWallpapers": "Live-Wallpaper",
+    "tools": "Tools",
     "mainAria": "Hauptnavigation",
     "mobileAria": "Mobil",
     "studio": "KI-Studio",
@@ -216,6 +362,12 @@
     "resize": "Größe und Vorschau"
   },
   "detail": {
+    "fileFacts": "Dateiinformationen",
+    "fileSummary": "{title} ist ein {format}-Wallpaper mit {width} × {height} Pixeln. Natives Format: {devices}.",
+    "fileSize": "Originaldateigröße: {size} KiB.",
+    "freePersonal": "Kostenloser Originaldownload für erlaubte private Nutzung, ohne Anmeldung.",
+    "displayOnly": "Nur zur Ansicht; kein Originaldownload verfügbar.",
+    "setupGuide": "Wallpaper-Einrichtungsratgeber",
     "backToGallery": "Zurück zur Galerie",
     "download": "Herunterladen",
     "downloading": "Wird heruntergeladen…",
@@ -327,7 +479,7 @@
     "openImage": "Bild öffnen",
     "download": "Herunterladen",
     "downloading": "Wird heruntergeladen…",
-    "downloadSaved": "Hintergrundbild in deinen Downloads gespeichert.",
+    "downloadSaved": "Download gestartet",
     "restoreConfirm": "Diese Einstellungen wiederverwenden? Dein aktueller Prompt wird ersetzt.",
     "clearHistoryConfirm": "Den gesamten Generierungsverlauf löschen? Das kann nicht rückgängig gemacht werden.",
     "restoreTitle": "Diese Einstellungen wiederverwenden",
@@ -1198,9 +1350,165 @@
       "title": "Ein Schritt ins Licht",
       "alt": "Ein fröhliches Mädchen mit kurzem braunem Haar macht einen Schritt nach vorn, mit weißem T-Shirt, blauem Rock, Turnschuhen und bunter Tasche.",
       "description": "Eine sonnige Ganzkörperzeichnung mit schwungvollen Tuschlinien, lockerem Haar und Farbspritzern auf cremefarbenem Papier."
+    },
+    "alpine-lake-sunrise-h759cb58638": {
+      "title": "Alpensee im Sonnenaufgang",
+      "alt": "Schneebedeckte Gipfel im Morgenlicht über einem türkisfarbenen See mit Nadelwald, Nebel und Wildblumen.",
+      "description": "Eine KI-erstellte Alpenlandschaft mit warmem Morgenlicht auf den Schneegipfeln, einem ruhigen See und Nebel zwischen Nadelbäumen. Das Hochformat nahe 9:16 lässt oben Platz für die Sperrbildschirmanzeige. Original: 941 × 1672 Pixel.",
+      "seoTitle": "Alpensee bei Sonnenaufgang – Natur Handy-Hintergrund | WallHaze",
+      "seoDescription": "Entdecke einen ruhigen See mit Schneegipfeln, Kiefern und goldenem Morgenlicht als Handy-Hintergrund. Original: 941 × 1672 Pixel."
+    },
+    "amber-coupe-salt-flats-h477bd60d0f": {
+      "title": "Bernsteinfarbenes Coupé auf der Salzebene",
+      "alt": "Ein orangefarbenes Coupé mit dunklem Glasdach wirft neben gebogenen Reifenspuren einen langen Schatten auf die rissige Salzfläche.",
+      "description": "Aus der Vogelperspektive bilden Wagen und Spuren eine Diagonale. Der warme Lack hebt sich vom blaugrauen Boden ab. Oben bleibt Platz für die Uhr.",
+      "seoTitle": "Minimalistisches Auto-Wallpaper mit orangem Coupé | WallHaze",
+      "seoDescription": "Ein orangefarbener Konzeptwagen im flachen Sonnenlicht. Die Draufsicht zeigt das dunkle Dach und die geschwungenen Spuren auf dem Salz."
+    },
+    "amber-ridge-caravan-h46b8f3d8e0": {
+      "title": "Drei Kamele auf einem goldenen Dünenkamm",
+      "alt": "Drei Kamele laufen hintereinander über eine orangefarbene Düne und werfen lange Schatten auf die feinen Sandrippen.",
+      "description": "Eine Spur aus Abdrücken folgt dem Kamm. Dahinter zieht sich der Rand einer höheren Düne als leuchtende Kurve durch den Schatten.",
+      "seoTitle": "Wüstenmotiv mit Kamelen und Dünen fürs Handy | WallHaze",
+      "seoDescription": "Lade das kostenlose PNG im Hochformat herunter. Drei Kamele ziehen durch eine erdachte Wüste aus goldenen Dünen und violetten Schatten."
+    },
+    "christmas-velvet-bow-h20142c57de": {
+      "title": "Rote Samtschleife mit Messingglöckchen",
+      "alt": "An einer Samtschleife vor weinrotem Grund hängen ein Glöckchen, ein grüner Zweig und drei rote Beeren.",
+      "description": "Seitliches Licht zeichnet die Falten im Samt nach. Der tiefe Sitz der Schleife lässt die obere Hälfte für eine helle Uhr frei.",
+      "seoTitle": "Rote Weihnachtsschleife als Handy-Hintergrund | WallHaze",
+      "seoDescription": "Lade das weinrote Weihnachtsmotiv kostenlos als PNG herunter. Eine Samtschleife mit Tannengrün und Glöckchen schmückt den unteren Bildteil."
+    },
+    "cloud-whale-wildflower-field-h2ff926ec7d": {
+      "title": "Ein Wolkenwal über der Sommerwiese",
+      "alt": "Eine weiße Wolke in Walform schwebt über einer roten Bank auf einem Hügel voller Gänseblümchen.",
+      "description": "Die winzige Bank lässt den Wal riesig wirken. Passe das Bild an die Bildschirmbreite an, damit Kopf und Schwanzflosse zu sehen sind.",
+      "seoTitle": "Dreamcore-Handywallpaper mit Wolkenwal und Wiese | WallHaze",
+      "seoDescription": "Über der grünen Wiese mit ihrer roten Bank schwebt ein Wal aus weißen Wolken. Hol dir die sommerliche Szene kostenlos als PNG im Hochformat."
+    },
+    "crimson-coupe-coastal-pass-ha2d16f8d95": {
+      "title": "Tiefrotes Coupé an der nebligen Steilküste",
+      "alt": "Ein rotes Sportcoupé steht seitlich zur Kamera über der Brandung, dahinter verschwinden die Klippen im Nebel.",
+      "description": "Silberne Felgen heben sich von der tiefroten Karosserie ab. Das Auto steht im unteren Teil der KI-generierten Küstenszene und lässt darüber viel grauen Himmel frei.",
+      "seoTitle": "Roter Sportwagen an der Küste als Handy-Hintergrund | WallHaze",
+      "seoDescription": "Hol dir das kostenlose PNG im Hochformat. Das rote Coupé hebt sich von dunklen Klippen und weißer Gischt ab. Oben bleibt Platz für die Uhr."
+    },
+    "emerald-fastback-light-hf504e03c1e": {
+      "title": "Smaragdgrünes Fließheck im Streiflicht",
+      "alt": "Ein dunkelgrünes Coupé steht schräg von hinten im Licht. Chromleisten und Speichenräder glänzen vor einer Betonwand.",
+      "description": "Der warme Lichtstreifen spiegelt sich auf dem dunklen Boden. Wähle auf schmalen Displays die volle Bildbreite, damit das ganze Auto sichtbar bleibt.",
+      "seoTitle": "Grünes Retro-Coupé als Handy-Hintergrundbild | WallHaze",
+      "seoDescription": "Hol dir das kostenlose Hochformat als PNG. Schmale rote Rückleuchten und Speichenräder setzen Akzente vor der dunklen Garagenwand."
+    },
+    "fox-christmas-snow-globe-hef5714072e": {
+      "title": "Schlafender Fuchs in der Schneekugel",
+      "alt": "In einer Glaskugel auf einem Holzsockel schläft ein rotbrauner Fuchs unter einer kleinen beleuchteten Tanne.",
+      "description": "Im Licht der Lichterkette glitzern die Schneeflocken. Neben dem Sockel liegt ein Zapfen. Darüber lässt das dunkle Grün Platz für die Uhr.",
+      "seoTitle": "Weihnachtliche Schneekugel mit Fuchs fürs Handy | WallHaze",
+      "seoDescription": "Ein Fuchs schläft unter dem Weihnachtsbaum in einer gläsernen Schneekugel. Hol dir das winterliche Hochformat kostenlos als PNG."
+    },
+    "ginger-cat-koi-garden-hb5cdeeae5d": {
+      "title": "Eine rote Katze am Koiteich",
+      "alt": "Eine rot getigerte Katze sitzt auf sonnigen Holzstufen und beobachtet zwei rot-weiße Kois im türkisfarbenen Teich.",
+      "description": "Ahornblätter werfen Schatten auf das gestreifte Fell. Oben bleibt über der dunkelblauen Wasserfläche Platz für die Uhr auf dem Sperrbildschirm.",
+      "seoTitle": "Anime-Handywallpaper mit roter Katze am Koiteich | WallHaze",
+      "seoDescription": "Lade das Hochformat als kostenloses PNG herunter. Zwischen blauen Hortensien und Ahornblättern beobachtet eine Katze zwei Kois im Gartenteich."
+    },
+    "glacier-blue-rally-h1741db6505": {
+      "title": "Eisblauer Rallyewagen im Schneegestöber",
+      "alt": "Ein hellblauer Rallyewagen wirbelt in der Kurve Schnee auf. Zwei runde Zusatzleuchten strahlen unter den gelben Scheinwerfern.",
+      "description": "Der Pulverschnee steigt bis über den Heckflügel. Auf schmalen Displays bleibt die Front bei der Einstellung „Einpassen“ vollständig zu sehen.",
+      "seoTitle": "Blauer Rallyewagen im Schnee als Handywallpaper | WallHaze",
+      "seoDescription": "Lade die Winterszene kostenlos als PNG im Hochformat herunter. Warme Scheinwerfer leuchten vor schneebedeckten Tannen in der Kurve."
+    },
+    "greenhouse-flower-keeper-h8779edbf90": {
+      "title": "Der kleine Gärtner im Gewächshaus",
+      "alt": "Ein kleiner Roboter mit einem Keimling auf dem Kopf gießt mit einer gelben Kanne rosa Blumen im Gewächshaus.",
+      "description": "Sonnenblumen neigen sich über den Steinweg. Durch das gewölbte Glasdach fällt Licht auf die Fliesen zu Füßen des kleinen Gärtners.",
+      "seoTitle": "Anime-Handywallpaper mit Gärtnerroboter und Blumen | WallHaze",
+      "seoDescription": "Ein kleiner Roboter gießt rosa Blüten zwischen Ranken und Sonnenblumen. Lade das helle Gewächshausmotiv kostenlos als Hochformat-PNG herunter."
+    },
+    "jellyfish-midnight-corridor-h0eae9db78c": {
+      "title": "Eine Qualle im Flur um Mitternacht",
+      "alt": "Eine rosa leuchtende Qualle schwebt in einem violetten Flur. Ihre Tentakel spiegeln sich im flachen Wasser auf dem Boden.",
+      "description": "Die Türen verschwinden im blauen Dunst. Der durchscheinende Schirm wirft Licht auf die Wände und rosa Reflexe auf die Wasseroberfläche.",
+      "seoTitle": "Liminal-Space-Handywallpaper mit leuchtender Qualle | WallHaze",
+      "seoDescription": "Hol dir das kostenlose PNG im Hochformat. Eine rosa Qualle schwebt über dem Wasser in einem menschenleeren violetten Korridor."
+    },
+    "lantern-lane-christmas-tree-h8b4f7feae8": {
+      "title": "Weihnachtsbaum auf dem verschneiten Dorfplatz",
+      "alt": "Zwischen Fachwerkhäusern leuchtet eine Tanne mit einem Stern. Neben der Laterne steht ein Holzschlitten.",
+      "description": "Fußspuren führen am Schlitten vorbei zum Baum. Über dem Stern hebt sich eine helle Uhr gut vom dunkelblauen Abendhimmel ab.",
+      "seoTitle": "Weihnachtsbaum im Schnee als Handy-Hintergrund | WallHaze",
+      "seoDescription": "Lade das Weihnachtsmotiv kostenlos als PNG im Hochformat herunter. Goldene Lichter erhellen den verschneiten Platz zwischen den Häusern."
+    },
+    "maple-bridge-traveler-hbe5d37e05c": {
+      "title": "Mit dem Schirm über die Ahornbrücke",
+      "alt": "Eine Person im blaugrünen Mantel überquert mit einem Papierschirm eine rote Brücke über einem felsigen Bach.",
+      "description": "Ahornblätter treiben am Schirm vorbei. Über den Hügeln liegt goldener Herbstnebel, vor dem eine dunkle Uhr gut zu lesen ist.",
+      "seoTitle": "Anime-Herbstwallpaper mit Ahorn und roter Brücke | WallHaze",
+      "seoDescription": "Lade das herbstliche Handybild kostenlos als PNG herunter. Ein Papierschirm, rote Blätter und der grüne Bach wirken wie ein zartes Aquarell."
+    },
+    "misty-forest-waterfall-hd06d016d71": {
+      "title": "Erstes Licht am Wasserfall",
+      "alt": "Sonnenstrahlen fallen durch neblige Bäume neben einem Wasserfall, der über dunklen Fels in ein smaragdgrünes Becken stürzt.",
+      "description": "Rechts zieht das Wasser eine helle Linie durch den Wald. Von links fällt das Morgenlicht auf feuchte Farne und Moos am Ufer.",
+      "seoTitle": "Handywallpaper mit Wasserfall im nebligen Wald | WallHaze",
+      "seoDescription": "Morgenlicht fällt durch die Baumkronen auf ein grünes Becken. Dieses Naturmotiv im Hochformat zeigt feinen Nebel und helles Wasser auf dunklem Fels."
+    },
+    "paper-snowman-cardinal-h8e6543b57a": {
+      "title": "Schneemann und roter Kardinal",
+      "alt": "Ein roter Kardinal sitzt auf dem Zweigarm eines Schneemanns mit rotem Schal und Bommelmütze.",
+      "description": "Weiße Papierschichten bilden die Schneehügel. Zwischen den grünen Tannen leuchtet das Fenster einer kleinen Hütte.",
+      "seoTitle": "Schneemann aus Papier als Weihnachtswallpaper | WallHaze",
+      "seoDescription": "Hol dir das kostenlose PNG fürs Handy. Ein Schneemann mit rotem Schal und ein Kardinal stehen vor einem Winterwald in Scherenschnittoptik."
+    },
+    "pastel-stairs-cloud-h7123439929": {
+      "title": "Eine Treppe bis zur Wolke",
+      "alt": "Eine rosa Treppe führt von grünen Hügeln zu einer einzelnen weißen Wolke am blauen Himmel.",
+      "description": "Die Stufen enden mitten in der Wolke, ohne ein Haus in Sicht. Ein langer dreieckiger Schatten verankert die unwirkliche Treppe im Gras.",
+      "seoTitle": "Dreamcore-Handywallpaper mit rosa Wolkentreppe | WallHaze",
+      "seoDescription": "Auf einer grünen Wiese verschwindet eine rosa Treppe in einer Wolke. Der freie Himmel bietet Platz für die Uhr auf dem Sperrbildschirm."
+    },
+    "sakura-neon-rain-sports-car-hd2e775d370": {
+      "title": "Sportwagen unter Kirschblüten im Neonregen",
+      "alt": "Dunkler Sportwagen auf einer regennassen Straße mit Kirschblüten, Laternen und einer Pagode im Hintergrund.",
+      "description": "Filmisch wirkendes KI-Motiv eines Sportwagens bei Regen, mit Kirschblüten und Neonreflexen. Handy-Hintergrund im Format annähernd 9:16, 941 × 1672 Pixel.",
+      "seoTitle": "Sportwagen im Neonregen als Handy-Wallpaper | WallHaze",
+      "seoDescription": "Entdecke einen Sportwagen mit Kirschblüten und Neonreflexen als Handy-Hintergrund. Originalbild: 941 × 1672 Pixel."
+    },
+    "sea-train-sunset-hc61a365094": {
+      "title": "Abendzug am Meer",
+      "alt": "Ein türkisfarbener Zug fährt unter rosa Wolken die Küste entlang. Am Weg blühen orangefarbene Blumen.",
+      "description": "Das Abendlicht spiegelt sich im Meer und in den Fenstern der beiden Wagen. Über dem Zug bleibt im blauen Himmel Platz für die Uhr auf dem Sperrbildschirm.",
+      "seoTitle": "Anime-Handywallpaper mit Küstenzug im Abendlicht | WallHaze",
+      "seoDescription": "Ein Zug folgt der Bucht unter leuchtenden Sommerwolken. Das Anime-Motiv im Hochformat zeigt die goldene Abendsonne über dem Meer."
+    },
+    "sea-turtle-light-shafts-hf719045b83": {
+      "title": "Meeresschildkröte im Sonnenlicht",
+      "alt": "Eine Meeresschildkröte mit olivgrünem und goldenem Panzer schwimmt nach links durch Lichtstrahlen über einem Riff.",
+      "description": "Das Licht zeichnet Wellen auf den Panzer. Auf schmalen Displays bleiben die Flossenspitzen sichtbar, wenn du das ganze Bild einpasst.",
+      "seoTitle": "Meeresschildkröte im blauen Meer als Handywallpaper | WallHaze",
+      "seoDescription": "Hol dir das kostenlose PNG im Hochformat. In dieser KI-generierten Unterwasserszene gleitet eine Schildkröte über ein fernes Korallenriff."
+    },
+    "shooting-star-observatory-heaca8cc45a": {
+      "title": "Sternschnuppe über der Sternwarte",
+      "alt": "Eine Frau mit rotem Schal steht im Gras auf einem Bergrücken und betrachtet eine Sternschnuppe über der Kuppel einer Sternwarte.",
+      "description": "Ein weißer Lichtstreif zieht über ein violettes Sternenband. Am Hang gegenüber leuchtet ein Fenster. Oben am dunkelblauen Himmel bleibt Platz für die Uhr.",
+      "seoTitle": "Anime-Nachthimmel mit Sternschnuppe als Handywallpaper | WallHaze",
+      "seoDescription": "Lade das kostenlose PNG im Hochformat herunter. Ein roter Schal weht vor blauen Bergketten und der kleinen Sternwarte unter dem Sternenhimmel."
+    },
+    "sunlit-arches-pool-h18a8f542b4": {
+      "title": "Pool unter goldgelben Bögen",
+      "alt": "Ein orangefarbener Schwimmring treibt auf türkisfarbenem Wasser. Am Ende der gelben Bogenreihe ist eine weiße Wolke zu sehen.",
+      "description": "Lichtreflexe tanzen über die Wände der menschenleeren Schwimmhalle. Im oberen Bildbereich hebt sich eine dunkle Uhr gut von der warmgelben Fläche ab.",
+      "seoTitle": "Dreamcore-Handywallpaper mit Pool und gelben Bögen | WallHaze",
+      "seoDescription": "Ein orangefarbener Schwimmring treibt unter gelben Bögen im stillen Wasser. Lade das Dreamcore-Handybild kostenlos als PNG herunter."
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Bis zu {credits} Willkommens-Credits für berechtigte neue Konten",
+    "welcomeOfferTerms": "Nur neue verifizierte Google-Konten, abhängig vom verbleibenden Angebot bei der Anmeldung. Ab Gutschrift {days} Tage gültig, nur für Standbilder. Kein Kauf erforderlich.",
     "loginTitle": "Bei WallHaze anmelden",
     "loginSubtitle": "Zugriff auf dein Konto, deine Credits und gespeicherten Kreationen.",
     "signupTitle": "WallHaze-Konto erstellen",
@@ -1295,6 +1603,12 @@
     "googleLinkChecking": "Google-Verbindung wird geprüft…"
   },
   "wallet": {
+    "paidAvailable": "Bezahlte und nicht werbliche Credits",
+    "welcomeAvailable": "Willkommens-Credits",
+    "welcomeExpiry": "Ablauf: {date} UTC",
+    "welcomeImageOnly": "Nur Standbilder. Werden vor bezahlten Credits verwendet.",
+    "resumeStudio": "Zurück zur Erstellung",
+    "resumeStudioNote": "Stellt Text und unterstützte Geräteeinstellungen aus diesem Tab für bis zu zwei Stunden wieder her. Uploads und benutzerdefinierte Größen erneut auswählen. Prüfe dein Guthaben und bestätige die Generierung selbst.",
     "eyebrow": "Credits",
     "title": "Credit-Center",
     "subtitle": "Ein Guthaben für die KI-Wallpaper-Erzeugung — kaufe Credits hier und nutze sie im Studio.",
@@ -1336,6 +1650,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {
+        "granted": "Willkommens-Credits gutgeschrieben",
+        "expired": "Willkommens-Credits abgelaufen"
+      },
       "purchase": "Credit-Kauf",
       "generation": {
         "reserved": "Generierung reserviert",
@@ -1391,9 +1709,15 @@
     "orderId": "Bestell-ID",
     "orderPackage": "Paket",
     "orderCreated": "Erstellt",
-    "orderStillPending": "Noch ausstehend — später aktualisieren."
+    "orderChecking": "Zahlung wird geprüft…",
+    "orderUnverified": "Die Zahlung ließ sich nicht prüfen. Bitte prüfe vor einer erneuten Zahlung deine Bestellungen und Abbuchungen.",
+    "orderPaid": "Zahlung bestätigt. Dein Guthaben findest du unten.",
+    "orderStopped": "Prüfe die Bestellung und mögliche Abbuchungen vor einem neuen Versuch.",
+    "orderStillPending": "Die Zahlung steht noch aus. Aktualisiere die Bestellung später, um eine doppelte Zahlung zu vermeiden."
   },
   "creations": {
+    "cloudRestoreFailed": "Dieses Werk konnte nicht wiederhergestellt werden. Kehre zu Meine Kreationen zurück und versuche es erneut.",
+    "cloudRestoreNote": "Gespeicherter Text und verfügbare Einstellungen wurden wiederhergestellt. Wähle bei Bedarf die Referenz erneut aus. Ursprüngliche benutzerdefinierte Größe oder Quellmodus sind eventuell nicht verfügbar.",
     "eyebrow": "Meine Kreationen",
     "title": "Meine Kreationen",
     "subtitle": "Wallpaper, die du im Studio erstellt hast – die Cloud-Kreationen deines Kontos nach der Anmeldung sowie die auf diesem Gerät gespeicherten Einträge.",
@@ -1404,7 +1728,7 @@
     "localNotice": "Lokal in diesem Browser gespeichert (bis zu 20 Einträge). Kein Backup, keine Synchronisierung — Browserdaten löschen entfernt sie.",
     "cloudNotice": "Cloud-Kreationen gehören bei Anmeldung zu deinem Konto. Die lokalen Einträge unten werden nie automatisch hochgeladen.",
     "download": "Herunterladen",
-    "downloadSaved": "Kreation in deine Downloads gespeichert.",
+    "downloadSaved": "Download gestartet",
     "againAction": "Erneut erstellen",
     "sizeLabel": "Größe",
     "deleteAction": "Löschen",
@@ -1441,7 +1765,9 @@
     "retentionPolicy": "Neue Cloud-Kreationen werden 30 Tage gespeichert. Lade herunter, was du behalten möchtest.",
     "retentionDays": "{days, plural, =0 {Läuft heute ab} one {Noch # Tag} other {Noch # Tage}}",
     "retentionExpired": "Abgelaufen — Cloud-Datei entfernt",
-    "retentionExpiredBody": "Diese Kreation hat das 30-Tage-Speicherfenster überschritten. Die Cloud-Datei ist nicht mehr verfügbar; heruntergeladene Kopien auf deinem Gerät bleiben unberührt."
+    "retentionExpiredBody": "Diese Kreation hat das 30-Tage-Speicherfenster überschritten. Die Cloud-Datei ist nicht mehr verfügbar; heruntergeladene Kopien auf deinem Gerät bleiben unberührt.",
+    "cloudLoadMore": "Weitere Kreationen laden",
+    "cloudLoadedCount": "{count} Kreationen geladen"
   },
   "about": {
     "eyebrow": "Über",
@@ -1549,7 +1875,7 @@
       "Ihre Kontrolle: Sie können den Zugriff von WallHaze jederzeit in den Berechtigungen Ihres Google-Kontos widerrufen und Google in Ihren WallHaze-Kontoeinstellungen trennen. Der Widerruf löscht Ihr WallHaze-Konto nicht für sich genommen — siehe Abschnitt 7."
     ],
     "cookiesTitle": "4. Cookies und Authentifizierung",
-    "cookiesBody": "Erst mit deiner Zustimmung in der Fußzeile speichern wir diese Auswahl im Browser und aktivieren Microsoft Clarity. Clarity kann Analyse-Cookies und Sitzungswiedergaben für besuchte Seiten, Zugriffsquellen, Klicks und Downloadversuche verwenden. Wir lehnen die Speicherung für Werbung ab. Du kannst deine Zustimmung jederzeit in der Fußzeile widerrufen. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung.",
+    "cookiesBody": "Erst mit deiner Zustimmung in der Fußzeile speichern wir diese Auswahl im Browser und aktivieren Microsoft Clarity. Clarity kann Analyse-Cookies und Sitzungswiedergaben für besuchte Seiten, Zugriffsquellen, Klicks und Downloadversuche verwenden. Wir lehnen die Speicherung für Werbung ab. Du kannst deine Zustimmung jederzeit in der Fußzeile widerrufen. Bei der Anmeldung setzt die API ein Session-Cookie, das HTTP-only und same-site ist und über HTTPS als Secure markiert wird. Es hält Sie bis zu 30 Tage lang oder bis zur Abmeldung angemeldet, und kein Session-Token wird jemals im lokalen Speicher des Browsers abgelegt. Der Google-Anmeldeablauf setzt zusätzlich ein kurzlebiges (etwa 10 Minuten) HTTP-only-State-Cookie, beschränkt auf den OAuth-Pfad, um den Redirect-Roundtrip zu schützen. Unabhängig von Cookies bewahrt der lokale Speicher Ihres Browsers gerätelokale Daten auf: Favoriten, Generierungsverlauf und Ihre Studio-Größeneinstellung. Der Downloadverlauf für kostenlose Hintergrundbilder bleibt in diesem Browser. Unter „Meine Werke“ kannst du ihn löschen.",
     "useTitle": "5. Wie wir Informationen verwenden",
     "useBody": "Wir verarbeiten die oben beschriebenen Daten, um:",
     "useItems": [
@@ -2015,6 +2341,52 @@
     "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
   },
   "collections": {
+    "space": {
+      "title": "Weltraum- und Galaxie-Wallpaper",
+      "metaTitle": "Kostenlose Weltraum-Wallpaper für Handy und PC",
+      "intro": "Auf dem Sperrbildschirm schwebt ein Astronaut oder eine Raumstation im violetten Nebel. Auf dem breiten Monitor entfalten sich der Lichtring eines Schwarzen Lochs oder blaugrüne Gaswolken.",
+      "metaDescription": "Entdecke Weltraum-Hintergründe mit Sternen, Planeten und Galaxien für dein Gerät. Prüfe die Originalgröße vor dem kostenlosen Download."
+    },
+    "relatedCollections": "Verwandte Sammlungen entdecken",
+    "sharedWallpapers": "{count} gemeinsame Wallpaper",
+    "tablet": {
+      "title": "Kostenlose Tablet-Wallpaper",
+      "metaTitle": "Kostenlose Wallpaper für iPad und Android-Tablets",
+      "intro": "Entdecke kostenlose Originale im Tablet-Format. Prüfe Bildmaße und Vorschau vor dem Download.",
+      "metaDescription": "Entdecke kostenlose Originale im Tablet-Format. Prüfe Bildmaße und Vorschau vor dem Download."
+    },
+    "1920x1080": {
+      "title": "1920 × 1080 Wallpaper",
+      "metaTitle": "Kostenlose Full-HD-Wallpaper 1920 × 1080 für PC",
+      "intro": "Lade originale Querformat-Wallpaper herunter. Jedes Bild dieser Sammlung hat exakt 1920 × 1080 Pixel.",
+      "metaDescription": "Lade originale Querformat-Wallpaper herunter. Jedes Bild dieser Sammlung hat exakt 1920 × 1080 Pixel."
+    },
+    "sizeHelp": "Andere Bildschirmgröße? Das Original bleibt unverändert; exportiere eine passende Kopie mit dem kostenlosen Größenwerkzeug.",
+    "sizeGuideLink": "Wallpaper-Größenratgeber",
+    "nature": {
+      "title": "Natur-Wallpaper",
+      "metaTitle": "Kostenlose Natur-Wallpaper für Handy und PC",
+      "intro": "Entdecke Wälder, Berge, Seen, Unterwasserwelten und Polarlichter. Prüfe die Originalmaße und lade freigegebene Bilder kostenlos ohne Anmeldung herunter.",
+      "metaDescription": "Entdecke Wälder, Berge, Seen, Unterwasserwelten und Polarlichter. Prüfe die Originalmaße und lade freigegebene Bilder kostenlos ohne Anmeldung herunter."
+    },
+    "dark": {
+      "title": "Dunkle Wallpaper",
+      "metaTitle": "Kostenlose dunkle Wallpaper für Handy und PC",
+      "intro": "Entdecke düstere Berglandschaften, gotische Schlösser, Dark Fantasy und abstrakte Kunst in dunklen Farbtönen. Wähle ein passendes Seitenverhältnis und lade das Original kostenlos herunter.",
+      "metaDescription": "Düstere Berge, gotische Schlösser, Dark Fantasy und dunkle abstrakte Kunst. Lade passende Wallpaper im Original kostenlos herunter."
+    },
+    "phone": {
+      "title": "Kostenlose Handy-Hintergrundbilder",
+      "metaTitle": "Kostenlose Handy-Hintergrundbilder",
+      "intro": "Entdecke Hochformat-Hintergrundbilder und lade freigegebene Originale kostenlos ohne Anmeldung herunter.",
+      "metaDescription": "Entdecke Hochformat-Hintergrundbilder und lade freigegebene Originale kostenlos ohne Anmeldung herunter."
+    },
+    "desktop": {
+      "title": "Kostenlose Desktop-Hintergrundbilder",
+      "metaTitle": "Kostenlose Desktop-Hintergrundbilder",
+      "intro": "Entdecke Hintergrundbilder im Querformat, prüfe die Originalauflösung und lade sie kostenlos herunter.",
+      "metaDescription": "Entdecke Hintergrundbilder im Querformat, prüfe die Originalauflösung und lade sie kostenlos herunter."
+    },
     "browseLabel": "Kuratierte Sammlungen",
     "dreamcore": {
       "metaTitle": "Dreamcore Wallpaper · Smartphone · Desktop",
@@ -2058,7 +2430,7 @@
       "title": "Hintergrundbilder bei Nacht",
       "metaTitle": "Kostenlose Nachtbilder für Handy und Desktop",
       "intro": "Ein See im Mondlicht, der Sternenhimmel oder die Stadt bei Nacht. Finde passende Hintergrundbilder für dein Gerät und lade die Originale ohne Anmeldung kostenlos herunter.",
-      "metaDescription": "Ein See im Mondlicht, der Sternenhimmel oder die Stadt bei Nacht. Finde passende Hintergrundbilder für dein Gerät und lade die Originale ohne Anmeldung kostenlos herunter."
+      "metaDescription": "Seen im Mondlicht, Sternenhimmel und Städte bei Nacht. Finde Wallpaper für dein Gerät und lade die Originale kostenlos herunter."
     },
     "resize": "Hintergrundbild anpassen"
   },
@@ -2091,5 +2463,19 @@
     "preview": "Vorschau des Bildausschnitts",
     "guideTitle": "So passt das Bild auf deinen Bildschirm",
     "guide": "Wähle eine Auflösung oder gib Breite und Höhe in Pixeln an. Verschiebe und vergrößere den Ausschnitt, damit die Uhr das Motiv frei lässt. Die Uhr erscheint nur in der Hochformatvorschau. Das JPG enthält nur das zugeschnittene Bild. Transparente Bereiche werden schwarz."
+  },
+  "savedWallpapers": {
+    "title": "Gespeicherte Hintergrundbilder",
+    "local": "Nur in diesem Browser, bis zu 100 Einträge. Keine Synchronisierung oder Sicherung.",
+    "empty": "Noch keine Hintergrundbilder gespeichert.",
+    "browse": "Hintergrundbilder entdecken",
+    "save": "Hintergrundbild speichern",
+    "remove": "Aus der Liste entfernen",
+    "view": "Gespeicherte Bilder ansehen",
+    "added": "Auf diesem Gerät gespeichert.",
+    "removed": "Aus der Liste entfernt.",
+    "limit": "Die Liste ist voll. Entferne zuerst einen Eintrag.",
+    "unavailable": "Browserspeicher nicht verfügbar. Bitte erneut versuchen.",
+    "withdrawn": "Hintergrundbild nicht mehr verfügbar"
   }
 }

@@ -28,6 +28,8 @@ export default function WallpaperDevicePreview({
 }) {
   const tDevices = useTranslations("devices");
   const t = useTranslations("detail");
+  const tools = useTranslations("wallpaperTools");
+  const [clock, setClock] = useState(true);
   const [device, setDevice] = useState<DeviceCategory>(
     nativeDevices[0] ?? "phone"
   );
@@ -78,6 +80,10 @@ export default function WallpaperDevicePreview({
         ))}
       </div>
 
+      {device === "phone" && <label className="mt-4 flex items-center gap-2 text-sm text-zinc-300">
+        <input type="checkbox" checked={clock} onChange={(e) => setClock(e.target.checked)} className="accent-violet-400" />
+        {tools("clock")}
+      </label>}
       <div className="mt-5 flex justify-center">
         <div
           className={`relative overflow-hidden border border-white/20 bg-black p-1.5 shadow-2xl shadow-black/60 ${FRAMES[device]}`}
@@ -89,6 +95,7 @@ export default function WallpaperDevicePreview({
             className="h-full w-full rounded-[inherit] object-cover"
             eager
           />
+          {device === "phone" && clock && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[12%] text-center text-4xl font-semibold text-white drop-shadow-lg">09:41</span>}
           <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white/75 backdrop-blur">
             {t("simulatedFrame", { device: tDevices(device) })}
           </span>

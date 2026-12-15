@@ -82,7 +82,8 @@ function isApiMediaUrl(url: string): boolean {
   const base = resolveApiBaseUrl();
   if (!base) return false;
   try {
-    return new URL(url).origin === new URL(base).origin;
+    const parsed = new URL(url);
+    return parsed.origin === new URL(base).origin && /^\/v1\/creations\/[^/]+\/(?:image|video)$/.test(parsed.pathname);
   } catch {
     return false;
   }
@@ -161,8 +162,10 @@ export async function downloadImage({
     // configured; any other URL passes through unchanged. Either way a
     // failure here falls through to the ORIGINAL-url open-image fallback.
     const response = await fetch(toProxiedImageUrl(url));
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    // Known HTTP failures must not become an invisible iframe success.
+    if (!response.ok) return "failed";
     const blob = await response.blob();
+    if (!blob.size || (blob.type && !extensionForMime(blob.type) && blob.type !== "application/octet-stream")) return "failed";
     // Actual Blob MIME first, API hint second, PNG as the final fallback.
     const extension =
       extensionForMime(blob.type) ?? extensionForMime(fallbackMime) ?? "png";

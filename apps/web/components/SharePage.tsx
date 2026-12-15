@@ -4,16 +4,16 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { trackGalleryEvent, type GallerySurface } from "@/lib/gallery-events";
 
-type Props = { url: string; title: string; surface: GallerySurface; wallpaperId?: string };
+type Props = { url: string; title: string; surface: GallerySurface; wallpaperId?: string; mediaType?: "image" | "video" };
 
 // The server supplies the localized canonical URL. Never share search terms,
 // campaign parameters, local filenames or arbitrary window.location values.
-export default function SharePage({ url, title, surface, wallpaperId }: Props) {
+export default function SharePage({ url, title, surface, wallpaperId, mediaType }: Props) {
   const t = useTranslations("sharing");
   const [status, setStatus] = useState<"copied" | "manual" | null>(null);
   async function share() {
     setStatus(null);
-    const fields = { surface, wallpaper_id: wallpaperId };
+    const fields = { surface, wallpaper_id: wallpaperId, ...(mediaType ? {media_type: mediaType} : {}) };
     if (navigator.share) {
       try {
         await navigator.share({ title, url });

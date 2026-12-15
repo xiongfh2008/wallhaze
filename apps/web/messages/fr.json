@@ -1,4 +1,148 @@
 {
+  "downloads": {
+    "title": "Historique des téléchargements",
+    "hint": "Ce navigateur garde les {count} dernières tentatives de téléchargement de fonds gratuits. Le démarrage indique que le navigateur a reçu la demande. Vérifiez la fin du transfert dans vos téléchargements.",
+    "empty": "Aucun téléchargement pour le moment.",
+    "clear": "Effacer l’historique",
+    "confirm": "Effacer l’historique des téléchargements de fonds d’écran de ce navigateur ? Vos fichiers et favoris seront conservés.",
+    "again": "Télécharger à nouveau",
+    "remove": "Retirer",
+    "busy": "Démarrage…",
+    "started": "Téléchargement lancé",
+    "opened": "Ouvert dans un nouvel onglet",
+    "failed": "Échec du téléchargement",
+    "image": "Image",
+    "video": "Vidéo",
+    "creations": "Images et vidéos IA"
+  },
+  "liveGallery": {
+    "browseAll": "Voir les {count} fonds animés",
+    "categories": "Catégories",
+    "fantasy": "Fantaisie et gothique",
+    "anime": "Anime et mecha",
+    "future": "Science-fiction et cyberpunk",
+    "detailTitle": "{name} – Fond animé gratuit",
+    "detailDescription": "Découvrez {name}, une boucle MP4 originale et silencieuse de {width} × {height} pour ordinateur. Téléchargement gratuit.",
+    "related": "Autres fonds animés",
+    "guideTitle": "Comment configurer un fond animé",
+    "guideIntro": "Téléchargez le MP4, puis utilisez une fonction système ou une application compatible. WallHaze n’installe pas de fond sur votre appareil.",
+    "windows": "Téléchargez le MP4 et ouvrez-le dans une application vidéo compatible comme Lively Wallpaper. Sélectionnez la vidéo et le moniteur, puis appliquez. Le sélecteur statique de Windows ne permet pas d’installer un MP4.",
+    "mac": "macOS propose des vues aériennes animées intégrées, mais son sélecteur standard ne prend pas en charge tous les MP4. Utilisez une application compatible et vérifiez la version du système et les autorisations.",
+    "android": "Sur les Samsung Galaxy compatibles, choisissez la vidéo dans Galerie et utilisez l’option de fond d’écran de verrouillage. Les autres appareils Android varient. Une vidéo horizontale peut être recadrée sur téléphone.",
+    "ios": "Sur les versions iOS compatibles, convertissez le MP4 en Live Photo via une méthode compatible et enregistrez-la dans Photos. Dans Réglages > Fond d’écran, ajoutez-la à l’écran verrouillé. Un MP4 n’est pas une Live Photo ; le mouvement dépend du système et de l’appareil.",
+    "source": "Consulter le guide officiel ou du projet",
+    "battery": "Les fonds animés peuvent consommer davantage de batterie et de ressources. Mettez l’animation en pause sur batterie si possible. Les vidéos gratuites actuelles sont au format paysage pour ordinateur.",
+    "animate": "Animez ce fond d’écran · Crédits requis",
+    "title": "Fonds d’écran animés gratuits",
+    "intro": "Prévisualisez et téléchargez des boucles MP4 originales et silencieuses pour ordinateur. Aucun compte ni crédit IA n’est requis pour ces téléchargements.",
+    "staticLink": "Voir les fonds statiques",
+    "setupTitle": "Configurer un fond animé",
+    "create": "Créez votre fond animé · Crédits requis",
+    "note": "Ces vidéos IA existent déjà : aucune nouvelle génération. Utilisez une application ou fonction système compatible. Le fichier MP4 n’installe pas le fond automatiquement.",
+    "haunted-manor": "Manoir hanté",
+    "sakura-night-anime": "Nuit de sakura",
+    "seoul-neon-rain": "Pluie néon à Séoul",
+    "mecha-awakening": "Réveil du mecha",
+    "interstellar-frontier": "Frontière interstellaire",
+    "dragon-realm": "Royaume du dragon"
+  },
+  "wallpaperDiscovery": {
+    "color": "Couleur",
+    "scene": "Scène / sujet",
+    "mood": "Ambiance",
+    "blue": "Bleu",
+    "purple": "Violet",
+    "pink": "Rose",
+    "black": "Noir",
+    "yellow": "Jaune",
+    "night": "Nuit",
+    "rain": "Pluie",
+    "forest": "Forêt",
+    "ocean": "Océan",
+    "animals": "Animaux",
+    "characters": "Personnages",
+    "vehicles": "Véhicules",
+    "cozy": "Douillet",
+    "dreamy": "Onirique",
+    "playful": "Ludique",
+    "dark": "Sombre",
+    "releases": "Publications datées en premier (par appareil)",
+    "featured": "Sélection éditoriale en premier (par appareil)",
+    "tagNote": "Tags fondés sur les descriptions ; les couleurs et ambiances inconnues ne sont pas inventées.",
+    "dateNote": "La date de publication n’est pas connue pour toutes les images.",
+    "green": "Vert",
+    "red": "Rouge",
+    "orange": "Orange",
+    "white": "Blanc",
+    "city": "Ville",
+    "space": "Espace",
+    "mountains": "Montagnes",
+    "water": "Eau",
+    "sky": "Ciel",
+    "flowers": "Fleurs",
+    "architecture": "Architecture",
+    "abstract": "Abstrait",
+    "desert": "Désert"
+  },
+  "wallpaperTools": {
+    "palettes": "Palettes prédéfinies",
+    "sunset": "Coucher de soleil",
+    "ocean": "Océan",
+    "pastel": "Pastel",
+    "forest": "Forêt",
+    "dark": "Sombre",
+    "hexError": "Saisissez une couleur HEX valide à six chiffres, par exemple #AABBCC.",
+    "modelHeading": "Exemples de modèles",
+    "modelNote": "Résolution officielle en orientation portrait. C’est un point de départ pour le recadrage ; le zoom et la disposition du système peuvent modifier la zone visible. Vérifié le 14 décembre 2026.",
+    "source": "Fiche constructeur",
+    "setupTitle": "Comment définir un fond d’écran",
+    "setupIntro": "Enregistrez une image WallHaze ou créez-la avec les outils gratuits. Suivez les étapes pour votre appareil ; les noms des menus peuvent varier.",
+    "setupIos": "iPhone : ouvrez Fond d’écran dans Réglages, ajoutez une photo, ajustez le cadrage et choisissez la disposition des écrans verrouillé et d’accueil.",
+    "setupAndroid": "Pixel : appuyez longuement sur une zone vide de l’accueil, ouvrez Fonds d’écran et style, sélectionnez une image et son écran. Les autres Android peuvent différer.",
+    "setupWindows": "Windows : ouvrez Personnalisation dans Paramètres et choisissez une image d’arrière-plan. Vous pouvez aussi cliquer droit sur une image enregistrée pour la définir comme fond.",
+    "setupMac": "Mac : ouvrez Fond d’écran dans Réglages Système, ajoutez ou sélectionnez votre photo et vérifiez son cadrage.",
+    "setupTip": "Partez de la résolution de votre écran, contrôlez le recadrage et évitez que l’horloge ou les icônes cachent le sujet. Agrandir un petit original n’ajoute pas de vrais détails.",
+    "hubTitle": "Outils gratuits pour fonds d’écran",
+    "hubIntro": "Recadrez, prévisualisez, consultez les tailles ou créez un fond coloré. Les quatre outils fonctionnent dans le navigateur sans crédits IA.",
+    "resizerTitle": "Redimensionner et prévisualiser",
+    "resizerIntro": "Recadrez votre image et vérifiez l’écran de verrouillage simulé avant de l’enregistrer.",
+    "studioTitle": "Envie d’un fond personnalisé ?",
+    "studioIntro": "Créez votre style dans le studio IA. La génération utilise des crédits ; les outils gratuits restent gratuits.",
+    "studioAction": "Explorer le studio IA",
+    "deviceSizeTitle": "Adapter à un autre appareil",
+    "customSize": "Taille personnalisée",
+    "openTool": "Ouvrir l’outil",
+    "gradientTitle": "Générateur de fonds d’écran dégradés",
+    "gradientIntro": "Créez gratuitement un fond dégradé dans le navigateur : choisissez deux couleurs, la direction et les dimensions.",
+    "solidTitle": "Générateur de fonds d’écran unis",
+    "solidIntro": "Créez un fond uni pour téléphone ou ordinateur et téléchargez le PNG gratuitement.",
+    "colorGuide": "Choisissez les couleurs et la taille, prévisualisez puis téléchargez le PNG. Définissez-le comme fond d’écran dans vos réglages.",
+    "firstColor": "Couleur",
+    "secondColor": "Deuxième couleur",
+    "angle": "Angle",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "limits": "Utilisez des entiers de 64 à 4096 px par côté, jusqu’à 12 mégapixels.",
+    "preview": "Aperçu du fond",
+    "download": "Télécharger le PNG",
+    "loading": "Préparation…",
+    "started": "Téléchargement démarré.",
+    "exportError": "Export impossible. Choisissez une taille plus petite.",
+    "clock": "Afficher l’horloge de verrouillage",
+    "sizeTitle": "Guide des tailles de fonds d’écran",
+    "sizeIntro": "Consultez les tailles pour téléphone, tablette et ordinateur, estimez votre résolution et adaptez une image à l’écran.",
+    "estimateNote": "Le navigateur fournit une estimation ; la mise à l’échelle, l’orientation et les réglages peuvent modifier le résultat.",
+    "estimate": "Estimer ma résolution",
+    "presetHeading": "Tailles courantes",
+    "presetNote": "Ces dimensions sont des exemples, pas une garantie pour tous les appareils. Consultez les réglages de votre écran.",
+    "device": "Appareil",
+    "resolution": "Résolution (px)",
+    "resize": "Redimensionner et prévisualiser",
+    "guideHeading": "Adapter un fond d’écran",
+    "sizeGuide": "Indiquez la largeur et la hauteur en pixels et vérifiez le recadrage. Un autre ratio peut couper les bords ; un agrandissement peut réduire la netteté.",
+    "privacyNote": "Tout se passe dans le navigateur, sans téléversement, compte, crédits ou génération IA.",
+    "error": "Impossible d’estimer la résolution."
+  },
   "meta": {
     "homeTitle": "Fonds d’écran gratuits pour mobile et ordinateur | WallHaze",
     "homeDescription": "Découvrez des fonds d’écran anime, dreamcore et de science-fiction. Vérifiez le rendu sur mobile, tablette ou ordinateur et téléchargez l’original gratuitement.",
@@ -43,6 +187,8 @@
     "detailTitleSuffix": "Fond d'écran"
   },
   "nav": {
+    "liveWallpapers": "Fonds animés",
+    "tools": "Outils",
     "mainAria": "Principal",
     "mobileAria": "Mobile",
     "studio": "Studio IA",
@@ -216,6 +362,12 @@
     "resize": "Recadrer et prévisualiser"
   },
   "detail": {
+    "fileFacts": "Informations du fichier",
+    "fileSummary": "{title} est un fond {format} de {width} × {height}. Format natif : {devices}.",
+    "fileSize": "Taille du fichier original : {size} KiB.",
+    "freePersonal": "Téléchargement original gratuit pour un usage personnel autorisé, sans inscription.",
+    "displayOnly": "Consultation uniquement ; téléchargement original indisponible.",
+    "setupGuide": "Guide de configuration",
     "backToGallery": "Retour à la galerie",
     "download": "Télécharger",
     "downloading": "Téléchargement…",
@@ -327,7 +479,7 @@
     "openImage": "Ouvrir l’image",
     "download": "Télécharger",
     "downloading": "Téléchargement…",
-    "downloadSaved": "Fond d’écran enregistré dans vos téléchargements.",
+    "downloadSaved": "Téléchargement lancé",
     "restoreConfirm": "Réutiliser ces réglages ? Votre prompt actuel sera remplacé.",
     "clearHistoryConfirm": "Effacer tout l’historique de génération ? Cette action est irréversible.",
     "restoreTitle": "Réutiliser ces réglages",
@@ -1198,9 +1350,165 @@
       "title": "Un pas vers la lumière",
       "alt": "Une jeune fille souriante aux cheveux bruns courts avance en tee-shirt blanc, jupe bleue et baskets, avec un sac bandoulière multicolore.",
       "description": "Une illustration verticale pleine d’élan : cheveux au vent, traits d’encre spontanés et touches de couleur sur papier crème."
+    },
+    "alpine-lake-sunrise-h759cb58638": {
+      "title": "Lac alpin au lever du soleil",
+      "alt": "Sommets enneigés éclairés par le soleil levant, lac turquoise, pins, brume et fleurs sauvages.",
+      "description": "Paysage alpin créé par IA : la lumière du matin éclaire les sommets enneigés et se reflète sur un lac paisible bordé de conifères. Le cadrage vertical proche de 9:16 laisse du ciel libre pour l’écran verrouillé. Original : 941 × 1672 pixels.",
+      "seoTitle": "Fond d’écran mobile lac alpin au lever du soleil | WallHaze",
+      "seoDescription": "Un fond d’écran nature vertical avec sommets enneigés, pins et lumière dorée. Image originale : 941 × 1672 pixels."
+    },
+    "amber-coupe-salt-flats-h477bd60d0f": {
+      "title": "Coupé ambré sur le désert de sel",
+      "alt": "Un coupé orange au toit vitré sombre projette une longue ombre près de deux traces de pneus sur le sel craquelé.",
+      "description": "Vu de haut, le coupé forme une diagonale avec les traces de pneus. La carrosserie tranche sur le sol gris bleuté qui reste dégagé en haut de l’image.",
+      "seoTitle": "Fond d’écran mobile minimaliste avec voiture orange | WallHaze",
+      "seoDescription": "Un concept-car orange vu de haut dans la lumière rasante. Son toit sombre et les traces courbes des pneus se détachent sur le sel."
+    },
+    "amber-ridge-caravan-h46b8f3d8e0": {
+      "title": "Trois chameaux sur une dune ambrée",
+      "alt": "Trois chameaux avancent en file sur la crête orangée et projettent de longues ombres sur le sable strié.",
+      "description": "Leurs empreintes suivent le sommet de la dune. Plus loin, une fine courbe de lumière marque la limite entre le sable doré et l’ombre.",
+      "seoTitle": "Fond d’écran mobile de désert avec dunes et chameaux | WallHaze",
+      "seoDescription": "Téléchargez gratuitement le PNG vertical de ce désert imaginaire. Trois chameaux traversent les dunes entre ombres violettes et lumière ambrée."
+    },
+    "christmas-velvet-bow-h20142c57de": {
+      "title": "Nœud de velours rouge et grelot doré",
+      "alt": "Sur un fond bordeaux, un nœud de velours porte un grelot, un brin de sapin et trois baies rouges.",
+      "description": "La lumière rasante dessine les plis du ruban. Le nœud est placé assez bas pour laisser une large surface rouge au-dessus.",
+      "seoTitle": "Fond d’écran de Noël rouge avec nœud en velours | WallHaze",
+      "seoDescription": "Un petit grelot et des baies rouges sur un ruban de velours. Téléchargez gratuitement ce fond bordeaux en PNG vertical pour téléphone."
+    },
+    "cloud-whale-wildflower-field-h2ff926ec7d": {
+      "title": "Une baleine de nuages au-dessus du pré",
+      "alt": "Un nuage blanc en forme de baleine flotte au-dessus d’un banc rouge sur une colline couverte de pâquerettes.",
+      "description": "Le minuscule banc donne la mesure de la baleine. Pour voir sa queue et sa tête, ajustez l’image à la largeur de l’écran.",
+      "seoTitle": "Fond d’écran dreamcore avec baleine de nuages | WallHaze",
+      "seoDescription": "Une baleine de nuages traverse le ciel bleu au-dessus d’un pré et d’un banc rouge. Téléchargez gratuitement ce PNG vertical pour téléphone."
+    },
+    "crimson-coupe-coastal-pass-ha2d16f8d95": {
+      "title": "Coupé rouge sur une côte brumeuse",
+      "alt": "Un coupé rouge profond vu de profil surplombe les vagues qui se brisent au pied des falaises dans la brume.",
+      "description": "Les jantes argentées se détachent sur la carrosserie rouge. Dans ce paysage créé par IA, la voiture occupe le bas de l’image sous un vaste ciel gris.",
+      "seoTitle": "Fond d’écran mobile · Coupé rouge sur la falaise | WallHaze",
+      "seoDescription": "Téléchargez gratuitement le PNG vertical d’un coupé rouge face aux falaises. L’écume et la brume contrastent avec la silhouette de la voiture."
+    },
+    "emerald-fastback-light-hf504e03c1e": {
+      "title": "Coupé vert émeraude dans un rayon de lumière",
+      "alt": "Un rayon doré éclaire les chromes d’un coupé vert foncé vu de trois quarts arrière devant un mur en béton.",
+      "description": "Les jantes à rayons se reflètent sur le sol sombre. Sur un écran étroit, ajustez l’image à la largeur pour conserver toute la carrosserie.",
+      "seoTitle": "Fond d’écran mobile de voiture rétro vert émeraude | WallHaze",
+      "seoDescription": "Un coupé vert aux feux arrière effilés se détache dans la pénombre d’un garage. Téléchargez gratuitement le PNG vertical pour téléphone."
+    },
+    "fox-christmas-snow-globe-hef5714072e": {
+      "title": "Un renard endormi dans une boule à neige",
+      "alt": "Un renard roux dort en boule sous un petit sapin éclairé, dans une sphère en verre sur un socle en bois.",
+      "description": "Les flocons accrochent la lumière des guirlandes. Une pomme de pin repose près du socle et le fond vert sombre se fond dans le flou.",
+      "seoTitle": "Boule à neige de Noël avec renard pour téléphone | WallHaze",
+      "seoDescription": "Un renard blotti sous le sapin, des flocons dorés et un fond vert foncé. Téléchargez ce fond d’écran de Noël vertical en PNG gratuit."
+    },
+    "ginger-cat-koi-garden-hb5cdeeae5d": {
+      "title": "Un chat roux au bord du bassin à koïs",
+      "alt": "Assis sur des marches en bois au soleil, un chat tigré observe deux carpes koïs rouges et blanches dans une eau turquoise.",
+      "description": "Les feuilles d’érable dessinent des ombres sur le dos du chat. En haut de l’image, le bleu profond du bassin laisse de la place à l’horloge de l’écran verrouillé.",
+      "seoTitle": "Fond d’écran anime · Chat roux et carpes koï | WallHaze",
+      "seoDescription": "Téléchargez gratuitement ce fond d’écran vertical en PNG. Un chat roux guette deux koïs près des hortensias bleus d’un jardin d’été."
+    },
+    "glacier-blue-rally-h1741db6505": {
+      "title": "Voiture de rallye bleu glacier dans la neige",
+      "alt": "Une voiture de rallye bleu clair soulève de la neige dans un virage, phares ambrés et deux projecteurs ronds allumés.",
+      "description": "La poudreuse dépasse l’aileron arrière. Sur un écran étroit, affichez l’image entière pour garder l’avant de la voiture dans le cadre.",
+      "seoTitle": "Fond d’écran mobile de rallye sur neige | WallHaze",
+      "seoDescription": "Une voiture bleu glacier prend un virage entre les sapins givrés. Téléchargez gratuitement ce fond vertical en PNG aux phares ambrés."
+    },
+    "greenhouse-flower-keeper-h8779edbf90": {
+      "title": "Le petit jardinier de la serre",
+      "alt": "Un petit robot coiffé d’une pousse arrose des fleurs roses avec un arrosoir jaune sous la verrière d’une serre.",
+      "description": "Des tournesols se penchent sur l’allée de pierre. Au-dessus du jardinier, le ciel bleu apparaît à travers le toit de verre arrondi.",
+      "seoTitle": "Fond d’écran anime avec fleurs et robot jardinier | WallHaze",
+      "seoDescription": "Téléchargez gratuitement le PNG vertical d’un petit robot au milieu des tournesols. La lumière de la serre éclaire son arrosoir jaune."
+    },
+    "jellyfish-midnight-corridor-h0eae9db78c": {
+      "title": "Une méduse dans le couloir de minuit",
+      "alt": "Une méduse rose lumineuse flotte dans un couloir violet. Ses tentacules se reflètent dans l’eau qui couvre le sol.",
+      "description": "Les portes se perdent dans une brume bleue. La lumière de l’ombrelle translucide glisse sur les murs et se brise en reflets dans l’eau.",
+      "seoTitle": "Fond d’écran liminal avec méduse rose et couloir | WallHaze",
+      "seoDescription": "Une méduse lumineuse flotte au-dessus d’un couloir inondé aux reflets violets. Téléchargez gratuitement ce fond dreamcore vertical en PNG."
+    },
+    "lantern-lane-christmas-tree-h8b4f7feae8": {
+      "title": "Le sapin de la place enneigée",
+      "alt": "Un sapin étoilé brille entre les maisons à colombages. Une luge en bois repose près du réverbère.",
+      "description": "Des pas dans la neige mènent au pied du sapin. Au-dessus de l’étoile, le bleu du soir fait ressortir une horloge claire.",
+      "seoTitle": "Fond d’écran mobile de Noël, sapin sous la neige | WallHaze",
+      "seoDescription": "Téléchargez gratuitement le PNG vertical de ce village à la tombée du jour, avec ses fenêtres éclairées, sa luge et son sapin doré."
+    },
+    "maple-bridge-traveler-hbe5d37e05c": {
+      "title": "Une ombrelle sur le pont des érables",
+      "alt": "Une silhouette en manteau bleu-vert traverse un pont rouge avec une ombrelle en papier au-dessus d’un ruisseau.",
+      "description": "Quelques feuilles d’érable frôlent l’ombrelle. La brume dorée qui enveloppe les collines laisse de la place pour une horloge sombre.",
+      "seoTitle": "Fond d’écran anime d’automne avec pont rouge | WallHaze",
+      "seoDescription": "Téléchargez ce PNG vertical gratuit. Des érables orangés bordent un ruisseau vert sous le pont rouge, dans une scène aux tons d’aquarelle."
+    },
+    "misty-forest-waterfall-hd06d016d71": {
+      "title": "Première lumière sur la cascade",
+      "alt": "Des rayons traversent les arbres dans la brume. Une cascade dévale la roche sombre et rejoint un bassin vert émeraude.",
+      "description": "La chute d’eau dessine une ligne claire sur la droite. Les premiers rayons venus de gauche éclairent les fougères mouillées et la mousse au bord de l’eau.",
+      "seoTitle": "Fond d’écran mobile avec cascade et forêt brumeuse | WallHaze",
+      "seoDescription": "La lumière du matin traverse les arbres au-dessus d’un bassin émeraude. Ce paysage vertical mêle brume légère, roche sombre et filets d’eau vive."
+    },
+    "paper-snowman-cardinal-h8e6543b57a": {
+      "title": "Le bonhomme de neige et le cardinal",
+      "alt": "Un cardinal rouge se pose sur le bras en bois d’un bonhomme de neige coiffé d’un bonnet à pompon rouge.",
+      "description": "Des couches de papier ivoire forment la neige à ses pieds. Entre les sapins verts, une petite fenêtre brille au loin.",
+      "seoTitle": "Fond de Noël pour mobile, bonhomme de neige en papier | WallHaze",
+      "seoDescription": "Retrouvez un cardinal et un bonhomme de neige à l’écharpe rouge dans un décor de papier découpé. PNG vertical à télécharger gratuitement."
+    },
+    "pastel-stairs-cloud-h7123439929": {
+      "title": "Un escalier vers le nuage",
+      "alt": "Un escalier rose pâle s’élève d’une prairie verte jusqu’à un seul nuage blanc dans un ciel bleu.",
+      "description": "Aucune maison au sommet des marches, juste un nuage à portée de main. Une longue ombre triangulaire se découpe sur l’herbe.",
+      "seoTitle": "Fond d’écran dreamcore avec escalier rose et nuage | WallHaze",
+      "seoDescription": "Des marches roses s’arrêtent au creux d’un nuage. Le grand ciel bleu de ce fond vertical laisse de la place pour l’heure sur le téléphone."
+    },
+    "sakura-neon-rain-sports-car-hd2e775d370": {
+      "title": "Voiture de sport sous les cerisiers et les néons",
+      "alt": "Voiture de sport sombre dans une rue pluvieuse, entourée de cerisiers, de lanternes et d’une pagode au loin.",
+      "description": "Création IA cinématographique associant une voiture de sport, des fleurs de cerisier et des reflets de néons sur le sol mouillé. Fond mobile proche du 9:16, 941 × 1672 pixels.",
+      "seoTitle": "Fond d’écran mobile voiture de sport et néons | WallHaze",
+      "seoDescription": "Un fond d’écran de voiture de sport avec cerisiers et reflets de néons. Image originale de 941 × 1672 pixels."
+    },
+    "sea-train-sunset-hc61a365094": {
+      "title": "Le train du soir en bord de mer",
+      "alt": "Un train turquoise longe la baie sous de grands nuages roses, près d’un sentier bordé de fleurs orange.",
+      "description": "La lumière du soir se reflète sur la mer et dans les vitres des deux voitures. Le bleu du ciel laisse de la place pour l’heure sur l’écran verrouillé.",
+      "seoTitle": "Fond d’écran anime pour mobile, train au couchant | WallHaze",
+      "seoDescription": "Un train longe la côte au soleil couchant. Ce paysage d’été au format portrait associe fleurs orange, reflets dorés et nuages roses."
+    },
+    "sea-turtle-light-shafts-hf719045b83": {
+      "title": "Tortue de mer dans un rayon de soleil",
+      "alt": "Une tortue à la carapace olive et dorée nage vers la gauche sous les rayons qui traversent l’eau bleue au-dessus du récif.",
+      "description": "Les reflets ondulent sur la carapace. Sur un téléphone très allongé, affichez l’image entière pour garder le bout des nageoires visible.",
+      "seoTitle": "Fond d’écran mobile avec tortue de mer et récif | WallHaze",
+      "seoDescription": "Téléchargez gratuitement le PNG vertical de cette scène sous-marine créée par IA. Une tortue traverse des rais de lumière dans l’eau bleue."
+    },
+    "shooting-star-observatory-heaca8cc45a": {
+      "title": "Une étoile filante au-dessus de l’observatoire",
+      "alt": "Une femme à l’écharpe rouge regarde passer une étoile filante depuis une crête herbeuse près du dôme d’un observatoire.",
+      "description": "Un trait de lumière traverse une bande d’étoiles violettes. Sur la colline voisine, une fenêtre brille. Le ciel bleu nuit laisse de la place pour l’horloge en haut de l’écran.",
+      "seoTitle": "Fond d’écran anime pour mobile avec ciel étoilé | WallHaze",
+      "seoDescription": "Téléchargez ce fond vertical gratuit en PNG. Une étoile filante traverse le ciel au-dessus des montagnes bleues et d’un observatoire éclairé."
+    },
+    "sunlit-arches-pool-h18a8f542b4": {
+      "title": "Une piscine sous des arches dorées",
+      "alt": "Une bouée orange flotte sur l’eau turquoise d’une piscine, et une arche jaune encadre un nuage blanc au loin.",
+      "description": "Les reflets de l’eau dansent sur les murs de la piscine déserte. Le jaune chaud qui occupe le haut de l’image fait ressortir les chiffres d’une horloge sombre.",
+      "seoTitle": "Fond d’écran dreamcore · Piscine aux arches jaunes | WallHaze",
+      "seoDescription": "Téléchargez ce fond d’écran vertical en PNG gratuit. Une bouée orange flotte sous les arches jaunes d’une piscine ouverte sur le ciel."
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Jusqu’à {credits} crédits de bienvenue pour les nouveaux comptes éligibles",
+    "welcomeOfferTerms": "Nouveaux comptes Google vérifiés uniquement, selon les disponibilités à l’inscription. Valables {days} jours après attribution, pour les images fixes uniquement. Aucun achat requis.",
     "loginTitle": "Connectez-vous à WallHaze",
     "loginSubtitle": "Accédez à votre compte, vos crédits et vos créations enregistrées.",
     "signupTitle": "Créez votre compte WallHaze",
@@ -1295,6 +1603,12 @@
     "googleLinkChecking": "Vérification de l'association Google…"
   },
   "wallet": {
+    "paidAvailable": "Crédits payants et non promotionnels",
+    "welcomeAvailable": "Crédits de bienvenue",
+    "welcomeExpiry": "Expiration : {date} UTC",
+    "welcomeImageOnly": "Images fixes uniquement. Utilisés avant les crédits payants.",
+    "resumeStudio": "Reprendre votre création",
+    "resumeStudioNote": "Restaure le texte et les réglages compatibles conservés dans cet onglet pendant deux heures. Sélectionnez à nouveau les images importées et tailles personnalisées. Vérifiez votre solde et confirmez la génération.",
     "eyebrow": "Crédits",
     "title": "Centre de crédits",
     "subtitle": "Un seul solde pour la génération de fonds d'écran IA — achetez des crédits ici, utilisez-les dans le Studio.",
@@ -1336,6 +1650,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {
+        "granted": "Crédits de bienvenue attribués",
+        "expired": "Crédits de bienvenue expirés"
+      },
       "purchase": "Achat de Credits",
       "generation": {
         "reserved": "Génération réservée",
@@ -1391,9 +1709,15 @@
     "orderId": "ID de commande",
     "orderPackage": "Forfait",
     "orderCreated": "Créé",
-    "orderStillPending": "Toujours en attente — actualisez plus tard."
+    "orderChecking": "Vérification du paiement…",
+    "orderUnverified": "Impossible de vérifier le paiement. Consultez vos commandes et vos débits avant de payer à nouveau.",
+    "orderPaid": "Paiement confirmé. Votre solde est affiché ci-dessous.",
+    "orderStopped": "Vérifiez la commande et vos débits avant de réessayer.",
+    "orderStillPending": "Le paiement est en attente. Actualisez la commande plus tard pour éviter un double paiement."
   },
   "creations": {
+    "cloudRestoreFailed": "Impossible de restaurer cette création. Revenez à Mes créations et réessayez.",
+    "cloudRestoreNote": "Le texte et les paramètres disponibles ont été restaurés. Sélectionnez à nouveau la référence si nécessaire. La taille personnalisée ou le mode source d’origine peuvent être indisponibles.",
     "eyebrow": "Mes créations",
     "title": "Mes créations",
     "subtitle": "Les fonds d'écran créés dans le Studio — les créations cloud de votre compte une fois connecté, ainsi que les enregistrements de cet appareil.",
@@ -1404,7 +1728,7 @@
     "localNotice": "Enregistré localement dans ce navigateur (jusqu'à 20 entrées). Sans sauvegarde ni synchronisation — effacer les données du navigateur les supprime.",
     "cloudNotice": "Les créations cloud appartiennent à votre compte lorsque vous êtes connecté. Les enregistrements locaux ci-dessous ne sont jamais envoyés automatiquement.",
     "download": "Télécharger",
-    "downloadSaved": "Création enregistrée dans vos téléchargements.",
+    "downloadSaved": "Téléchargement lancé",
     "againAction": "Créer à nouveau",
     "sizeLabel": "Taille",
     "deleteAction": "Supprimer",
@@ -1441,7 +1765,9 @@
     "retentionPolicy": "Les nouvelles créations cloud sont conservées 30 jours. Télécharge ce que tu veux garder.",
     "retentionDays": "{days, plural, =0 {Expire aujourd’hui} one {# jour restant} other {# jours restants}}",
     "retentionExpired": "Expiré — fichier cloud supprimé",
-    "retentionExpiredBody": "Cette création a dépassé la fenêtre de stockage de 30 jours. Le fichier cloud n’est plus disponible ; les copies téléchargées sur ton appareil ne sont pas affectées."
+    "retentionExpiredBody": "Cette création a dépassé la fenêtre de stockage de 30 jours. Le fichier cloud n’est plus disponible ; les copies téléchargées sur ton appareil ne sont pas affectées.",
+    "cloudLoadMore": "Charger plus de créations",
+    "cloudLoadedCount": "{count} créations chargées"
   },
   "about": {
     "eyebrow": "À propos",
@@ -1549,7 +1875,7 @@
       "Votre contrôle : vous pouvez révoquer à tout moment l’accès de WallHaze dans les autorisations de votre compte Google et déconnecter Google dans les paramètres de votre compte WallHaze. La révocation de l’accès ne supprime pas en elle-même votre compte WallHaze — voir la section 7."
     ],
     "cookiesTitle": "4. Cookies et authentification",
-    "cookiesBody": "Si vous donnez votre accord en bas de page, nous enregistrons ce choix dans le navigateur et activons Microsoft Clarity. Des cookies de mesure et des relectures de session peuvent servir à analyser les pages visitées, les sources de trafic, les clics et les tentatives de téléchargement. Nous refusons le stockage publicitaire. Vous pouvez retirer votre accord à tout moment en bas de page. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio.",
+    "cookiesBody": "Si vous donnez votre accord en bas de page, nous enregistrons ce choix dans le navigateur et activons Microsoft Clarity. Des cookies de mesure et des relectures de session peuvent servir à analyser les pages visitées, les sources de trafic, les clics et les tentatives de téléchargement. Nous refusons le stockage publicitaire. Vous pouvez retirer votre accord à tout moment en bas de page. Lorsque vous vous connectez, l’API définit un cookie de session HTTP-only, same-site et marqué Secure sur HTTPS. Il vous maintient connecté jusqu’à 30 jours ou jusqu’à votre déconnexion, et aucun jeton de session n’est jamais stocké dans le stockage local du navigateur. Le flux de connexion Google définit en outre un cookie d’état HTTP-only de courte durée (environ 10 minutes), limité au chemin OAuth, pour protéger l’aller-retour de redirection. Indépendamment des cookies, le stockage local de votre navigateur conserve des données propres à l’appareil : favoris, historique de génération et préférence de taille du Studio. L’historique des téléchargements de fonds gratuits reste dans ce navigateur. Vous pouvez l’effacer dans Mes créations.",
     "useTitle": "5. Comment nous utilisons les informations",
     "useBody": "Nous traitons les données décrites ci-dessus pour :",
     "useItems": [
@@ -2015,6 +2341,52 @@
     "recommendationReset": "Réglages recommandés restaurés."
   },
   "collections": {
+    "space": {
+      "title": "Fonds d’écran espace et galaxies",
+      "metaTitle": "Fonds d’écran de l’espace pour mobile et ordinateur",
+      "intro": "Sur l’écran verrouillé, essayez un astronaute ou une station au cœur d’une nébuleuse violette. Sur un écran large, laissez place à l’anneau lumineux d’un trou noir ou à des nuages turquoise.",
+      "metaDescription": "Des fonds d’écran de l’espace classés par appareil, des étoiles aux planètes et galaxies. Vérifiez les dimensions avant le téléchargement gratuit."
+    },
+    "relatedCollections": "Collections associées",
+    "sharedWallpapers": "{count} fonds en commun",
+    "tablet": {
+      "title": "Fonds gratuits pour tablette",
+      "metaTitle": "Fonds d’écran gratuits pour iPad et tablettes Android",
+      "intro": "Découvrez les originaux gratuits au format tablette. Vérifiez leurs dimensions et prévisualisez le rendu avant le téléchargement.",
+      "metaDescription": "Découvrez les originaux gratuits au format tablette. Vérifiez leurs dimensions et prévisualisez le rendu avant le téléchargement."
+    },
+    "1920x1080": {
+      "title": "Fonds d’écran 1920 × 1080",
+      "metaTitle": "Fonds d’écran Full HD 1920 × 1080 gratuits pour PC",
+      "intro": "Téléchargez des fonds horizontaux originaux. Chaque image de cette collection mesure exactement 1920 × 1080 pixels.",
+      "metaDescription": "Téléchargez des fonds horizontaux originaux. Chaque image de cette collection mesure exactement 1920 × 1080 pixels."
+    },
+    "sizeHelp": "Besoin d’une autre taille ? L’original reste intact ; utilisez l’outil gratuit pour exporter une copie adaptée.",
+    "sizeGuideLink": "Guide des tailles",
+    "nature": {
+      "title": "Fonds d’écran nature",
+      "metaTitle": "Fonds d’écran nature gratuits pour mobile et PC",
+      "intro": "Découvrez des forêts, montagnes, lacs, paysages sous-marins et aurores. Vérifiez les dimensions originales et téléchargez les images disponibles gratuitement, sans inscription.",
+      "metaDescription": "Forêts, montagnes, lacs, paysages sous-marins et aurores. Découvrez les dimensions et téléchargez les fonds originaux gratuits."
+    },
+    "dark": {
+      "title": "Fonds d’écran sombres",
+      "metaTitle": "Fonds d’écran sombres gratuits pour mobile et PC",
+      "intro": "Découvrez des montagnes sombres, châteaux gothiques, univers de dark fantasy et œuvres abstraites aux teintes profondes. Choisissez le format de votre écran et téléchargez l’original gratuitement.",
+      "metaDescription": "Montagnes sombres, châteaux gothiques, dark fantasy et art abstrait. Téléchargez gratuitement les fonds originaux au format de votre écran."
+    },
+    "phone": {
+      "title": "Fonds d’écran gratuits pour téléphone",
+      "metaTitle": "Fonds d’écran gratuits pour téléphone",
+      "intro": "Parcourez les fonds verticaux pour téléphone et téléchargez les originaux disponibles sans inscription.",
+      "metaDescription": "Parcourez les fonds verticaux pour téléphone et téléchargez les originaux disponibles sans inscription."
+    },
+    "desktop": {
+      "title": "Fonds d’écran gratuits pour ordinateur",
+      "metaTitle": "Fonds d’écran gratuits pour ordinateur",
+      "intro": "Trouvez des fonds horizontaux, vérifiez leur résolution d’origine et téléchargez-les gratuitement.",
+      "metaDescription": "Trouvez des fonds horizontaux, vérifiez leur résolution d’origine et téléchargez-les gratuitement."
+    },
     "browseLabel": "Collections à la une",
     "dreamcore": {
       "metaTitle": "Fonds d'écran dreamcore · Téléphone · Ordinateur",
@@ -2024,7 +2396,7 @@
       "counts": "Découvrez {phone} fonds d’écran dreamcore pour mobile et {desktop} pour ordinateur."
     },
     "anime": {
-      "metaTitle": "Fonds d'écran anime · Téléphone · Tablette · Ordinateur",
+      "metaTitle": "Fonds d’écran anime gratuits pour mobile et PC",
       "title": "Fonds d'écran anime",
       "intro": "Du chat endormi près d’une fenêtre sous la pluie au samouraï dans une forêt de bambous, retrouvez des scènes anime pour mobile, tablette et ordinateur.",
       "metaDescription": "Du chat endormi près d’une fenêtre sous la pluie au samouraï dans une forêt de bambous, retrouvez des scènes anime pour mobile, tablette et ordinateur.",
@@ -2035,7 +2407,7 @@
       }
     },
     "sci-fi": {
-      "metaTitle": "Fonds d'écran science-fiction · Téléphone · Ordinateur",
+      "metaTitle": "Fonds d’écran science-fiction pour mobile et PC",
       "title": "Fonds d'écran science-fiction",
       "intro": "Stations orbitales, planètes lointaines et villes illuminées. Choisissez un fond pour mobile ou ordinateur et vérifiez ses dimensions d’origine.",
       "metaDescription": "Stations orbitales, planètes lointaines et villes illuminées. Choisissez un fond pour mobile ou ordinateur et vérifiez ses dimensions d’origine."
@@ -2068,7 +2440,7 @@
     "manual": "Copier ce lien"
   },
   "resizer": {
-    "title": "Redimensionner un fond d’écran et simuler le verrouillage",
+    "title": "Redimensionner un fond d’écran gratuitement",
     "intro": "Recadrez gratuitement une photo et vérifiez la position de l’horloge. Votre photo reste dans le navigateur. Aucun compte ni crédit requis.",
     "choose": "Choisir une photo",
     "original": "Original",
@@ -2091,5 +2463,19 @@
     "preview": "Aperçu du recadrage",
     "guideTitle": "Adapter la photo à votre écran",
     "guide": "Sélectionnez la résolution ou renseignez la largeur et la hauteur en pixels. Ajustez le zoom et la position pour dégager l’horloge. Celle-ci apparaît uniquement dans l’aperçu en mode portrait. Le JPG inclut seulement la photo recadrée. Les zones transparentes sont noires."
+  },
+  "savedWallpapers": {
+    "title": "Fonds enregistrés",
+    "local": "Dans ce navigateur uniquement, jusqu’à 100 éléments. Sans synchronisation ni sauvegarde.",
+    "empty": "Aucun fond enregistré pour le moment.",
+    "browse": "Parcourir les fonds",
+    "save": "Enregistrer le fond",
+    "remove": "Retirer des favoris",
+    "view": "Voir les fonds enregistrés",
+    "added": "Fond enregistré sur cet appareil.",
+    "removed": "Fond retiré des favoris.",
+    "limit": "La liste est pleine. Retirez d’abord un élément.",
+    "unavailable": "Le stockage du navigateur est indisponible. Réessayez.",
+    "withdrawn": "Fond désormais indisponible"
   }
 }

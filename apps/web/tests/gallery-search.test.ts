@@ -24,7 +24,7 @@ describe("free wallpaper discovery", () => {
   it("only lists cleared works, once each, in nonempty native groups", () => {
     const urls = new Set(sitemap().map((item) => item.url));
     expect(WALLPAPER_COLLECTIONS.map((c) => c.slug)).toEqual(
-      expect.arrayContaining(["dreamcore", "anime", "sci-fi", "cyberpunk"])
+      expect.arrayContaining(["dreamcore", "anime", "sci-fi", "cyberpunk", "phone", "desktop"])
     );
     for (const collection of WALLPAPER_COLLECTIONS) {
       const items = getCollectionWallpapers(collection);
@@ -44,6 +44,14 @@ describe("free wallpaper discovery", () => {
         expect(urls.has(absoluteLocaleUrl(locale, `/wallpapers/collections/${collection.slug}`))).toBe(true);
       }
     }
+  });
+
+  it("collects galaxy artwork across styles without equating all science fiction with space", () => {
+    const collection = WALLPAPER_COLLECTIONS.find(c => c.slug === "space")!;
+    const ids = getCollectionWallpapers(collection).map(w => w.id);
+    expect(ids).toEqual(expect.arrayContaining(["nebula-drift", "astral-drift", "b2-galaxy-river-mountain"]));
+    expect(ids).not.toContain("hypercar-scifi-city");
+    expect(ids).not.toContain("deep-sea-glow-cosmos");
   });
 
   it("sends spotlights to matching collections or valid gallery filters", () => {

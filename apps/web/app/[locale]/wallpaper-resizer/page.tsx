@@ -7,6 +7,7 @@ import { absoluteLocaleUrl, pageMetadata } from "@/lib/seo";
 import { shareImages } from "@/lib/share-metadata";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
 import Header from "@/components/Header";
+import ToolStudioCta from "@/components/ToolStudioCta";
 import Footer from "@/components/Footer";
 import SharePage from "@/components/SharePage";
 import WallpaperResizer from "@/components/WallpaperResizer";
@@ -59,7 +60,8 @@ export default async function ResizerPage({ params }: Props) {
           <p>{t("guide")}</p>
           <Link href="/wallpapers" className="inline-block text-violet-300 hover:underline">{tGallery("exploreGallery")} →</Link>
         </section>
-      </main>
+        <ToolStudioCta />
+    </main>
       <Footer />
     </div>
   );

@@ -6,7 +6,8 @@ import { downloadImage, timestampedBaseName } from "@/lib/download";
 import type { DeviceCategory } from "@/lib/media";
 import { apiRequest } from "@/lib/api/client";
 import { Link } from "@/i18n/navigation";
-import { trackDownloadResult, trackGalleryEvent } from "@/lib/gallery-events";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import Button from "./ui/Button";
 import ToastStack, { type ToastItem } from "./ui/Toast";
 
@@ -48,6 +49,13 @@ export default function WallpaperDownloadButton({
   const tCommon = useTranslations("common");
   const tUi = useTranslations("ui");
   const [downloading, setDownloading] = useState(false);
+  const [ready, setReady] = useState(false);
+  // The SSR button has no click handler until hydration. Do not offer an
+  // actionable control until the client can actually start a download.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser hydration readiness
+    setReady(true);
+  }, []);
   const [toasts, setToasts] = useState<readonly ToastItem[]>([]);
 
   const [started, setStarted] = useState(false);
@@ -94,16 +102,13 @@ export default function WallpaperDownloadButton({
     setToasts((current) => current.filter((toast) => toast.id !== id));
 
   const handleDownload = async () => {
-    if (downloading) return;
-    const fields = { wallpaper_id: wallpaperId, device, surface: "detail" } as const;
-    if (device) trackGalleryEvent("download_click", fields);
+    if (!ready || downloading) return;
     setDownloading(true);
     try {
-      const outcome = await downloadImage({
-        url: image,
-        baseName: timestampedBaseName(`wallhaze-${wallpaperId}`),
-      });
-      if (device) trackDownloadResult(outcome, fields);
+      // Only public catalog entries have a device. Community files stay separate.
+      const outcome = device
+        ? await downloadWallpaper("image", wallpaperId, "detail")
+        : await downloadImage({ url: image, baseName: timestampedBaseName(`wallhaze-${wallpaperId}`) });
       if (outcome === "downloaded") {
         if (device) setStarted(true);
         setToasts((current) => [
@@ -126,7 +131,6 @@ export default function WallpaperDownloadButton({
         ]);
       }
     } catch {
-      if (device) trackDownloadResult("failed", fields);
       // downloadImage never rejects by design; any surprise failure still
       // gets an honest error toast instead of an unhandled rejection.
       setToasts((current) => [
@@ -143,6 +147,7 @@ export default function WallpaperDownloadButton({
       <Button
         variant={variant}
         onClick={handleDownload}
+        disabled={!ready}
         loading={downloading}
         aria-label={downloading ? t("downloading") : undefined}
       >

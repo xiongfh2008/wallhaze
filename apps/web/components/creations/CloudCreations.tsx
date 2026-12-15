@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { creationRestoreHref, saveCreationTicket } from "@/lib/studio/creation-restore";
 import EmptyState from "@/components/ui/EmptyState";
 import Button from "@/components/ui/Button";
 import WallpaperImage from "@/components/WallpaperImage";
@@ -20,13 +21,15 @@ import { formatExpiryDate, retentionDisplay } from "@/lib/retention";
 
 type MediaFilter = "all" | "image" | "video";
 
-function againHref(item: CloudCreation): string {
-  const params = new URLSearchParams();
-  if (item.mediaType === "video") params.set("media", "video");
-  if (item.prompt) params.set("prompt", item.prompt.slice(0, 800));
-  if (item.styleId) params.set("style", item.styleId);
-  const query = params.toString();
-  return `/studio${query ? `?${query}` : ""}`;
+function normalizeCreations(items: CloudCreation[]): CloudCreation[] {
+  return items.filter(item => item.status === "succeeded").map(item => ({
+    ...item,
+    mediaType: item.mediaType ?? (item.imageUrl ? "image" : "video"),
+    imageUrl: item.imageUrl ? resolveApiUrl(item.imageUrl) ?? item.imageUrl : null,
+    videoUrl: item.videoUrl ? resolveApiUrl(item.videoUrl) ?? item.videoUrl : null,
+    videoDownloadUrl: item.videoDownloadUrl ? resolveApiUrl(item.videoDownloadUrl) ?? item.videoDownloadUrl : null,
+    posterUrl: item.posterUrl ? resolveApiUrl(item.posterUrl) ?? item.posterUrl : null,
+  }));
 }
 
 /**
@@ -40,8 +43,11 @@ export default function CloudCreations() {
   const tCommon = useTranslations("common");
   const tStyles = useTranslations("styleLabels");
   const locale = useLocale();
+  const router = useRouter();
   const [items, setItems] = useState<CloudCreation[] | null>(null);
   const [filter, setFilter] = useState<MediaFilter>("all");
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [state, setState] = useState<"hidden" | "loading" | "ready" | "error">(
     CREATION_SERVICES_CONFIGURED ? "loading" : "hidden"
   );
@@ -66,36 +72,40 @@ export default function CloudCreations() {
         setState("error");
         return;
       }
-      setItems(
-        page.data.items
-          .filter((item) => item.status === "succeeded")
-          .map((item) => {
-            const mediaType: "image" | "video" =
-              item.mediaType ?? (item.imageUrl ? "image" : "video");
-            return {
-              ...item,
-              mediaType,
-              imageUrl: item.imageUrl
-                ? resolveApiUrl(item.imageUrl) ?? item.imageUrl
-                : null,
-              videoUrl: item.videoUrl
-                ? resolveApiUrl(item.videoUrl) ?? item.videoUrl
-                : null,
-              videoDownloadUrl: item.videoDownloadUrl
-                ? resolveApiUrl(item.videoDownloadUrl) ?? item.videoDownloadUrl
-                : null,
-              posterUrl: item.posterUrl
-                ? resolveApiUrl(item.posterUrl) ?? item.posterUrl
-                : null,
-            };
-          })
-      );
+      setItems(normalizeCreations(page.data.items));
+      setNextCursor(page.data.nextCursor);
       setState("ready");
     })();
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const handleAgain = (item: CloudCreation) => {
+    try {
+      if (saveCreationTicket(window.sessionStorage, item.id, item.mediaType)) {
+        router.push(creationRestoreHref(item.mediaType));
+        return;
+      }
+    } catch { /* storage or navigation unavailable */ }
+    setNotice({tone:"warning",message:t("cloudRestoreFailed")});
+  };
+
+  const loadMore = async () => {
+    if (!nextCursor || loadingMore) return;
+    setLoadingMore(true); setNotice(null);
+    try {
+      const page = await creationsAdapter.listCreations(nextCursor);
+      if (!page.ok || page.data.nextCursor === nextCursor) { setNotice({ tone: "warning", message: t("cloudLoadFailed") }); return; }
+      setItems(current => {
+        const known = new Map((current ?? []).map(item => [item.id, item]));
+        for (const item of normalizeCreations(page.data.items)) if (!known.has(item.id)) known.set(item.id, item);
+        return [...known.values()];
+      });
+      setNextCursor(page.data.nextCursor);
+    } catch { setNotice({ tone: "warning", message: t("cloudLoadFailed") }); }
+    finally { setLoadingMore(false); }
+  };
 
   const counts = useMemo(() => {
     const all = items ?? [];
@@ -362,15 +372,7 @@ export default function CloudCreations() {
                       </span>
                     ) : null}
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      {expired ? null : isVideo && item.videoDownloadUrl ? (
-                        <a
-                          href={item.videoDownloadUrl}
-                          download
-                          className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-100 transition hover:border-white/35 hover:bg-white/10"
-                        >
-                          {t("download")}
-                        </a>
-                      ) : (
+                      {expired ? null : (
                         <Button
                           size="sm"
                           variant="secondary"
@@ -386,12 +388,13 @@ export default function CloudCreations() {
                       >
                         {t("cloudDeleteAction")}
                       </Button>
-                      <Link
-                        href={againHref(item)}
-                        className="text-xs text-violet-300 underline-offset-4 transition hover:text-violet-200 hover:underline"
+                      <button
+                        type="button"
+                        onClick={() => handleAgain(item)}
+                        className="text-xs text-violet-300 underline-offset-4 transition hover:text-violet-200 hover:underline focus-visible:ring-2 focus-visible:ring-violet-400"
                       >
                         {isVideo ? t("againVideoAction") : t("againAction")}
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </li>
@@ -400,6 +403,12 @@ export default function CloudCreations() {
           </ul>
         )
       ) : null}
+      {state === "ready" && nextCursor && (
+        <div className="mt-5 flex items-center gap-3">
+          <Button variant="secondary" loading={loadingMore} onClick={() => void loadMore()}>{loadingMore ? t("cloudLoading") : t("cloudLoadMore")}</Button>
+          <span className="text-xs text-zinc-500">{t("cloudLoadedCount", { count: counts.all })}</span>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { publicWelcomeOffer, type WelcomeCreditPolicy } from "./welcome-credits.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   createHash,
@@ -54,6 +55,7 @@ import {
  */
 
 export interface BusinessRoutesOptions {
+  welcome?: WelcomeCreditPolicy | null;
   db: Database;
   auth: AuthService;
   payments: PaymentService;
@@ -627,7 +629,8 @@ export async function businessRoutes(
 
   app.get("/v1/auth/oauth/google/status", async (_request, reply) => {
     reply.header("cache-control", "no-store");
-    return { google: oauth.provider.configured };
+    const offer = await publicWelcomeOffer(db,options.welcome,oauth.provider.configured).catch(()=>null);
+    return { google: oauth.provider.configured, ...(offer?{welcomeOffer:offer}:{}) };
   });
 
   app.get("/v1/auth/oauth/google/start", async (request, reply) => {
@@ -789,15 +792,25 @@ export async function businessRoutes(
         balance: number | string;
         reserved: number | string;
         updated_at: Date | string;
+        welcome_balance: number | string;
+        welcome_reserved: number | string;
+        welcome_expires_at: Date | string | null;
+        welcome_expired: boolean | null;
       }>(
-        "SELECT balance,reserved,updated_at FROM credit_wallets WHERE user_id=$1",
+        "SELECT balance,reserved,updated_at,welcome_balance,welcome_reserved,welcome_expires_at,welcome_expires_at<=now() AS welcome_expired FROM credit_wallets WHERE user_id=$1",
         [(request as AuthenticatedRequest).user.id]
       )
     ).rows[0];
+    const welcomeAvailable=row?Number(row.welcome_balance)-Number(row.welcome_reserved):0;
     return {
-      credits: row ? Number(row.balance) : 0,
+      credits: row ? Number(row.balance)-(row.welcome_expired?welcomeAvailable:0) : 0,
       reserved: row ? Number(row.reserved) : 0,
       updatedAt: row ? iso(row.updated_at) : null,
+      ...(row?.welcome_expires_at ? {
+        welcomeCredits: row.welcome_expired?0:welcomeAvailable,
+        paidCredits: Number(row.balance)-Number(row.reserved)-welcomeAvailable,
+        welcomeExpiresAt: iso(row.welcome_expires_at),
+      } : {}),
     };
   });
 

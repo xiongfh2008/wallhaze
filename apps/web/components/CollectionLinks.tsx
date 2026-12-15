@@ -29,7 +29,7 @@ export default function CollectionLinks({ showDevices = false }: { showDevices?:
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <h2 className="font-medium text-zinc-300">{t("byDevice")}</h2>
           {DEVICE_ORDER.map((device) => (
-            <Link key={device} href={`/wallpapers?device=${device}`} prefetch={false} className="text-violet-300 hover:underline">
+            <Link key={device} href={WALLPAPER_COLLECTIONS.some((c) => c.device === device) ? `/wallpapers/collections/${device}` : `/wallpapers?device=${device}`} prefetch={false} className="text-violet-300 hover:underline">
               {devices(device)}
             </Link>
           ))}

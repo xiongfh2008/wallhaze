@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { verifiedIntake } from "./reviewed-intake";
 import {
   formatAspectRatio,
   nativeDeviceFor,
@@ -56,7 +57,7 @@ describe("actual media dimensions", () => {
   });
 
   it("keeps every preset's declared metadata consistent with its pixels", () => {
-    expect(PRESET_WALLPAPERS).toHaveLength(113); // + 3 paper-sunshine batch (review-pending)
+    expect(PRESET_WALLPAPERS).toHaveLength(113 + verifiedIntake.length);
     for (const wallpaper of PRESET_WALLPAPERS) {
       expect(wallpaper.width, wallpaper.id).toBeGreaterThan(0);
       expect(wallpaper.height, wallpaper.id).toBeGreaterThan(0);

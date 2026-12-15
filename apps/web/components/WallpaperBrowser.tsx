@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { trackGalleryEvent, trackDownloadResult } from "@/lib/gallery-events";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
 import { collectionsForWallpaper } from "@/lib/collections";
 import { pixelQuery } from "@/lib/gallery-filters";
+import { FACETS, EMPTY_FACETS, matchesFacets, wallpaperTags, sortDocumentedReleases, type FacetGroup, type FacetSelection } from "@/lib/wallpaper-discovery";
 import { useTranslations } from "next-intl";
 import {
   PUBLIC_WALLPAPERS,
+  FEATURED_WALLPAPERS,
   styleCategoryOf,
   type PresetWallpaper,
 } from "@/lib/wallpapers";
@@ -25,10 +27,8 @@ import {
   toggleFavorite,
 } from "@/lib/favorites";
 import {
-  downloadImage,
   markDownloading,
   markDownloadFinished,
-  timestampedBaseName,
 } from "@/lib/download";
 import Input from "./ui/Input";
 import Select from "./ui/Select";
@@ -53,7 +53,7 @@ import { detectDeviceProfile, readScreenInfo } from "@/lib/studio/device";
    hardcoded against the style data. */
 
 type CategoryFilter = StyleCategory | "all";
-type SortId = "default" | "name";
+type SortId = "default" | "name" | "releases" | "featured";
 
 /** Cards revealed per "Load more" step. */
 const PAGE_SIZE = 60;
@@ -109,6 +109,8 @@ export default function WallpaperBrowser({
   const tGroups = useTranslations("groupLabels");
   const tDevices = useTranslations("devices");
   const tCollections = useTranslations("collections");
+  const discovery = useTranslations("wallpaperDiscovery");
+  const [facets, setFacets] = useState<FacetSelection>(EMPTY_FACETS);
 
   // Two-tier filter: category first, optional style refinement inside it.
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>(initialStyle ? styleCategoryOf(initialStyle) ?? "all" : "all");
@@ -125,8 +127,7 @@ export default function WallpaperBrowser({
   // Local search across title, style name and description. Purely client
   // side over the static preset list — no backend, no AI.
   const [query, setQuery] = useState(initialQuery);
-  // Presets carry no reliable creation-time field, so only the data order
-  // and the alphabetical order are offered — no fake "newest" sort.
+  // Only documented public releases have dates. Unknown dates are never fabricated.
   const [sort, setSort] = useState<SortId>("default");
   // Load-more pagination over the filtered list.
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -175,6 +176,7 @@ export default function WallpaperBrowser({
       ) {
         return false;
       }
+      if (!matchesFacets(wallpaper.id, facets)) return false;
       if (pixels) return `${wallpaper.width}x${wallpaper.height}` === pixels;
       if (trimmed) {
         const haystack = [
@@ -189,6 +191,7 @@ export default function WallpaperBrowser({
           ...collectionsForWallpaper(wallpaper).flatMap(({ slug }) => [
             slug, tCollections(`${slug}.title`),
           ]),
+          ...wallpaperTags(wallpaper.id).flatMap(tag => [tag, discovery(tag)]),
           wallpaper.canOfferDownload ? "free wallpapers" : "",
         ]
           .join(" ")
@@ -198,7 +201,7 @@ export default function WallpaperBrowser({
       return true;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- localized* close over stable translation functions
-  }, [query, deviceFilter, tWallpapers, tStyles, tDevices, tCollections]);
+  }, [query, deviceFilter, facets, tWallpapers, tStyles, tDevices, tCollections, discovery]);
 
   const visibleWallpapers = useMemo(() => {
     let list = matches.filter((wallpaper) =>
@@ -209,6 +212,11 @@ export default function WallpaperBrowser({
       list.sort((a, b) =>
         localizedTitle(a).localeCompare(localizedTitle(b))
       );
+    } else if (sort === "releases") {
+      list = sortDocumentedReleases(list);
+    } else if (sort === "featured") {
+      const featured = new Set(FEATURED_WALLPAPERS.map(item => item.id));
+      list.sort((a, b) => Number(featured.has(b.id)) - Number(featured.has(a.id)));
     } else if (deviceFilter === "all" && preferredDevice) {
       list = sortMediaForPreferredDevice(list, preferredDevice);
     }
@@ -239,12 +247,13 @@ export default function WallpaperBrowser({
     activeCategory !== "all" ||
     activeStyle !== null ||
     deviceFilter !== "all" ||
-    query.trim() !== "";
+    query.trim() !== "" || Object.values(facets).some(Boolean);
 
   const resetFilters = () => {
     setActiveCategory("all");
     setActiveStyle(null);
     setQuery("");
+    setFacets(EMPTY_FACETS);
     setVisibleCount(PAGE_SIZE);
     onDeviceReset?.();
   };
@@ -285,15 +294,9 @@ export default function WallpaperBrowser({
   // internal id (URL-safe, stable), never the remote URL or its query string.
   const handleDownloadGalleryWallpaper = async (wallpaper: PresetWallpaper) => {
     if (!wallpaper.canOfferDownload || !wallpaper.image || downloadingIds.has(wallpaper.id)) return;
-    const fields = { wallpaper_id: wallpaper.id, device: wallpaper.nativeDevices[0], surface: "gallery" } as const;
-    trackGalleryEvent("download_click", fields);
     setDownloadingIds((current) => markDownloading(current, wallpaper.id));
     try {
-      const outcome = await downloadImage({
-        url: wallpaper.image,
-        baseName: timestampedBaseName(`wallhaze-${wallpaper.id}`),
-      });
-      trackDownloadResult(outcome, fields);
+      const outcome = await downloadWallpaper("image", wallpaper.id, "gallery");
       if (outcome === "downloaded") {
         setToasts((current) =>
           pushToast(
@@ -312,7 +315,6 @@ export default function WallpaperBrowser({
         );
       }
     } catch {
-      trackDownloadResult("failed", fields);
       // Defensive: downloadImage is designed not to reject, but any surprise
       // failure must not surface as an unhandled promise rejection.
       setToasts((current) =>
@@ -392,12 +394,27 @@ export default function WallpaperBrowser({
             options={[
               { value: "default", label: t("sortDefault") },
               { value: "name", label: t("sortName") },
+              { value: "releases", label: discovery("releases") },
+              { value: "featured", label: discovery("featured") },
             ]}
             className="w-32 md:w-40"
           />
         </div>
       </div>
 
+      <div className="mb-4 flex flex-wrap items-end gap-3">
+        {(Object.keys(FACETS) as FacetGroup[]).map(group => (
+          <label key={group} className="text-xs text-zinc-400">
+            {discovery(group)}
+            <select value={facets[group]} onChange={event => { setFacets(old => ({ ...old, [group]: event.target.value })); setVisibleCount(PAGE_SIZE); }}
+              className="mt-1 block min-h-10 rounded-xl border border-white/15 bg-zinc-900 px-3 text-sm text-zinc-200">
+              <option value="">{t("allCategory")}</option>
+              {FACETS[group].filter(tag => PUBLIC_WALLPAPERS.some(item => wallpaperTags(item.id).some(value => value === tag))).map(tag => <option key={tag} value={tag}>{discovery(tag)}</option>)}
+            </select>
+          </label>
+        ))}
+        <p className="w-full text-xs text-zinc-500">{discovery("tagNote")}{sort === "releases" ? " " + discovery("dateNote") : ""}</p>
+      </div>
       {/* Category filter — derived from STYLE_GROUPS, only non-empty ones */}
       <div
         role="group"

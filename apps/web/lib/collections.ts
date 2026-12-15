@@ -1,6 +1,7 @@
 import { PUBLIC_WALLPAPERS, styleCategoryOf, type PresetWallpaper } from "@/lib/wallpapers";
 import type { StyleCategory, StyleId } from "@/lib/styles";
-import { DEVICE_ORDER } from "@/lib/media";
+import { wallpaperTags } from "@/lib/wallpaper-discovery";
+import { DEVICE_ORDER, type DeviceCategory } from "@/lib/media";
 
 /**
  * Each landing page must have at least eight matching downloadable works.
@@ -11,6 +12,11 @@ export interface WallpaperCollection {
   /** URL segment under /wallpapers/collections/. Stable — never rename lightly. */
   slug: string;
   coverId?: string;
+  device?: DeviceCategory;
+  /** Maintained editorial tags allow approved future imports to join automatically. */
+  tag?: ReturnType<typeof wallpaperTags>[number];
+  /** Exact original file dimensions; no resize or inferred resolution. */
+  exactSize?: {width:number;height:number};
   /** Style ids whose cleared artwork belongs to this collection. */
   styleIds?: readonly StyleId[];
   relatedIds?: readonly string[];
@@ -19,6 +25,20 @@ export interface WallpaperCollection {
 }
 
 const candidates: readonly WallpaperCollection[] = [
+  { slug: "phone", device: "phone" },
+  { slug: "desktop", device: "desktop" },
+  { slug: "tablet", device: "tablet" },
+  { slug: "1920x1080", exactSize: {width:1920,height:1080} },
+  {
+    slug: "nature", coverId: "forest-rays",
+    styleIds: ["nature", "mountain-lake", "deep-ocean", "aurora-nights", "macro-nature"],
+    relatedIds: ["dawn-lake", "poppy-field"],
+  },
+  {
+    slug: "dark", coverId: "gothic-castle-moonlight",
+    styleIds: ["dark", "gothic-horror", "dark-fantasy", "supernatural-horror"],
+  },
+  { slug: "space", coverId: "nebula-drift", tag: "space" },
   { slug: "dreamcore", coverId: "b2-magic-forest-clearing", styleIds: ["dreamcore"] },
   { slug: "anime", coverId: "b2-anime-festival-night", styleFamilies: ["anime"] },
   { slug: "sci-fi", coverId: "b2-galaxy-river-mountain", styleIds: ["sci-fi"] },
@@ -52,6 +72,9 @@ export function getCollection(slug: string): WallpaperCollection | null {
 
 function matches(collection: WallpaperCollection, wallpaper: PresetWallpaper) {
   if (!wallpaper.canPubliclyDisplay || !wallpaper.canOfferDownload || !wallpaper.image) return false;
+  if (collection.exactSize) return wallpaper.width===collection.exactSize.width && wallpaper.height===collection.exactSize.height;
+  if (collection.device) return wallpaper.nativeDevices.includes(collection.device);
+  if (collection.tag && wallpaperTags(wallpaper.id).includes(collection.tag)) return true;
   if (collection.relatedIds?.includes(wallpaper.id)) return true;
   if (collection.styleIds?.includes(wallpaper.styleId)) return true;
   const family = styleCategoryOf(wallpaper.styleId);
@@ -84,4 +107,10 @@ export function collectionGroups(collection: WallpaperCollection) {
     id: device,
     works: items.filter((item) => item.nativeDevices.includes(device)),
   })).filter((group) => group.works.length > 0);
+}
+
+/** Rank related collections by real shared downloadable works, excluding self. */
+export function relatedCollections(collection:WallpaperCollection,limit=4){
+ const ids=new Set(getCollectionWallpapers(collection).map(w=>w.id));
+ return WALLPAPER_COLLECTIONS.filter(x=>x.slug!==collection.slug).map(x=>({collection:x,shared:getCollectionWallpapers(x).filter(w=>ids.has(w.id)).length})).filter(x=>x.shared>0).sort((a,b)=>b.shared-a.shared).slice(0,limit);
 }

@@ -3,6 +3,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL, absoluteLocaleUrl, languageAlternates } from "@/lib/seo";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
 import { WALLPAPER_COLLECTIONS } from "@/lib/collections";
+import { publicLiveWallpapers } from "@/lib/public-live-wallpapers";
 import { getCommunityWorks } from "@/lib/community";
 
 /**
@@ -40,6 +41,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/wallpapers", priority: 0.9, changeFrequency: "weekly" },
+    ...(publicLiveWallpapers().length ? [{ path: "/live-wallpapers", priority: 0.7, changeFrequency: "monthly" as const }] : []),
+    { path: "/live-wallpaper-guide", priority: 0.6, changeFrequency: "monthly" },
+    ...publicLiveWallpapers().map(item => ({path: "/live-wallpapers/" + item.id, priority: 0.6, changeFrequency: "monthly" as const, image: item.poster})),
     // Curated thematic collections (Dreamcore, Anime) — only slugs defined
     // in lib/collections.ts; membership comes from the cleared public list.
     ...WALLPAPER_COLLECTIONS.map((collection) => ({
@@ -47,7 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       changeFrequency: "weekly" as const,
     })),
+    { path: "/wallpaper-guide", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/wallpaper-tools", priority: 0.7, changeFrequency: "monthly" },
     { path: "/wallpaper-resizer", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/wallpaper-size", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/gradient-wallpaper-generator", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/solid-color-wallpaper-generator", priority: 0.7, changeFrequency: "monthly" },
     { path: "/studio", priority: 0.8, changeFrequency: "weekly" },
     { path: "/community", priority: 0.8, changeFrequency: "weekly" },
     // FE09 content pages, including the effective legal pages. Deliberately

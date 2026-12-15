@@ -1,5 +1,7 @@
 ﻿﻿﻿﻿﻿﻿import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import { randomUUID } from "node:crypto";
+import { registerOpsDashboard, parseOpsUserIds } from "./business/ops-dashboard.js";
+import { welcomePolicy } from "./business/welcome-credits.js";
 import { corsOriginList, loadEnv, type ApiEnv } from "./config/env.js";
 import { AppError } from "./errors/app-error.js";
 import { errorPlugin, LEGACY_MESSAGES } from "./errors/error-handler.js";
@@ -390,9 +392,25 @@ export async function buildApp(
         secureCookies,
         options.upstreamFetch ?? fetch
       );
+    const welcome = welcomePolicy({
+        enabled: isFlagEnabled(env.WELCOME_CREDITS_ENABLED),
+        studioOpen: studioPublic && !generationPaused && generationMode === "live",
+        amount: env.WELCOME_CREDITS_AMOUNT,
+        dailyLimit: env.WELCOME_CREDITS_DAILY_LIMIT,
+        totalLimit: env.WELCOME_CREDITS_TOTAL_LIMIT,
+        validDays: env.WELCOME_CREDITS_VALID_DAYS,
+        platformCostLimit: env.PLATFORM_DAILY_COST_LIMIT_MICROS,
+        userCostLimit: env.USER_DAILY_COST_LIMIT_MICROS,
+      });
+    const auth = new AuthService(options.database, welcome);
+    if (isFlagEnabled(env.OPS_DASHBOARD_ENABLED)) {
+      const ids = parseOpsUserIds(env.OPS_DASHBOARD_USER_IDS);
+      if (ids.size) await registerOpsDashboard(app, {db:options.database,auth,userIds:ids});
+    }
     await app.register(businessRoutes, {
       db: options.database,
-      auth: new AuthService(options.database),
+      auth,
+      welcome,
       payments,
       storage,
       originAllowlist: buildOriginAllowlist(env),

@@ -201,13 +201,15 @@ function navLabels(scope: ParentNode): string[] {
 }
 
 describe("Header signed-out navigation", () => {
-  it("shows Explore + AI Studio + Pricing, Log in and Create Wallpaper", async () => {
+  it("shows Explore + Live Wallpapers + Tools + AI Studio + Pricing, Log in and Create Wallpaper", async () => {
     const view = await renderHeader();
 
     const nav = view.querySelector('nav[aria-label="Main"]');
     expect(nav).not.toBeNull();
     expect(navLabels(nav as Element)).toEqual([
       "Explore Wallpapers",
+      "Live Wallpapers",
+      "Tools",
       "AI Studio",
       "Pricing",
     ]);
@@ -244,6 +246,8 @@ describe("Header signed-out navigation", () => {
     expect(panel).not.toBeNull();
     expect(navLabels(panel as Element)).toEqual([
       "Explore Wallpapers",
+      "Live Wallpapers",
+      "Tools",
       "AI Studio",
       "Pricing",
     ]);
@@ -271,6 +275,8 @@ describe("Header signed-in navigation", () => {
     const nav = view.querySelector('nav[aria-label="Main"]');
     expect(navLabels(nav as Element)).toEqual([
       "Explore Wallpapers",
+      "Live Wallpapers",
+      "Tools",
       "AI Studio",
       "Pricing",
       "My Creations",
@@ -381,7 +387,7 @@ describe("Header signed-in navigation", () => {
     expect(view.querySelector('a[aria-label^="Available Credits"]')).toBeNull();
     expect(
       navLabels(view.querySelector('nav[aria-label="Main"]') as Element)
-    ).toEqual(["Explore Wallpapers", "AI Studio", "Pricing"]);
+    ).toEqual(["Explore Wallpapers", "Live Wallpapers", "Tools", "AI Studio", "Pricing"]);
     expect(linkByText(view, "Log in")).not.toBeNull();
   });
 
@@ -427,6 +433,6 @@ describe("Header signed-in navigation", () => {
     expect(linkByText(view, "Log in")).not.toBeNull();
     expect(
       navLabels(view.querySelector('nav[aria-label="Main"]') as Element)
-    ).toEqual(["Explore Wallpapers", "AI Studio", "Pricing"]);
+    ).toEqual(["Explore Wallpapers", "Live Wallpapers", "Tools", "AI Studio", "Pricing"]);
   });
 });

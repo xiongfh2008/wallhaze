@@ -99,6 +99,28 @@ interface PresetWallpaperSeed {
 }
 
 const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "sunlit-arches-pool-h18a8f542b4": { width: 941, height: 1672 },
+  "shooting-star-observatory-heaca8cc45a": { width: 941, height: 1672 },
+  "sea-turtle-light-shafts-hf719045b83": { width: 941, height: 1672 },
+  "sea-train-sunset-hc61a365094": { width: 941, height: 1672 },
+  "sakura-neon-rain-sports-car-hd2e775d370": { width: 941, height: 1672 },
+  "pastel-stairs-cloud-h7123439929": { width: 941, height: 1672 },
+  "paper-snowman-cardinal-h8e6543b57a": { width: 941, height: 1672 },
+  "misty-forest-waterfall-hd06d016d71": { width: 941, height: 1672 },
+  "maple-bridge-traveler-hbe5d37e05c": { width: 941, height: 1672 },
+  "lantern-lane-christmas-tree-h8b4f7feae8": { width: 941, height: 1672 },
+  "jellyfish-midnight-corridor-h0eae9db78c": { width: 941, height: 1672 },
+  "greenhouse-flower-keeper-h8779edbf90": { width: 941, height: 1672 },
+  "glacier-blue-rally-h1741db6505": { width: 941, height: 1672 },
+  "ginger-cat-koi-garden-hb5cdeeae5d": { width: 941, height: 1672 },
+  "fox-christmas-snow-globe-hef5714072e": { width: 941, height: 1672 },
+  "emerald-fastback-light-hf504e03c1e": { width: 941, height: 1672 },
+  "crimson-coupe-coastal-pass-ha2d16f8d95": { width: 941, height: 1672 },
+  "cloud-whale-wildflower-field-h2ff926ec7d": { width: 941, height: 1672 },
+  "christmas-velvet-bow-h20142c57de": { width: 941, height: 1672 },
+  "amber-ridge-caravan-h46b8f3d8e0": { width: 941, height: 1672 },
+  "amber-coupe-salt-flats-h477bd60d0f": { width: 941, height: 1672 },
+  "alpine-lake-sunrise-h759cb58638": { width: 941, height: 1672 },
   "sakura-nights": { width: 768, height: 1376 },
   "neon-rain": { width: 768, height: 1376 },
   "floating-isles": { width: 768, height: 1376 },
@@ -1262,6 +1284,28 @@ const SEEDS = [
     imageOverride: "/images/wallpapers/one-bright-step.png",
     license: "self-authored",
   },
+  {"id":"alpine-lake-sunrise-h759cb58638","title":"Alpine Lake at Sunrise","styleId":"nature","alt":"Snow-covered mountain peaks at sunrise above a turquoise lake, pine forest, low mist and wildflowers.","imageOverride":"/images/wallpapers/alpine-lake-sunrise-h759cb58638.png","license":"self-authored"},
+  {"id":"amber-coupe-salt-flats-h477bd60d0f","title":"Amber on the Salt Flats","styleId":"cinematic","alt":"An orange concept coupe with a dark glass roof casts a long shadow across cracked salt beside curved tire tracks.","imageOverride":"/images/wallpapers/amber-coupe-salt-flats-h477bd60d0f.png","license":"self-authored"},
+  {"id":"amber-ridge-caravan-h46b8f3d8e0","title":"Three Camels on an Amber Ridge","styleId":"nature","alt":"Three camels walk in single file along an orange dune, casting long shadows across the rippled sand.","imageOverride":"/images/wallpapers/amber-ridge-caravan-h46b8f3d8e0.png","license":"self-authored"},
+  {"id":"christmas-velvet-bow-h20142c57de","title":"Red Velvet Bow and Brass Bell","styleId":"minimalist","alt":"A red velvet bow holds a brass bell, a green sprig and three berries against a deep red surface.","imageOverride":"/images/wallpapers/christmas-velvet-bow-h20142c57de.png","license":"self-authored"},
+  {"id":"cloud-whale-wildflower-field-h2ff926ec7d","title":"A Whale Made of Clouds","styleId":"dreamcore","alt":"A white cloud shaped like a whale floats above a red bench on a grassy hill covered in daisies.","imageOverride":"/images/wallpapers/cloud-whale-wildflower-field-h2ff926ec7d.png","license":"self-authored"},
+  {"id":"crimson-coupe-coastal-pass-ha2d16f8d95","title":"Crimson Coupe on a Misty Coast","styleId":"cinematic","alt":"A deep red sports coupe in side view stands above breaking waves and foggy cliffs.","imageOverride":"/images/wallpapers/crimson-coupe-coastal-pass-ha2d16f8d95.png","license":"self-authored"},
+  {"id":"emerald-fastback-light-hf504e03c1e","title":"Emerald Fastback in a Shaft of Light","styleId":"cinematic","alt":"A dark green fastback coupe seen from the rear quarter reflects a diagonal beam of light on its chrome trim.","imageOverride":"/images/wallpapers/emerald-fastback-light-hf504e03c1e.png","license":"self-authored"},
+  {"id":"fox-christmas-snow-globe-hef5714072e","title":"A Fox Asleep in a Snow Globe","styleId":"3d-art","alt":"A curled orange fox sleeps under a tiny lit fir inside a glass globe on a wooden base.","imageOverride":"/images/wallpapers/fox-christmas-snow-globe-hef5714072e.png","license":"self-authored"},
+  {"id":"ginger-cat-koi-garden-hb5cdeeae5d","title":"Ginger Cat by the Koi Pond","styleId":"anime","alt":"An orange tabby sits on sunlit wooden steps watching two red-and-white koi in a turquoise pond.","imageOverride":"/images/wallpapers/ginger-cat-koi-garden-hb5cdeeae5d.png","license":"self-authored"},
+  {"id":"glacier-blue-rally-h1741db6505","title":"Ice Blue Rally Car in a Snow Drift","styleId":"cinematic","alt":"A pale blue rally car turns through flying snow with amber headlights and two round driving lights on.","imageOverride":"/images/wallpapers/glacier-blue-rally-h1741db6505.png","license":"self-authored"},
+  {"id":"greenhouse-flower-keeper-h8779edbf90","title":"The Little Greenhouse Gardener","styleId":"anime","alt":"A small robot with a sprout on its head pours water from a yellow can onto pink flowers in a sunny greenhouse.","imageOverride":"/images/wallpapers/greenhouse-flower-keeper-h8779edbf90.png","license":"self-authored"},
+  {"id":"jellyfish-midnight-corridor-h0eae9db78c","title":"A Jellyfish in the Midnight Hall","styleId":"dreamcore","alt":"A glowing pink jellyfish floats in a violet hallway above a thin layer of water that mirrors its tentacles.","imageOverride":"/images/wallpapers/jellyfish-midnight-corridor-h0eae9db78c.png","license":"self-authored"},
+  {"id":"lantern-lane-christmas-tree-h8b4f7feae8","title":"A Christmas Tree in the Snowy Village","styleId":"cinematic","alt":"A star shines above a lit fir between timber houses, with a sled beside a lantern in the snow.","imageOverride":"/images/wallpapers/lantern-lane-christmas-tree-h8b4f7feae8.png","license":"self-authored"},
+  {"id":"maple-bridge-traveler-hbe5d37e05c","title":"A Parasol on the Maple Bridge","styleId":"anime","alt":"A traveler in a teal coat carries a paper parasol across a red bridge above a green stream and rocks.","imageOverride":"/images/wallpapers/maple-bridge-traveler-hbe5d37e05c.png","license":"self-authored"},
+  {"id":"misty-forest-waterfall-hd06d016d71","title":"First Light at the Falls","styleId":"nature","alt":"Sunbeams pass through misty trees beside a tiered waterfall flowing over dark rock into an emerald pool.","imageOverride":"/images/wallpapers/misty-forest-waterfall-hd06d016d71.png","license":"self-authored"},
+  {"id":"paper-snowman-cardinal-h8e6543b57a","title":"The Snowman and the Red Cardinal","styleId":"3d-art","alt":"A red cardinal perches on the twig arm of a paper snowman wearing a red scarf and pom-pom hat.","imageOverride":"/images/wallpapers/paper-snowman-cardinal-h8e6543b57a.png","license":"self-authored"},
+  {"id":"pastel-stairs-cloud-h7123439929","title":"One Cloud Up","styleId":"dreamcore","alt":"A pale pink staircase rises from bright green hills into a lone white cloud beneath a clear blue sky.","imageOverride":"/images/wallpapers/pastel-stairs-cloud-h7123439929.png","license":"self-authored"},
+  {"id":"sakura-neon-rain-sports-car-hd2e775d370","title":"Sakura Neon Rain Sports Car","styleId":"cinematic","alt":"Dark sports coupe on a rain-soaked street with cherry blossoms, lanterns and a distant pagoda.","imageOverride":"/images/wallpapers/sakura-neon-rain-sports-car-hd2e775d370.png","license":"self-authored"},
+  {"id":"sea-train-sunset-hc61a365094","title":"Last Train by the Sea","styleId":"anime","alt":"A teal train follows a coastal curve beneath sunlit pink clouds, with orange flowers beside the path.","imageOverride":"/images/wallpapers/sea-train-sunset-hc61a365094.png","license":"self-authored"},
+  {"id":"sea-turtle-light-shafts-hf719045b83","title":"Sea Turtle in Sunlit Blue Water","styleId":"nature","alt":"A sea turtle with an olive and gold shell glides to the left under shafts of sunlight above a distant reef.","imageOverride":"/images/wallpapers/sea-turtle-light-shafts-hf719045b83.png","license":"self-authored"},
+  {"id":"shooting-star-observatory-heaca8cc45a","title":"A Shooting Star Above the Observatory","styleId":"anime","alt":"A woman wearing a red scarf watches a shooting star from a grassy ridge beside a domed observatory.","imageOverride":"/images/wallpapers/shooting-star-observatory-heaca8cc45a.png","license":"self-authored"},
+  {"id":"sunlit-arches-pool-h18a8f542b4","title":"Sunlit Pool Beneath Golden Arches","styleId":"dreamcore","alt":"An orange swim ring floats on clear turquoise water below yellow arches, with a white cloud framed at the far end.","imageOverride":"/images/wallpapers/sunlit-arches-pool-h18a8f542b4.png","license":"self-authored"},
 ] satisfies readonly PresetWallpaperSeed[];
 
 export const PRESET_WALLPAPERS: PresetWallpaper[] = SEEDS.map(resolveWallpaper);
@@ -1358,14 +1402,28 @@ export interface CreateSimilarVariant {
  * inside this module — it never travels in the URL and is never rendered
  * into an editable input.
  */
+/** Only original, downloadable gallery artwork is eligible for reference editing. */
+export function publicGalleryReference(slug: string | null | undefined): PresetWallpaper | null {
+  if (!slug) return null;
+  const work = PUBLIC_WALLPAPERS.find(w => w.id === slug);
+  return work?.canOfferDownload && work.license === "self-authored"
+    && work.image?.startsWith("/images/wallpapers/") ? work : null;
+}
+
+export const GENERIC_REFERENCE_VARIANT: CreateSimilarVariant = {
+  id: "reference",
+  label: "Reference-inspired variation",
+  prompt: "Create an original wallpaper inspired by the supplied reference artwork. Preserve its overall artistic medium, mood and harmonious color palette while making a distinct new composition. Adapt the layout to the selected device, with comfortable margins and a clean readable focal point. Keep the scene coherent and visually polished, without text, logos, watermarks or device frames.",
+};
+
 export function resolveCreateSimilarVariant(
   slug: string | null | undefined,
   variantId: string | null | undefined
 ): CreateSimilarVariant | null {
   if (!slug || !variantId) return null;
-  const variants = CREATE_SIMILAR_VARIANTS[slug];
-  if (!variants) return null;
-  return variants.find((variant) => variant.id === variantId) ?? null;
+  if (!publicGalleryReference(slug)) return null;
+  if (variantId === GENERIC_REFERENCE_VARIANT.id) return GENERIC_REFERENCE_VARIANT;
+  return CREATE_SIMILAR_VARIANTS[slug]?.find(variant => variant.id === variantId) ?? null;
 }
 
 export const CREATE_SIMILAR_VARIANTS: Record<

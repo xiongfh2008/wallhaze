@@ -35,6 +35,14 @@ afterEach(() => {
 });
 
 describe("downloadImage", () => {
+  it("does not report a known expired signature or HTML error as a download", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", API_BASE);
+    const fetchMock=vi.fn().mockResolvedValueOnce(new Response("expired",{status:403})).mockResolvedValueOnce(new Response("<html>error</html>",{status:200,headers:{"content-type":"text/html"}}));
+    vi.stubGlobal("fetch",fetchMock);
+    expect(await downloadImage({url:SIGNED_IMAGE,baseName:"x"})).toBe("failed");
+    expect(await downloadImage({url:SIGNED_IMAGE,baseName:"x"})).toBe("failed");
+    expect(document.querySelector("iframe")).toBeNull();
+  });
   it("downloads API media via hidden iframe when the blob fetch is CORS-blocked", async () => {
     vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", API_BASE);
     // The exact failure a CORS allowlist mismatch produces in the browser.

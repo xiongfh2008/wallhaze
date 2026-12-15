@@ -1,0 +1,135 @@
+name: WallHaze web validation
+
+on:
+  pull_request:
+    branches: [master, 'feat/wallpaper-growth-*']
+  push:
+    branches: ['feat/wallpaper-growth-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/web
+
+env:
+  CI: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Typecheck, lint, tests and rights
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Wallpaper import regression tests
+        run: npm run wallpapers:import:test
+      - name: SEO crawler URL regression tests
+        run: node --test scripts/seo-url-identity.test.mjs
+      - name: TypeScript
+        run: npm run typecheck
+      - name: ESLint
+        if: success() || failure()
+        run: npm run lint
+      - name: Vitest
+        if: success() || failure()
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ""
+        run: npm test
+      - name: Public media rights
+        if: success() || failure()
+        run: npm run rights:check
+
+  preview:
+    name: Cloudflare build and local SEO audit
+    env:
+      NEXT_PUBLIC_API_BASE_URL: https://api.wallhaze.invalid
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Build Cloudflare frontend (no deploy)
+        run: npm run build:vinext
+      - name: Install isolated Chromium test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wallhaze-browser" --no-save --package-lock=false playwright@1.58.2
+          "$RUNNER_TEMP/wallhaze-browser/node_modules/.bin/playwright" install --with-deps chromium
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/wallhaze-browser/node_modules/.bin/playwright" install chrome
+          fi
+          google-chrome --version
+      - name: Preview and crawl local HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start:vinext -- --host 127.0.0.1 --port 3100 --strictPort > /tmp/wallhaze-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent --max-time 3 http://127.0.0.1:3100/sitemap.xml > /tmp/wallhaze-sitemap.xml; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$preview_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != 1 ]; then
+            cat /tmp/wallhaze-preview.log
+            exit 1
+          fi
+          npm run seo:audit -- --base-url=http://127.0.0.1:3100 --label=ci --timeout=30000
+          WALLHAZE_BROWSER_CHANNEL=chrome WALLHAZE_PLAYWRIGHT="$RUNNER_TEMP/wallhaze-browser/node_modules/playwright" node scripts/browser-release-check.mjs
+      - name: Save audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallhaze-seo-audit
+          path: |
+            apps/web/docs/seo-audit/*ci*
+            /tmp/wallhaze-preview.log
+            /tmp/wallhaze-sitemap.xml
+            /tmp/wallhaze-browser-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  api:
+    name: API typecheck and isolated business tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test -- tests/welcome-credits.test.ts tests/auth-business.test.ts tests/wallet.test.ts tests/oauth-routes.test.ts tests/business-report.test.ts tests/ops-dashboard.test.ts

@@ -10,6 +10,7 @@
     "dev": "tsx watch src/server.ts",
     "worker": "node --import tsx src/worker.ts",
     "ops": "node --import tsx src/ops.ts",
+    "report:business": "node --import tsx src/business-report-cli.ts",
     "stop": "node scripts/stop.mjs",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
     "start": "node --import tsx src/server.ts",

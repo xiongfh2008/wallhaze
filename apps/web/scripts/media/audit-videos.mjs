@@ -1,3 +1,4 @@
+import { LIVE_DEMOS } from "../../lib/live-demos.ts";
 import { writeFile, mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,19 +7,10 @@ import { withHeadlessPage } from "./cdp.mjs";
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const outRoot = join(webRoot, "..", "..", "docs", "codex", "screenshots", "gallery-quality-upgrade", "video-frames");
 await mkdir(outRoot, { recursive: true });
-const demos = [
-  "night-sakura",
-  "neon-rain",
-  "star-drift",
-  "jellyfish-glow",
-  "aurora-veil",
-  "sunset-station",
-  "forest-light",
-  "flower-field",
-];
+const demos = LIVE_DEMOS.map(item => item.id);
 
 await withHeadlessPage(async ({ evaluate, call }) => {
-  await call("Page.navigate", { url: "http://localhost:3100/zh/wallpapers" });
+  await call("Page.navigate", { url: "http://localhost:3100/zh/live-wallpapers" });
   await new Promise((resolve) => setTimeout(resolve, 1200));
   const audit = [];
   for (const id of demos) {

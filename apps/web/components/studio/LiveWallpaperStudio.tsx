@@ -16,7 +16,7 @@ import {
 } from "@/lib/sizes";
 import { findStyle, type WallStyle } from "@/lib/styles";
 import { authAdapter } from "@/lib/api/auth";
-import { creditsAdapter, type CreditsPricing } from "@/lib/api/credits";
+import { creditsAdapter, videoSpendableCredits, type CreditsPricing } from "@/lib/api/credits";
 import { creationsAdapter, type CloudCreation } from "@/lib/api/creations";
 import { resolveApiUrl } from "@/lib/api/client";
 import {
@@ -30,6 +30,8 @@ import {
   type VideoGenerateOutcome,
 } from "@/lib/studio/video-executor";
 import { generationErrorKey } from "@/lib/studio/generation-error";
+import { readVideoCreditsDraft, saveVideoCreditsDraft, type VideoCreditsDraft } from "@/lib/studio/credits-resume";
+import { VIDEO_CREATION_RESTORE_EVENT } from "@/lib/studio/creation-restore";
 import { readStudioDraft, STUDIO_MODE_EVENT } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
 import StylePicker from "@/components/StylePicker";
@@ -41,6 +43,7 @@ import GenerationConfirmDialog, {
   type ConfirmationSummary,
 } from "@/components/studio/GenerationConfirmDialog";
 import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
+import { publicGalleryReference } from "@/lib/wallpapers";
 import { LIVE_DEMOS } from "@/lib/live-demos";
 import { formatAspectRatio, recommendVideoRatio } from "@/lib/media";
 import { detectDeviceProfile, readScreenInfo } from "@/lib/studio/device";
@@ -154,6 +157,8 @@ export default function LiveWallpaperStudio() {
     useState<VideoGenerationRequest | null>(null);
   const [pendingPrice, setPendingPrice] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const publicLoad = useRef<AbortController | null>(null);
+  const publicHandoff = useRef(false);
 
   const selectedStyle = styleId ? findStyle(styleId) : undefined;
   const selectedSource = sourceCreations.find(
@@ -242,7 +247,7 @@ export default function LiveWallpaperStudio() {
       if (cancelled) return;
       setWalletCredits(
         wallet.ok
-          ? Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0))
+          ? videoSpendableCredits(wallet.data)
           : null,
       );
       setAccountState("ready");
@@ -261,6 +266,89 @@ export default function LiveWallpaperStudio() {
     if (style) setStyleId(style.id);
     const requestedPrompt = params.get("prompt");
     if (requestedPrompt) setPrompt(requestedPrompt.slice(0, PROMPT_LIMIT));
+  }, []);
+
+  // Gallery handoff: the URL contains only a public artwork ID, never a user image or external URL.
+  /* eslint-disable react-hooks/set-state-in-effect -- one-shot validated navigation handoff */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("media") !== "video") return;
+    const art = publicGalleryReference(params.get("art"));
+    if (!art?.image) return;
+    const controller = new AbortController();
+    publicLoad.current = controller;
+    publicHandoff.current = true;
+    setSourceMode("image");
+    setStyleId(art.styleId);
+    const target = art.nativeDevices[0] ?? "phone";
+    setDevice(target);
+    setRatio(DEVICE_PRESET_RATIO[target]);
+    setDeviceMode("manual");
+    void (async () => {
+      try {
+        const response = await fetch(art.image!, { signal: controller.signal });
+        if (!response.ok) throw new Error("reference unavailable");
+        const blob = await response.blob();
+        const file = new File([blob], art.image!.split("/").pop() ?? "wallpaper.jpg", {type: blob.type});
+        if (classifyReferenceFile(file) || !mimeMatchesHeader(file.type, await readFileHeader(file))) throw new Error("invalid reference");
+        const url = await readAsDataUrl(file);
+        if (!controller.signal.aborted) {
+          setRefImage({ name: file.name, url });
+          setSourceCreationId(null);
+        }
+      } catch {
+        if (!controller.signal.aborted) setRefError(tGen("refReadFailed"));
+      }
+    })();
+    return () => controller.abort();
+  }, [tGen]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Restore only on an explicit Credits return. Images must be chosen again.
+  /* eslint-disable react-hooks/set-state-in-effect -- browser-only one-shot restore */
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("media") !== "video" || params.get("resume") !== "credits") return;
+    try {
+      const saved = readVideoCreditsDraft(window.sessionStorage, true);
+      if (!saved) return;
+      publicLoad.current?.abort();
+      publicHandoff.current = true;
+      setPrompt(saved.prompt);
+      setMotionPrompt(saved.motionPrompt);
+      setStyleId(saved.styleId ? findStyle(saved.styleId)?.id ?? null : null);
+      setDevice(saved.device);
+      setRatio(saved.ratio);
+      setDuration(saved.duration);
+      setDeviceMode("manual");
+      setSourceMode(saved.sourceMode);
+      setRefImage(null);
+      setSourceCreationId(null);
+    } catch { /* no storage */ }
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // A cloud-history restore arrives only after an owner-scoped lookup.
+  // It is an editable draft, not an instruction to submit or spend Credits.
+  useEffect(() => {
+    const restore = (event: Event) => {
+      const saved = (event as CustomEvent<VideoCreditsDraft>).detail;
+      if (!saved) return;
+      publicLoad.current?.abort();
+      setPrompt(saved.prompt);
+      setMotionPrompt(saved.motionPrompt);
+      setStyleId(saved.styleId ? findStyle(saved.styleId)?.id ?? null : null);
+      setDevice(saved.device);
+      setRatio(saved.ratio);
+      setDuration(saved.duration);
+      setDeviceMode("manual");
+      setSourceMode("text");
+      setRefImage(null);
+      setSourceCreationId(null);
+      setRefError(null);
+    };
+    window.addEventListener(VIDEO_CREATION_RESTORE_EVENT, restore);
+    return () => window.removeEventListener(VIDEO_CREATION_RESTORE_EVENT, restore);
   }, []);
 
   // Automatic device fit. The recommendation is limited to ratios the current
@@ -318,6 +406,7 @@ export default function LiveWallpaperStudio() {
   useEffect(() => {
     const onMode = (event: Event) => {
       if ((event as CustomEvent<string>).detail !== "video") return;
+      if (publicHandoff.current) { publicHandoff.current = false; return; }
       const draft = readStudioDraft();
       if (!draft) return;
       if (draft.styleId && findStyle(draft.styleId)) {
@@ -368,6 +457,7 @@ export default function LiveWallpaperStudio() {
 
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
+    publicLoad.current?.abort();
     setRefError(null);
     const problem = classifyReferenceFile(file);
     if (problem === "format") {
@@ -519,6 +609,7 @@ export default function LiveWallpaperStudio() {
       return;
     }
     setSubmitting(true);
+    if (videoPricing?.mock === false) trackGalleryEvent("generation_confirmed",{surface:"studio",media_type:"video",device});
     setConfirmOpen(false);
     setErrorMessage(null);
     setStatus("generating");
@@ -537,7 +628,7 @@ export default function LiveWallpaperStudio() {
         const wallet = await creditsAdapter.getWallet();
         if (wallet.ok) {
           setWalletCredits(
-            Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0)),
+            videoSpendableCredits(wallet.data),
           );
         }
         return;
@@ -554,7 +645,7 @@ export default function LiveWallpaperStudio() {
       const wallet = await creditsAdapter.getWallet();
       if (wallet.ok) {
         setWalletCredits(
-          Math.max(0, wallet.data.credits - (wallet.data.reserved ?? 0)),
+          videoSpendableCredits(wallet.data),
         );
       }
     } finally {
@@ -595,7 +686,7 @@ export default function LiveWallpaperStudio() {
                     type="button"
                     aria-pressed={sourceMode === mode}
                     disabled={busy}
-                    onClick={() => setSourceMode(mode)}
+                    onClick={() => { publicLoad.current?.abort(); setSourceMode(mode); }}
                     className={`rounded-md px-3 py-2 text-sm transition disabled:opacity-50 ${
                       sourceMode === mode
                         ? "bg-violet-500/25 text-white ring-1 ring-violet-400/50"
@@ -790,7 +881,7 @@ export default function LiveWallpaperStudio() {
                         <button
                           type="button"
                           disabled={busy}
-                          onClick={() => setRefImage(null)}
+                          onClick={() => { publicLoad.current?.abort(); setRefImage(null); }}
                           className="shrink-0 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 hover:border-white/25 hover:text-white disabled:opacity-50"
                         >
                           {t("sourceRemove")}
@@ -827,6 +918,7 @@ export default function LiveWallpaperStudio() {
                                 aria-pressed={selected}
                                 disabled={busy}
                                 onClick={() => {
+                                  publicLoad.current?.abort();
                                   setSourceCreationId(item.id);
                                   setRefImage(null);
                                 }}
@@ -1011,6 +1103,10 @@ export default function LiveWallpaperStudio() {
               priceCredits={price}
               balance={walletCredits}
               mock={videoPricing?.mock === true}
+              mediaType="video"
+              onTopUp={() => {
+                try { saveVideoCreditsDraft({prompt,motionPrompt,styleId,device,ratio:effectiveRatio,duration:effectiveDuration,sourceMode},window.sessionStorage); } catch { /* storage unavailable */ }
+              }}
             />
 
             <button

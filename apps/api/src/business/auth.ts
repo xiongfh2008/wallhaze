@@ -8,6 +8,7 @@ import {
 import { promisify } from "node:util";
 import type { Database } from "../db/database.js";
 import type { OAuthIdentity } from "./oauth.js";
+import { grantWelcomeCredits, type WelcomeCreditPolicy } from "./welcome-credits.js";
 import { AppError } from "../errors/app-error.js";
 
 const scrypt = promisify(scryptCallback) as (
@@ -266,7 +267,7 @@ export async function resetUserPassword(
 }
 
 export class AuthService {
-  constructor(private db: Database) {}
+  constructor(private db: Database, private welcome: WelcomeCreditPolicy | null = null) {}
 
   /** Registers a user with an empty wallet and an immediately active session. */
   async signUp(
@@ -386,6 +387,7 @@ export class AuthService {
           "INSERT INTO auth_accounts(id,user_id,provider,provider_account_id) VALUES($1,$2,$3,$4)",
           [randomUUID(), userId, identity.provider, identity.subject]
         );
+        await grantWelcomeCredits(tx, userId, identity.subject, this.welcome);
       });
     } catch (error) {
       // Concurrent callbacks for the same identity: the winner inserted the

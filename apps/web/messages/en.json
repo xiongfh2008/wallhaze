@@ -1,4 +1,148 @@
 {
+  "downloads": {
+    "title": "Download history",
+    "hint": "The last {count} free wallpaper attempts in this browser. Started means the download was handed to your browser. Check your files to confirm it finished.",
+    "empty": "No downloads yet.",
+    "clear": "Clear history",
+    "confirm": "Clear this browser’s wallpaper download history? Your files and favorites will stay intact.",
+    "again": "Download again",
+    "remove": "Remove",
+    "busy": "Starting…",
+    "started": "Download started",
+    "opened": "Opened in a new tab",
+    "failed": "Download failed",
+    "image": "Image",
+    "video": "Video",
+    "creations": "AI images and videos"
+  },
+  "liveGallery": {
+    "browseAll": "Browse all {count} live wallpapers",
+    "categories": "Categories",
+    "fantasy": "Fantasy & gothic",
+    "anime": "Anime & mecha",
+    "future": "Sci-fi & cyberpunk",
+    "detailTitle": "{name} – Free live wallpaper",
+    "detailDescription": "Preview and download {name}, an original silent {width} × {height} MP4 loop for desktop wallpaper. No Credits required for the download.",
+    "related": "More live wallpapers",
+    "guideTitle": "How to set a live wallpaper",
+    "guideIntro": "Download an MP4 first, then use a compatible system feature or wallpaper app. WallHaze does not install wallpapers on your device.",
+    "windows": "Download the MP4 and open it in a compatible video wallpaper app such as Lively Wallpaper. Select the video and the target monitor, then apply. Windows static wallpaper settings alone do not install an MP4.",
+    "mac": "macOS offers built-in animated aerials, but its usual wallpaper picker is not a general MP4 installer. For a downloaded MP4, use a compatible video wallpaper app and check the macOS version and permissions.",
+    "android": "On supported Samsung Galaxy models, open Gallery, choose the downloaded video, and use the wallpaper option for the Lock screen. Other Android devices vary; use a supported system feature or compatible app. A landscape video may crop on phones.",
+    "ios": "On supported iOS versions, use a compatible workflow to convert the MP4 to a Live Photo and save it to Photos. In Settings > Wallpaper, add a new wallpaper and choose the Live Photo for the Lock Screen. A plain MP4 is not a Live Photo; motion depends on iOS and device support.",
+    "source": "Read the official or project guide",
+    "battery": "Motion wallpapers may use more battery and processing power. Pause animation when on battery if the app supports it. The current free videos are landscape desktop originals.",
+    "animate": "Animate this wallpaper · Credits required",
+    "title": "Free Live Wallpapers",
+    "intro": "Preview and download original silent MP4 loops for desktop screens. No account or AI credits required for these downloads.",
+    "staticLink": "Browse static wallpapers",
+    "setupTitle": "Set a live wallpaper",
+    "create": "Create your own live wallpaper · Credits required",
+    "note": "These are existing AI-generated videos, not new generations. Use a compatible wallpaper application or operating system feature; the MP4 itself does not install a wallpaper.",
+    "haunted-manor": "Haunted Manor",
+    "sakura-night-anime": "Sakura Night",
+    "seoul-neon-rain": "Seoul Neon Rain",
+    "mecha-awakening": "Mecha Awakening",
+    "interstellar-frontier": "Interstellar Frontier",
+    "dragon-realm": "Dragon Realm"
+  },
+  "wallpaperDiscovery": {
+    "color": "Color",
+    "scene": "Scene / subject",
+    "mood": "Mood",
+    "blue": "Blue",
+    "purple": "Purple",
+    "pink": "Pink",
+    "black": "Black",
+    "yellow": "Yellow",
+    "night": "Night",
+    "rain": "Rain",
+    "forest": "Forest",
+    "ocean": "Ocean",
+    "animals": "Animals",
+    "characters": "Characters",
+    "vehicles": "Vehicles",
+    "cozy": "Cozy",
+    "dreamy": "Dreamy",
+    "playful": "Playful",
+    "dark": "Dark",
+    "releases": "Documented releases first (within each device)",
+    "featured": "Editor's picks first (within each device)",
+    "tagNote": "Editorial tags describe visible subjects and stated colors; unknown attributes are not guessed.",
+    "dateNote": "Release dates are not known for every image.",
+    "green": "Green",
+    "red": "Red",
+    "orange": "Orange",
+    "white": "White",
+    "city": "City",
+    "space": "Space",
+    "mountains": "Mountains",
+    "water": "Water",
+    "sky": "Sky",
+    "flowers": "Flowers",
+    "architecture": "Architecture",
+    "abstract": "Abstract",
+    "desert": "Desert"
+  },
+  "wallpaperTools": {
+    "palettes": "Color presets",
+    "sunset": "Sunset",
+    "ocean": "Ocean",
+    "pastel": "Pastel",
+    "forest": "Forest",
+    "dark": "Dark",
+    "hexError": "Enter a valid six-digit HEX color, such as #AABBCC.",
+    "modelHeading": "Selected device models",
+    "modelNote": "Official display pixel dimensions in portrait orientation. These are starting points for wallpaper cropping; OS scaling, zoom and layout can change the visible area. Specifications checked December 14, 2026.",
+    "source": "Manufacturer specs",
+    "setupTitle": "How to set a wallpaper",
+    "setupIntro": "Save an image from WallHaze or create one with the free tools. Follow the instructions for your device; names can vary by operating system version.",
+    "setupIos": "On iPhone, open Wallpaper in Settings. Add a new wallpaper from your photos, adjust the crop, then choose the lock and home screen arrangement.",
+    "setupAndroid": "On Pixel, touch and hold an empty area on the home screen, open Wallpaper & style, select a new image and choose the screen to apply it to. Other Android phones may have different menus.",
+    "setupWindows": "In Windows, open Personalization in Settings and choose a picture for the background. You can also right-click a saved image and set it as the desktop background.",
+    "setupMac": "On Mac, open Wallpaper in System Settings and add or select your saved photo. Check the display fit before closing settings.",
+    "setupTip": "Start with your screen resolution, preview the crop and keep important subjects clear of clocks and icons. Enlarging a small original does not add real detail.",
+    "hubTitle": "Free Wallpaper Tools",
+    "hubIntro": "Resize, preview, find screen sizes, or make a color background. All four tools work in your browser without AI credits.",
+    "resizerTitle": "Wallpaper resizer & preview",
+    "resizerIntro": "Crop your image to fit a screen and check a simulated lock screen before saving.",
+    "studioTitle": "Want a personalized artwork?",
+    "studioIntro": "Explore AI Studio to create a wallpaper in your own style. AI generation uses credits; free tools remain free.",
+    "studioAction": "Explore AI Studio",
+    "deviceSizeTitle": "Resize for another device",
+    "customSize": "Custom size",
+    "openTool": "Open tool",
+    "gradientTitle": "Gradient Wallpaper Generator",
+    "gradientIntro": "Make a free custom gradient wallpaper in your browser. Choose two colors, direction and exact output size.",
+    "solidTitle": "Solid Color Wallpaper Generator",
+    "solidIntro": "Create a single-color phone or desktop background in a supported size and download a free PNG.",
+    "colorGuide": "Choose colors and a canvas size, preview the result, then download the PNG. Set it as your background using your device settings.",
+    "firstColor": "Color",
+    "secondColor": "Second color",
+    "angle": "Angle",
+    "width": "Width",
+    "height": "Height",
+    "limits": "Use whole numbers from 64 to 4096 px per side, up to 12 megapixels.",
+    "preview": "Wallpaper preview",
+    "download": "Download PNG",
+    "loading": "Preparing…",
+    "started": "Download started.",
+    "exportError": "Could not export the image. Try a smaller size.",
+    "clock": "Preview lock screen clock",
+    "sizeTitle": "Wallpaper Size Guide & Finder",
+    "sizeIntro": "Find common phone, tablet and desktop wallpaper sizes, estimate your screen resolution and crop an image to fit.",
+    "estimateNote": "Your browser estimates resolution; scaling, orientation and device settings may change the result.",
+    "estimate": "Estimate my screen size",
+    "presetHeading": "Common wallpaper sizes",
+    "presetNote": "Example canvas sizes, not a guarantee of fit for every device. Check your display settings.",
+    "device": "Device",
+    "resolution": "Resolution (px)",
+    "resize": "Resize & preview",
+    "guideHeading": "How to fit a wallpaper",
+    "sizeGuide": "Choose your screen width and height in pixels. Preview the crop before exporting. A different ratio may crop edges; enlarging may soften detail.",
+    "privacyNote": "The tools run locally in your browser. No image upload, account, credits or AI generation required.",
+    "error": "Could not estimate the screen size."
+  },
   "meta": {
     "homeTitle": "Free Aesthetic Wallpapers for Phone & Desktop | WallHaze",
     "homeDescription": "Browse anime, dreamcore and sci-fi wallpapers for phones, tablets and desktops. Preview the fit and download original images for free. No sign-up required.",
@@ -43,6 +187,8 @@
     "detailTitleSuffix": "Free Wallpaper"
   },
   "nav": {
+    "liveWallpapers": "Live Wallpapers",
+    "tools": "Tools",
     "mainAria": "Main",
     "mobileAria": "Mobile",
     "studio": "AI Studio",
@@ -216,6 +362,12 @@
     "resize": "Resize & preview"
   },
   "detail": {
+    "fileFacts": "File facts",
+    "fileSummary": "{title} is a {width} × {height} {format} wallpaper. Native format: {devices}.",
+    "fileSize": "Original file size: {size} KiB.",
+    "freePersonal": "Free original download for permitted personal use; no registration required.",
+    "displayOnly": "Available to view only; original download is not offered.",
+    "setupGuide": "Wallpaper setup guide",
     "backToGallery": "Back to Gallery",
     "download": "Download",
     "downloading": "Downloading…",
@@ -327,7 +479,7 @@
     "openImage": "Open image",
     "download": "Download",
     "downloading": "Downloading…",
-    "downloadSaved": "Wallpaper saved to your downloads.",
+    "downloadSaved": "Download started",
     "restoreConfirm": "Reuse these settings? Your current prompt will be replaced.",
     "clearHistoryConfirm": "Clear all generation history? This cannot be undone.",
     "restoreTitle": "Reuse these settings",
@@ -1198,9 +1350,165 @@
       "title": "One Bright Step",
       "alt": "A cheerful short-haired anime girl steps forward in a white T-shirt, flowing blue skirt and sneakers, with a colorful crossbody bag on cream paper.",
       "description": "A sunny full-body character sketch with bouncy brown hair, an easy smile, playful pen strokes and tiny color splashes on paper."
+    },
+    "alpine-lake-sunrise-h759cb58638": {
+      "title": "Alpine Lake at Sunrise",
+      "alt": "Snow-covered mountain peaks at sunrise above a turquoise lake, pine forest, low mist and wildflowers.",
+      "description": "An AI-created alpine landscape with warm sunrise light on snowy peaks, a quiet turquoise lake and mist among the evergreens. Its near-9:16 vertical composition leaves open sky for a phone lock screen. Original: 941 × 1672 pixels.",
+      "seoTitle": "Alpine Lake Sunrise Nature Phone Wallpaper | WallHaze",
+      "seoDescription": "Explore a calm mountain lake wallpaper with snowy peaks, pine trees and golden morning light. Vertical original: 941 × 1672 pixels."
+    },
+    "amber-coupe-salt-flats-h477bd60d0f": {
+      "title": "Amber on the Salt Flats",
+      "alt": "An orange concept coupe with a dark glass roof casts a long shadow across cracked salt beside curved tire tracks.",
+      "description": "A high angle turns the coupe and its tracks into a sharp diagonal. The warm bodywork stands out against the blue-grey ground, with open space above the car.",
+      "seoTitle": "Minimalist Orange Car Phone Wallpaper on Salt Flats | WallHaze",
+      "seoDescription": "A sleek orange concept car seen from above in low sunlight. Its dark roof and curved tracks stand out against the textured salt flat."
+    },
+    "amber-ridge-caravan-h46b8f3d8e0": {
+      "title": "Three Camels on an Amber Ridge",
+      "alt": "Three camels walk in single file along an orange dune, casting long shadows across the rippled sand.",
+      "description": "A trail of tracks meets the bright ridge. Beyond the camels, the edge of a much taller dune curves into a fine line of light.",
+      "seoTitle": "Desert Phone Wallpaper with Camels on Golden Dunes | WallHaze",
+      "seoDescription": "Get a free portrait PNG of three camels crossing a sunlit sand ridge. Warm orange dunes and violet shadows fill this imagined desert landscape."
+    },
+    "christmas-velvet-bow-h20142c57de": {
+      "title": "Red Velvet Bow and Brass Bell",
+      "alt": "A red velvet bow holds a brass bell, a green sprig and three berries against a deep red surface.",
+      "description": "Soft shadows pick out the folds of velvet. The knot sits below the middle so the upper half stays a quiet field of red.",
+      "seoTitle": "Red Christmas Bow Phone Wallpaper with a Brass Bell | WallHaze",
+      "seoDescription": "Download this free burgundy Christmas wallpaper in portrait PNG format. A velvet ribbon, pine needles and a tiny bell sit below the clock area."
+    },
+    "cloud-whale-wildflower-field-h2ff926ec7d": {
+      "title": "A Whale Made of Clouds",
+      "alt": "A white cloud shaped like a whale floats above a red bench on a grassy hill covered in daisies.",
+      "description": "The tiny bench gives the whale its scale. For the whole cloud from nose to tail, fit the picture to the width of a narrow screen.",
+      "seoTitle": "Dreamcore Cloud Whale Phone Wallpaper | WallHaze",
+      "seoDescription": "Download a free dreamcore portrait PNG with a whale-shaped cloud, a little red bench and a summer meadow under a vivid blue sky."
+    },
+    "crimson-coupe-coastal-pass-ha2d16f8d95": {
+      "title": "Crimson Coupe on a Misty Coast",
+      "alt": "A deep red sports coupe in side view stands above breaking waves and foggy cliffs.",
+      "description": "White surf curls around dark rocks as the headlands recede into mist. The car spans the lower part of the frame, leaving a broad grey sky above. The scene is AI-generated.",
+      "seoTitle": "Red Sports Car Phone Wallpaper on a Misty Coast | WallHaze",
+      "seoDescription": "Get a free portrait PNG of a crimson coupe above a stormy sea. Silver wheels and dark cliffs stand out beneath an open grey sky."
+    },
+    "emerald-fastback-light-hf504e03c1e": {
+      "title": "Emerald Fastback in a Shaft of Light",
+      "alt": "A dark green fastback coupe seen from the rear quarter reflects a diagonal beam of light on its chrome trim.",
+      "description": "Warm light falls across a concrete wall and catches the wire wheels. The car fills most of the width, so fit the full image on a narrow lock screen.",
+      "seoTitle": "Emerald Green Retro Car Phone Wallpaper | WallHaze",
+      "seoDescription": "Get a free portrait PNG of a green fastback with wire wheels and slender red tail lights. A dark studio backdrop leaves space for your clock."
+    },
+    "fox-christmas-snow-globe-hef5714072e": {
+      "title": "A Fox Asleep in a Snow Globe",
+      "alt": "A curled orange fox sleeps under a tiny lit fir inside a glass globe on a wooden base.",
+      "description": "Pinpoints of light catch the drifting flecks above the fox. The globe sits beside a pine cone, with a deep green blur behind it.",
+      "seoTitle": "Christmas Snow Globe Wallpaper with a Sleeping Fox | WallHaze",
+      "seoDescription": "Get the free portrait PNG of a fox tucked beneath a tiny Christmas tree. Dark green space above the glass keeps a light clock easy to read."
+    },
+    "ginger-cat-koi-garden-hb5cdeeae5d": {
+      "title": "Ginger Cat by the Koi Pond",
+      "alt": "An orange tabby sits on sunlit wooden steps watching two red-and-white koi in a turquoise pond.",
+      "description": "Sunlight filters through maple leaves onto the cat’s striped back. The deep blue water above the fish leaves a quiet place for the lock screen clock.",
+      "seoTitle": "Anime Cat Phone Wallpaper with Two Koi | WallHaze",
+      "seoDescription": "Download a free portrait PNG of a ginger cat watching koi. A shaded pond and blue hydrangeas frame this sunny anime garden scene."
+    },
+    "glacier-blue-rally-h1741db6505": {
+      "title": "Ice Blue Rally Car in a Snow Drift",
+      "alt": "A pale blue rally car turns through flying snow with amber headlights and two round driving lights on.",
+      "description": "Powder rises above the rear wing as the car cuts across a forest bend. Use a fit-to-screen setting to keep both ends of the car visible on narrow displays.",
+      "seoTitle": "Blue Rally Car in Snow Phone Wallpaper | WallHaze",
+      "seoDescription": "Download a free vertical PNG of a blue rally car throwing up snow on a forest road. Amber lamps stand out against the frosted firs."
+    },
+    "greenhouse-flower-keeper-h8779edbf90": {
+      "title": "The Little Greenhouse Gardener",
+      "alt": "A small robot with a sprout on its head pours water from a yellow can onto pink flowers in a sunny greenhouse.",
+      "description": "Sunflowers lean over a path of warm stone tiles. Blue sky shows through the curved glass roof above the little gardener.",
+      "seoTitle": "Anime Greenhouse Phone Wallpaper with a Tiny Robot | WallHaze",
+      "seoDescription": "Download a free portrait PNG of a garden robot watering pink flowers. Sunlit glass, green vines and yellow sunflowers frame the scene."
+    },
+    "jellyfish-midnight-corridor-h0eae9db78c": {
+      "title": "A Jellyfish in the Midnight Hall",
+      "alt": "A glowing pink jellyfish floats in a violet hallway above a thin layer of water that mirrors its tentacles.",
+      "description": "Empty doorways recede toward a cool blue haze. Light from the translucent bell spills over the walls and breaks into ripples below.",
+      "seoTitle": "Liminal Space Phone Wallpaper with a Pink Jellyfish | WallHaze",
+      "seoDescription": "Download this free vertical dreamcore PNG. A pink jellyfish drifts above the flooded floor of an empty purple corridor with a dark ceiling."
+    },
+    "lantern-lane-christmas-tree-h8b4f7feae8": {
+      "title": "A Christmas Tree in the Snowy Village",
+      "alt": "A star shines above a lit fir between timber houses, with a sled beside a lantern in the snow.",
+      "description": "Footprints wind past the sled toward the tree. Its golden lights warm the blue twilight, leaving a dark patch of sky above the star for a clock.",
+      "seoTitle": "Snowy Village Christmas Tree Phone Wallpaper | WallHaze",
+      "seoDescription": "Download a free vertical PNG of a Christmas tree glowing in a snowy square, with a wooden sled, an old streetlamp and warm cottage windows."
+    },
+    "maple-bridge-traveler-hbe5d37e05c": {
+      "title": "A Parasol on the Maple Bridge",
+      "alt": "A traveler in a teal coat carries a paper parasol across a red bridge above a green stream and rocks.",
+      "description": "A few maple leaves drift past the parasol. Pale autumn mist fills the space above the bridge, a soft background for a dark clock.",
+      "seoTitle": "Autumn Anime Phone Wallpaper with a Red Maple Bridge | WallHaze",
+      "seoDescription": "Download a free anime-style portrait PNG. A traveler crosses a red bridge under orange maples, with a jade stream flowing through the rocks below."
+    },
+    "misty-forest-waterfall-hd06d016d71": {
+      "title": "First Light at the Falls",
+      "alt": "Sunbeams pass through misty trees beside a tiered waterfall flowing over dark rock into an emerald pool.",
+      "description": "The falls trace a bright line down the right side of the forest. Sunlight picks out wet ferns and moss beside the still green water.",
+      "seoTitle": "Misty Forest Waterfall Phone Wallpaper | WallHaze",
+      "seoDescription": "Morning light filters through the trees above a forest pool. A vertical nature wallpaper with soft mist, dark cliffs and ribbons of white water."
+    },
+    "paper-snowman-cardinal-h8e6543b57a": {
+      "title": "The Snowman and the Red Cardinal",
+      "alt": "A red cardinal perches on the twig arm of a paper snowman wearing a red scarf and pom-pom hat.",
+      "description": "Layers of ivory snow overlap at the snowman’s feet. A single yellow window glows between the green paper firs.",
+      "seoTitle": "Paper Snowman Christmas Wallpaper for Your Phone | WallHaze",
+      "seoDescription": "Download a free portrait PNG with a snowman and a red cardinal. The cut-paper look pairs a cream sky with green firs and a bright red scarf."
+    },
+    "pastel-stairs-cloud-h7123439929": {
+      "title": "One Cloud Up",
+      "alt": "A pale pink staircase rises from bright green hills into a lone white cloud beneath a clear blue sky.",
+      "description": "The stairs end in soft cloud with no building in sight. A long triangular shadow anchors the impossible structure to the grass.",
+      "seoTitle": "Dreamcore Phone Wallpaper with Pink Stairs and a Cloud | WallHaze",
+      "seoDescription": "Pink steps rise out of a sunny field and disappear into a single cloud. A surreal portrait wallpaper with clear blue space for a lock screen clock."
+    },
+    "sakura-neon-rain-sports-car-hd2e775d370": {
+      "title": "Sakura Neon Rain Sports Car",
+      "alt": "Dark sports coupe on a rain-soaked street with cherry blossoms, lanterns and a distant pagoda.",
+      "description": "A cinematic AI artwork of a dark sports car beneath pink cherry blossoms, with neon reflected on wet pavement. A near-9:16 phone wallpaper at 941 × 1672 pixels.",
+      "seoTitle": "Sakura Neon Rain Car Phone Wallpaper | WallHaze",
+      "seoDescription": "Explore this cinematic sports car phone wallpaper with cherry blossoms and neon reflections. Original image: 941 × 1672 pixels."
+    },
+    "sea-train-sunset-hc61a365094": {
+      "title": "Last Train by the Sea",
+      "alt": "A teal train follows a coastal curve beneath sunlit pink clouds, with orange flowers beside the path.",
+      "description": "The last light on the bay catches the windows of a two-car train. An open blue sky leaves room above the rails for a lock screen clock.",
+      "seoTitle": "Anime Train Wallpaper at Sunset by the Sea | WallHaze",
+      "seoDescription": "A blue coastal railway, glowing train windows and summer clouds fill this vertical anime phone wallpaper. The clock sits above the scene."
+    },
+    "sea-turtle-light-shafts-hf719045b83": {
+      "title": "Sea Turtle in Sunlit Blue Water",
+      "alt": "A sea turtle with an olive and gold shell glides to the left under shafts of sunlight above a distant reef.",
+      "description": "Light ripples across the shell while the reef fades into blue. Choose full-image fit on tall phones to keep the tips of the flippers in view.",
+      "seoTitle": "Sea Turtle Phone Wallpaper in Clear Blue Water | WallHaze",
+      "seoDescription": "Download a free portrait PNG of a sea turtle swimming above a reef. The blue water and golden shell are part of an AI-created ocean scene."
+    },
+    "shooting-star-observatory-heaca8cc45a": {
+      "title": "A Shooting Star Above the Observatory",
+      "alt": "A woman wearing a red scarf watches a shooting star from a grassy ridge beside a domed observatory.",
+      "description": "A streak of white light crosses a violet band of stars. One amber window glows on the next hill, and a broad expanse of dark blue sky leaves room for your clock.",
+      "seoTitle": "Anime Night Sky Phone Wallpaper with a Shooting Star | WallHaze",
+      "seoDescription": "Download the free vertical PNG. A lone stargazer, a hilltop observatory and layers of blue mountains fill the lower half of this anime night scene."
+    },
+    "sunlit-arches-pool-h18a8f542b4": {
+      "title": "Sunlit Pool Beneath Golden Arches",
+      "alt": "An orange swim ring floats on clear turquoise water below yellow arches, with a white cloud framed at the far end.",
+      "description": "Ripples cast bright lines across the empty pool hall. The arches recede toward a patch of sky, leaving a broad area of warm yellow above the water.",
+      "seoTitle": "Dreamcore Poolrooms Phone Wallpaper with Golden Arches | WallHaze",
+      "seoDescription": "Download a free portrait PNG with a bright orange float, sunlit yellow arches and turquoise pool tiles. A quiet liminal space for your lock screen."
     }
   },
   "auth": {
+    "welcomeOfferTitle": "Up to {credits} welcome Credits for eligible new accounts",
+    "welcomeOfferTerms": "New verified Google accounts only, subject to remaining offer availability at registration. Valid for {days} days after issue, for still image generation only. No purchase required.",
     "loginTitle": "Sign in to WallHaze",
     "loginSubtitle": "Access your account, Credits and saved creations.",
     "signupTitle": "Create your WallHaze account",
@@ -1295,6 +1603,12 @@
     "googleLinkChecking": "Checking Google connection…"
   },
   "wallet": {
+    "paidAvailable": "Paid / non-promotional Credits",
+    "welcomeAvailable": "Welcome Credits",
+    "welcomeExpiry": "Expires: {date} UTC",
+    "welcomeImageOnly": "For still images only. Used before paid Credits.",
+    "resumeStudio": "Return to your creation",
+    "resumeStudioNote": "Restores text and supported device settings from this tab for up to two hours. Uploads and custom sizes must be selected again. Check your balance and confirm generation yourself.",
     "eyebrow": "Credits",
     "title": "Credits center",
     "subtitle": "One balance for AI wallpaper generation — buy Credits here, then spend them in the Studio.",
@@ -1336,6 +1650,10 @@
     "balanceValue": "{credits, number} Credits",
     "packageCredits": "{credits, number} Credits",
     "reason": {
+      "welcome": {
+        "granted": "Welcome Credits granted",
+        "expired": "Welcome Credits expired"
+      },
       "purchase": "Credits purchase",
       "generation": {
         "reserved": "Generation reserved",
@@ -1391,9 +1709,15 @@
     "orderId": "Order ID",
     "orderPackage": "Package",
     "orderCreated": "Created",
-    "orderStillPending": "Still pending — refresh again later."
+    "orderChecking": "Checking your payment…",
+    "orderUnverified": "We couldn’t verify this payment. Check your order history before paying again.",
+    "orderPaid": "Payment confirmed. You can check your balance below.",
+    "orderStopped": "Check your order and any charge before trying again.",
+    "orderStillPending": "Your payment is still pending. Refresh the order later and avoid paying twice."
   },
   "creations": {
+    "cloudRestoreFailed": "Could not restore this creation. Return to My Creations and try again.",
+    "cloudRestoreNote": "Saved text and available settings restored. Select the original reference again if needed. Original custom size or source mode may not be available.",
     "eyebrow": "My Creations",
     "title": "My Creations",
     "subtitle": "Wallpapers you created in the Studio — your account's cloud creations when signed in, plus records saved on this device.",
@@ -1404,7 +1728,7 @@
     "localNotice": "Stored locally in this browser (up to 20 entries). Not backed up and not synced — clearing browser data removes them.",
     "cloudNotice": "Cloud creations belong to your account when you are signed in. Device-local records below are never uploaded automatically.",
     "download": "Download",
-    "downloadSaved": "Creation saved to your downloads.",
+    "downloadSaved": "Download started",
     "againAction": "Create again",
     "sizeLabel": "Size",
     "deleteAction": "Delete",
@@ -1441,7 +1765,9 @@
     "retentionPolicy": "New cloud creations are kept for 30 days. Download anything you want to keep.",
     "retentionDays": "{days, plural, =0 {Expires today} one {# day left} other {# days left}}",
     "retentionExpired": "Expired — cloud file removed",
-    "retentionExpiredBody": "This creation passed its 30-day storage window. The cloud file is no longer available; any copy you downloaded to your device is unaffected."
+    "retentionExpiredBody": "This creation passed its 30-day storage window. The cloud file is no longer available; any copy you downloaded to your device is unaffected.",
+    "cloudLoadMore": "Load more creations",
+    "cloudLoadedCount": "{count} creations loaded"
   },
   "about": {
     "eyebrow": "About",
@@ -1549,7 +1875,7 @@
       "Your control: you can revoke WallHaze's access at any time in your Google account permissions and disconnect Google in your WallHaze account settings. Revoking access does not by itself delete your WallHaze account — see section 7."
     ],
     "cookiesTitle": "4. Cookies and Authentication",
-    "cookiesBody": "If you opt in using the footer, we save that choice in this browser and enable Microsoft Clarity. Clarity may use cookies and session replays to help us understand page visits, referral channels, clicks and download attempts. We request no advertising storage. You can withdraw at any time in the footer. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference.",
+    "cookiesBody": "If you opt in using the footer, we save that choice in this browser and enable Microsoft Clarity. Clarity may use cookies and session replays to help us understand page visits, referral channels, clicks and download attempts. We request no advertising storage. You can withdraw at any time in the footer. When you sign in, the API sets a session cookie that is HTTP-only, same-site and marked Secure over HTTPS. It keeps you signed in for up to 30 days or until you sign out, and no session token is ever stored in browser local storage. The Google sign-in flow additionally sets a short-lived (about 10 minutes) HTTP-only state cookie, limited to the OAuth path, to protect the redirect round-trip. Independently of cookies, your browser's local storage keeps device-local data: favorites, generation history and your Studio size preference. Free wallpaper download history stays in this browser. You can clear it in My Creations.",
     "useTitle": "5. How We Use Information",
     "useBody": "We process the data described above to:",
     "useItems": [
@@ -2015,6 +2341,52 @@
     "recommendationReset": "Recommended settings restored."
   },
   "collections": {
+    "space": {
+      "title": "Space & Galaxy Wallpapers",
+      "metaTitle": "Free Space Wallpapers for Phone and Desktop",
+      "intro": "Put an astronaut or a violet space station on your lock screen. For a wide monitor, try a glowing black hole or the blue-green clouds of a nebula.",
+      "metaDescription": "Explore space wallpapers by device, from vertical star fields to wide views of planets and galaxies. Check the original size before downloading."
+    },
+    "relatedCollections": "Explore related collections",
+    "sharedWallpapers": "{count} shared wallpapers",
+    "tablet": {
+      "title": "Free Tablet Wallpapers",
+      "metaTitle": "Free Tablet Wallpapers for iPad & Android Tablets",
+      "intro": "Browse free tablet-format originals. Check the image dimensions and preview the fit before downloading.",
+      "metaDescription": "Browse free tablet-format originals. Check the image dimensions and preview the fit before downloading."
+    },
+    "1920x1080": {
+      "title": "1920 × 1080 Wallpapers",
+      "metaTitle": "Free 1920 × 1080 Full HD Desktop Wallpapers",
+      "intro": "Download original 1920 × 1080 landscape wallpapers. Every image in this collection has exactly these pixel dimensions.",
+      "metaDescription": "Download original 1920 × 1080 landscape wallpapers. Every image in this collection has exactly these pixel dimensions."
+    },
+    "sizeHelp": "Need a different screen size? The original image stays unchanged; use the free resizer to export a fitted copy.",
+    "sizeGuideLink": "Wallpaper size guide",
+    "nature": {
+      "title": "Nature Wallpapers",
+      "metaTitle": "Free Nature Wallpapers for Phone & Desktop",
+      "intro": "Browse tranquil forests, mountains, lakes, underwater scenes and northern lights. Check the original dimensions and download eligible images free, without signing up.",
+      "metaDescription": "Browse forests, mountains, lakes, underwater scenes and northern lights. Check original dimensions and download free wallpapers without signing up."
+    },
+    "dark": {
+      "title": "Dark Wallpapers",
+      "metaTitle": "Free Dark Wallpapers for Phone & Desktop",
+      "intro": "Discover moody mountain landscapes, gothic castles, dark fantasy and deep-toned abstract art. Choose a native screen ratio and download the original for free.",
+      "metaDescription": "Discover moody mountain landscapes, gothic castles, dark fantasy and deep-toned abstract art. Choose a native screen ratio and download the original for free."
+    },
+    "phone": {
+      "title": "Free Phone Wallpapers",
+      "metaTitle": "Free Phone Wallpapers",
+      "intro": "Browse portrait wallpapers for phones and download eligible originals for free without signing up.",
+      "metaDescription": "Browse portrait wallpapers for phones and download eligible originals for free without signing up."
+    },
+    "desktop": {
+      "title": "Free Desktop Wallpapers",
+      "metaTitle": "Free Desktop Wallpapers",
+      "intro": "Find landscape backgrounds for your desktop. Check the original pixel size and download for free.",
+      "metaDescription": "Find landscape backgrounds for your desktop. Check the original pixel size and download for free."
+    },
     "browseLabel": "Curated collections",
     "dreamcore": {
       "metaTitle": "Free Dreamcore Wallpapers for Phone & Desktop",
@@ -2091,5 +2463,19 @@
     "preview": "Wallpaper crop preview",
     "guideTitle": "How to fit a wallpaper to your screen",
     "guide": "Choose your screen resolution or enter its width and height in pixels. Zoom in and move the crop to keep the subject clear of the clock. The clock is a guide for portrait previews only. Your JPG contains just the cropped image. Transparent areas appear black."
+  },
+  "savedWallpapers": {
+    "title": "Saved wallpapers",
+    "local": "Saved in this browser only, up to 100 items. Not synced or backed up.",
+    "empty": "No saved wallpapers yet.",
+    "browse": "Browse wallpapers",
+    "save": "Save wallpaper",
+    "remove": "Remove from saved",
+    "view": "View saved wallpapers",
+    "added": "Wallpaper saved on this device.",
+    "removed": "Removed from saved wallpapers.",
+    "limit": "Saved list is full. Remove an item first.",
+    "unavailable": "Browser storage is unavailable. Please try again.",
+    "withdrawn": "Wallpaper no longer available"
   }
 }

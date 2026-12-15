@@ -89,9 +89,11 @@ import {
   type ReferenceFileError,
 } from "@/lib/studio/reference";
 import { validatePromptPair } from "@/lib/studio/form";
+import { saveCreditsDraft } from "@/lib/studio/credits-resume";
 import { saveStudioDraft } from "@/lib/studio/draft";
 import { STUDIO_DEFAULT_STYLE_ID } from "@/lib/studio/defaults";
-import { getWallpaperBySlug, isDownloadAllowed } from "@/lib/wallpapers";
+import { savedGalleryWallpaper } from "@/lib/gallery-favorites";
+import { downloadWallpaper } from "@/lib/wallpaper-downloads";
 import CreditsNotice from "./studio/CreditsNotice";
 import GenerationConfirmDialog from "./studio/GenerationConfirmDialog";
 import type { ConfirmationSummary } from "./studio/GenerationConfirmDialog";
@@ -319,6 +321,7 @@ const PRESET_LABEL_KEYS: Record<string, string> = {
  *  detail-page concern and is never shown inside the Studio. */
 const VARIANT_TYPE_LABEL_KEYS: Record<string, string> = {
   faithful: "variantFaithful",
+  reference: "variantFaithful",
   remix: "variantRemix",
   minimal: "variantMinimal",
   variation: "variantVariation",
@@ -539,11 +542,13 @@ export default function GeneratorSection({
   );
   // Favorites live in the same kind of external localStorage store as
   // history and are shared with the gallery, so every heart stays in sync.
-  const favorites = useSyncExternalStore(
+  const allFavorites = useSyncExternalStore(
     subscribeFavorites,
     getFavoritesSnapshot,
     getServerFavoritesSnapshot,
   );
+  // Video bookmarks belong to My Creations, not this image-download list.
+  const favorites = allFavorites.filter(entry => entry.source !== "live-gallery");
   const [libraryTab, setLibraryTab] = useState<LibraryTab>("favorites");
   const [showAllInspiration, setShowAllInspiration] = useState(false);
   const [favoriteNotice, setFavoriteNotice] = useState<string | null>(null);
@@ -708,6 +713,15 @@ export default function GeneratorSection({
     const onRestore = (event: Event) => {
       const request = (event as CustomEvent<StudioRestoreRequest>).detail;
       if (!request) return;
+      if (request.resumeCredits || request.resumeCreation) {
+        setPrompt(request.prompt ?? "");
+        setStyleId(request.styleId);
+        setCreateSimilar(null);
+        setRefImage(null);
+        setPresetId(null);
+        setCustomSize(null);
+        if (request.resumeCreation) setAutoSelection(null);
+      }
       // Structured "Create similar" handoff: the internal template is
       // parked in dedicated state — the editable prompt stays empty (the
       // user's supplement), so the system prompt never surfaces in the
@@ -1104,6 +1118,11 @@ export default function GeneratorSection({
   const handleGenerate = () => {
     if (status === "generating" || submitting) return;
     cancelPendingExample();
+    if (createSimilar?.variantId === "reference" && !refImage) {
+      setErrorMessage(t("refReadFailed"));
+      setStatus("error");
+      return;
+    }
     // Create similar: an over-budget supplement is refused with an explicit
     // shorten message — never silently truncated, and the failure must not
     // be misread as an empty-prompt case (the internal template always
@@ -1181,6 +1200,7 @@ export default function GeneratorSection({
       return;
     }
     setSubmitting(true);
+    if (generationMode === "live") trackGalleryEvent("generation_confirmed",{surface:"studio",media_type:"image",device});
     setConfirmDialogOpen(false);
     setErrorMessage(null);
     setStatus("generating");
@@ -1324,19 +1344,10 @@ export default function GeneratorSection({
     }
   };
 
-  // Gallery favorites inherit the preset's license status. review-pending
-  // artwork stays viewable/favoritable but cannot be downloaded from the app.
-  const favoriteDownloadRestricted = (entry: FavoriteEntry): boolean => {
-    if (entry.source !== "gallery") return false;
-    if (!entry.sourceId) return true;
-    const wallpaper = getWallpaperBySlug(entry.sourceId);
-    return !wallpaper || !isDownloadAllowed(wallpaper.license);
-  };
+  const favoriteDownloadRestricted = (entry: FavoriteEntry): boolean =>
+    entry.source === "live-gallery" || (entry.source === "gallery" && !savedGalleryWallpaper(entry.sourceId));
 
-  // Downloads a favorite's stored image URL (gallery or generated). Only
-  // touches the download helper — never favorites, history or generation.
-  // The file name is source + timestamp: never the title/prompt (user
-  // input) and never the remote URL.
+  // Only generated favorites use the stored URL. Catalog entries are re-resolved by ID.
   const handleDownloadFavorite = async (entry: FavoriteEntry) => {
     if (favoriteDownloadRestricted(entry)) {
       setLibraryNotice({ message: tDetail("downloadRestricted"), tone: "warning" });
@@ -1346,10 +1357,12 @@ export default function GeneratorSection({
     setDownloadingIds((current) => markDownloading(current, entry.id));
     setLibraryNotice(null);
     try {
-      const outcome = await downloadImage({
-        url: entry.imageUrl,
-        baseName: timestampedBaseName(`wallhaze-${entry.source}`),
-      });
+      const outcome = entry.source === "gallery"
+        ? await downloadWallpaper("image", entry.sourceId!, "studio")
+        : await downloadImage({
+            url: entry.imageUrl,
+            baseName: timestampedBaseName(`wallhaze-${entry.source}`),
+          });
       if (outcome === "downloaded") {
         setLibraryNotice({
           message: t("downloadSaved"),
@@ -2476,6 +2489,9 @@ export default function GeneratorSection({
                 priceCredits={priceCredits}
                 balance={walletCredits}
                 mock={generationMode === "mock"}
+                onTopUp={isStudio ? () => {
+                  try { saveCreditsDraft({ prompt, styleId, device, ratio, presetId, similar: createSimilar }, window.sessionStorage); } catch { /* storage unavailable */ }
+                } : undefined}
               />
 
               <button

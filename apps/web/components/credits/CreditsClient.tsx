@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackGalleryEvent } from "@/lib/gallery-events";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Button from "@/components/ui/Button";
+import ResumeStudioLink from "@/components/credits/ResumeStudioLink";
 import EmptyState from "@/components/ui/EmptyState";
 import Skeleton from "@/components/ui/Skeleton";
 import type { ApiFailure } from "@/lib/api/errors";
@@ -101,6 +103,16 @@ function transactionGroup(
 
 const HISTORY_LIMIT = 20;
 
+type CheckoutNotice = "checking" | "unverified" | NonNullable<PaymentOrder["status"]>;
+
+function verifiedNotice(status: PaymentOrder["status"]): CheckoutNotice {
+  switch (status) {
+    case "paid": case "pending": case "failed": case "canceled": case "refunded": case "disputed":
+      return status;
+    default: return "unverified";
+  }
+}
+
 export default function CreditsClient({ locale }: { locale: string }) {
   const t = useTranslations("wallet");
   const [data, setData] = useState<LoadState>(
@@ -113,7 +125,16 @@ export default function CreditsClient({ locale }: { locale: string }) {
   const [historyFilter, setHistoryFilter] = useState<HistoryFilter>("all");
   const [visibleHistory, setVisibleHistory] = useState(HISTORY_LIMIT);
   const [syncingOrder, setSyncingOrder] = useState<string | null>(null);
-  const [orderNotice, setOrderNotice] = useState<string | null>(null);
+  const [orderNotice, setOrderNotice] = useState<CheckoutNotice | null>(null);
+  const [returnNotice, setReturnNotice] = useState<CheckoutNotice | null>(null);
+  function noticeText(notice: CheckoutNotice) {
+    if (notice === "checking") return t("orderChecking");
+    if (notice === "unverified") return t("orderUnverified");
+    if (notice === "pending") return t("orderStillPending");
+    if (notice === "paid") return t("orderPaid");
+    const label = t(`orderStatus.${notice}`);
+    return notice === "failed" || notice === "canceled" ? label + " · " + t("orderStopped") : label;
+  }
   // One idempotency key per package per page session: a double click or a
   // retry returns the SAME provider session instead of creating an order.
   const checkoutKeys = useRef<Record<string, string>>({});
@@ -138,6 +159,7 @@ export default function CreditsClient({ locale }: { locale: string }) {
         setCheckoutError(t("checkoutFailed"));
         return;
       }
+      trackGalleryEvent("checkout_started", { surface: "credits" });
       window.location.assign(result.data.checkoutUrl);
     } catch {
       setCheckoutError(t("checkoutFailed"));
@@ -203,26 +225,38 @@ export default function CreditsClient({ locale }: { locale: string }) {
         pricing: pricing.data,
       });
 
-      // Return-from-checkout reconciliation. Webhooks cannot reach a local
-      // deployment (and can lag in production), so pending orders are
-      // verified directly with the provider. `?order=` identifies the order
-      // the cashier sent us back for; all pending orders are also retried.
-      const orderFromUrl = new URLSearchParams(window.location.search).get(
-        "order"
-      );
-      const pending = orders.data
-        .filter((order) => order.status === "pending")
-        .map((order) => order.id);
-      const toSync = Array.from(
-        new Set([...(orderFromUrl ? [orderFromUrl] : []), ...pending])
-      ).slice(0, 5);
-      let applied = false;
+      // The return URL is a lookup hint only. Never take a payment status
+      // from it. Older orders can fall outside the latest orders page.
+      const params = new URLSearchParams(window.location.search);
+      const hint = params.get("order");
+      const listed = orders.data.find(order => order.id === hint);
+      const orderFromUrl = hint && params.getAll("order").length === 1 &&
+        (listed || /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(hint)) ? hint : null;
+      const terminal = listed && listed.status !== "pending" && listed.status !== null;
+      if (params.has("order")) setReturnNotice(!orderFromUrl ? "unverified" :
+        terminal ? verifiedNotice(listed.status) : "checking");
+      const pending = orders.data.filter(order => order.status === "pending").map(order => order.id);
+      const toSync = Array.from(new Set([
+        ...(orderFromUrl && !terminal ? [orderFromUrl] : []), ...pending,
+      ])).slice(0, 5);
+      let refreshNeeded = false;
       for (const orderId of toSync) {
-        const result = await creditsAdapter.syncOrder(orderId);
+        const result = await creditsAdapter.syncOrder(orderId).catch(() => null);
         if (cancelled) return;
-        if (result.ok && result.data.applied) applied = true;
+        if (!result?.ok || result.data.order?.id !== orderId) {
+          if (orderId === orderFromUrl) setReturnNotice("unverified");
+          continue;
+        }
+        const status = verifiedNotice(result.data.order.status);
+        if (orderId === orderFromUrl) setReturnNotice(status);
+        // A webhook can win the race. In that case applied is false, but
+        // the cache of orders and account balance may already be stale.
+        if (result.data.applied || (status !== "pending" && status !== "unverified")) refreshNeeded = true;
+        if (result.data.applied && status === "paid") {
+          trackGalleryEvent("checkout_sync_applied", { surface: "credits" });
+        }
       }
-      if (!applied || cancelled) return;
+      if (!refreshNeeded || cancelled) return;
       const refreshed = await loadAll();
       if (cancelled) return;
       const [w2, p2, t2, o2, pr2] = refreshed;
@@ -388,12 +422,24 @@ export default function CreditsClient({ locale }: { locale: string }) {
     setOrderNotice(null);
     setSyncingOrder(orderId);
     try {
-      const result = await creditsAdapter.syncOrder(orderId);
-      if (result.ok && result.data.applied) {
-        window.location.reload();
-        return;
+      const result = await creditsAdapter.syncOrder(orderId).catch(() => null);
+      const own = result?.ok && result.data.order?.id === orderId;
+      const status = own ? verifiedNotice(result.data.order.status) : "unverified";
+      if (own && result.data.applied && status === "paid") {
+        trackGalleryEvent("checkout_sync_applied", { surface: "credits" });
       }
-      setOrderNotice(t("orderStillPending"));
+      if (new URLSearchParams(window.location.search).get("order") === orderId) setReturnNotice(status);
+      setOrderNotice(status);
+      if (status !== "pending" && status !== "unverified") {
+        const [wallet, transactions, orders] = await Promise.all([
+          creditsAdapter.getWallet(), creditsAdapter.listCreditTransactions(), creditsAdapter.listPaymentOrders(),
+        ]);
+        if (wallet.ok && transactions.ok && orders.ok) {
+          setData(prev => prev.state !== "ready" ? prev : {
+            ...prev, wallet: wallet.data, transactions: transactions.data, orders: orders.data,
+          });
+        } else setOrderNotice("unverified");
+      }
     } finally {
       setSyncingOrder(null);
     }
@@ -401,6 +447,13 @@ export default function CreditsClient({ locale }: { locale: string }) {
 
   return (
     <>
+      {returnNotice && (
+        <div role="status" className="mt-5 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-zinc-200">
+          {noticeText(returnNotice)}{" "}
+          <a className="underline underline-offset-4" href="#wallet-orders">{t("ordersTitle")}</a>
+        </div>
+      )}
+      <ResumeStudioLink />
       <section
         id="wallet-overview"
         aria-labelledby="wallet-overview-title"
@@ -427,6 +480,10 @@ export default function CreditsClient({ locale }: { locale: string }) {
                   {t("reservedCredits")}: {reserved.toLocaleString(locale)}
                 </span>
               </div>
+              {data.wallet.welcomeExpiresAt && <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-white/10 p-3"><p className="text-sm text-zinc-400">{t("paidAvailable")}</p><p className="mt-1 text-xl font-semibold">{(data.wallet.paidCredits??0).toLocaleString(locale)}</p></div>
+                <div className="rounded-xl border border-violet-400/25 p-3"><p className="text-sm text-zinc-400">{t("welcomeAvailable")}</p><p className="mt-1 text-xl font-semibold">{(data.wallet.welcomeCredits??0).toLocaleString(locale)}</p><p className="mt-2 text-xs text-zinc-400">{t("welcomeExpiry",{date:new Date(data.wallet.welcomeExpiresAt).toLocaleString(locale,{timeZone:"UTC",dateStyle:"medium",timeStyle:"short"})})}</p><p className="mt-1 text-xs text-zinc-400">{t("welcomeImageOnly")}</p></div>
+              </div>}
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
                 {t("balanceHint")}
               </p>
@@ -734,7 +791,7 @@ export default function CreditsClient({ locale }: { locale: string }) {
           </div>
           {orderNotice ? (
             <p role="status" className="text-sm text-zinc-400">
-              {orderNotice}
+              {noticeText(orderNotice)}
             </p>
           ) : null}
         </div>
