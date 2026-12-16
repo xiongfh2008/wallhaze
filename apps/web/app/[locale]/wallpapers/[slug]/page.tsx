@@ -543,6 +543,7 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
             <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
               {related.map((item) => (
                 <WallpaperLinkCard
+                  sizes="(min-width: 1152px) 258px, (min-width: 768px) calc((100vw - 120px) / 4), calc((100vw - 64px) / 2)"
                   key={item.id}
                   wallpaper={item}
                   title={tWallpapers.has(`${item.id}.title`)

@@ -244,6 +244,10 @@ export default async function WallpaperCollectionPage({
                   : item.title;
                 return (
                   <WallpaperLinkCard
+                    sizes={id === "phone"
+                      ? "(min-width: 1152px) 261px, (min-width: 1024px) calc((100vw - 108px) / 4), (min-width: 768px) calc((100vw - 88px) / 3), (min-width: 640px) calc((100vw - 72px) / 3), calc((100vw - 60px) / 2)"
+                      : "(min-width: 1152px) 352px, (min-width: 768px) calc((100vw - 96px) / 3), (min-width: 640px) calc((100vw - 64px) / 2), calc(100vw - 48px)"
+                    }
                     key={item.id}
                     wallpaper={item}
                     title={name}

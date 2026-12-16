@@ -9,15 +9,20 @@ import { IMAGE_VARIANTS } from "./image-variants.generated";
  * candidate would 404 at the browser). Originals are untouched: they stay the
  * <img src> fallback, the download assets and the detail-page artwork.
  */
-export function webpSrcSet(src: string): string | undefined {
+export function webpSrcSet(
+  src: string,
+  mode: "full" | "preview" = "full"
+): string | undefined {
   const entry = IMAGE_VARIANTS[src];
-  if (!entry) return undefined;
+  if (!entry?.widths.length) return undefined;
   const candidates = entry.widths.map(
     (width) => `${variantUrl(src, width)} ${width}w`
   );
   // The source itself is the widest candidate — unless a WebP variant already
   // covers its natural width (then the variant wins: same box, fewer bytes).
-  if (!entry.widths.includes(entry.natural)) {
+  // Keep the multi-megabyte original out of high-DPR thumbnail requests.
+  // Preview cards retain it as the <img src> fallback if a derivative fails.
+  if (mode === "full" && !entry.widths.includes(entry.natural)) {
     candidates.push(`${src} ${entry.natural}w`);
   }
   return candidates.join(", ");
