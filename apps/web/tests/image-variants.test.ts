@@ -30,6 +30,17 @@ describe("webpSrcSet", () => {
     expect(webpSrcSet(src)).toContain(`${src} ${value.natural}w`);
   });
 
+  it("does not offer large originals as automatic preview candidates", () => {
+    for (const [src, entry] of Object.entries(IMAGE_VARIANTS)) {
+      const preview = webpSrcSet(src, "preview");
+      expect(preview).not.toContain(src + " ");
+      for (const width of entry.widths) {
+        expect(preview).toContain(`-${width}.webp ${width}w`);
+      }
+    }
+    expect(webpSrcSet("/images/no-derivative.png", "preview")).toBeUndefined();
+  });
+
   it("returns undefined for sources without generated variants", () => {
     expect(webpSrcSet("/images/not-generated.jpg")).toBeUndefined();
   });

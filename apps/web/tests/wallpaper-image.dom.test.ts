@@ -1,13 +1,9 @@
 /**
  * WallpaperImage loading-state regression (jsdom).
  *
- * Covers the gradient-stuck incident: cards keep their image at opacity-0
- * until onLoad fires, but a browser that finished loading the bitmap BEFORE
- * React attached the handler (SSR hydration, HTTP-cache hit) never replays
- * the load event. The component must detect `complete` at mount and flip the
- * consumer's loaded state immediately, reset its failure state on src
- * changes, and swap to the gradient fallback on failures.
- *
+ * Consumers can receive a completion callback even when the browser
+ * decoded an image before hydration. Broken variants get one chance to
+ * recover from the original. Final failures retain the gradient.
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -40,6 +36,7 @@ function img(): HTMLImageElement | null {
 
 function render(props: {
   src?: string;
+  srcSet?: string;
   gradient?: string;
   onLoaded?: () => void;
   onError?: () => void;
@@ -49,6 +46,7 @@ function render(props: {
     root.render(
       createElement(WallpaperImage, {
         src: props.src,
+        srcSet: props.srcSet,
         alt: "wallpaper",
         gradient: "from-violet-900 to-fuchsia-900",
         onLoaded: props.onLoaded,
@@ -79,7 +77,7 @@ describe("WallpaperImage loading states", () => {
     const completeSpy = vi
       .spyOn(HTMLImageElement.prototype, "complete", "get")
       .mockReturnValue(true);
-    const naturalSpy = vi
+    vi
       .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
       .mockReturnValue(1080);
     const onLoaded = vi.fn();
@@ -98,6 +96,28 @@ describe("WallpaperImage loading states", () => {
     expect(onLoaded).toHaveBeenCalledTimes(1);
   });
 
+  it("retries a broken thumbnail once, then falls back to the gradient", () => {
+    const onError = vi.fn();
+    render({ src: "/original.jpg", srcSet: "/preview.webp 640w", onError });
+    Object.defineProperty(img()!, "currentSrc", { value: new URL("/preview.webp", document.baseURI).href });
+    act(() => { img()!.dispatchEvent(new Event("error")); });
+    expect(img()!.getAttribute("src")).toBe("/original.jpg");
+    expect(img()!.hasAttribute("srcset")).toBe(false);
+    expect(onError).not.toHaveBeenCalled();
+    act(() => { img()!.dispatchEvent(new Event("error")); });
+    expect(onError).toHaveBeenCalledTimes(1);
+    expect(img()).toBeNull();
+  });
+
+  it("does not retry when the original was already selected", () => {
+    const onError = vi.fn();
+    render({ src: "/original.jpg", srcSet: "/preview.webp 640w, /original.jpg 768w", onError });
+    Object.defineProperty(img()!, "currentSrc", { value: img()!.src });
+    act(() => { img()!.dispatchEvent(new Event("error")); });
+    expect(img()).toBeNull();
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+
   it("switches to the gradient fallback on load failure (no infinite skeleton)", () => {
     const onError = vi.fn();
     render({ src: "/images/wallpapers/broken.jpg", onError });
@@ -113,7 +133,7 @@ describe("WallpaperImage loading states", () => {
     const completeSpy = vi
       .spyOn(HTMLImageElement.prototype, "complete", "get")
       .mockReturnValue(true);
-    const naturalSpy = vi
+    vi
       .spyOn(HTMLImageElement.prototype, "naturalWidth", "get")
       .mockReturnValue(0);
     const onError = vi.fn();

@@ -243,6 +243,12 @@ export default function WallpaperBrowser({
     tablet: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
     desktop: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
   };
+  // Mirror the max-w-6xl grid above, including px-6 and the 16/20px gaps.
+  const gridSizes: Record<DeviceCategory, string> = {
+    phone: "(min-width: 1152px) 205px, (min-width: 1024px) calc((100vw - 128px) / 5), (min-width: 768px) calc((100vw - 88px) / 3), (min-width: 640px) calc((100vw - 80px) / 3), calc((100vw - 64px) / 2)",
+    tablet: "(min-width: 1152px) 261px, (min-width: 1024px) calc((100vw - 108px) / 4), (min-width: 768px) calc((100vw - 88px) / 3), calc((100vw - 64px) / 2)",
+    desktop: "(min-width: 1152px) 355px, (min-width: 1024px) calc((100vw - 88px) / 3), (min-width: 768px) calc((100vw - 68px) / 2), (min-width: 640px) calc((100vw - 64px) / 2), calc(100vw - 48px)",
+  };
   const hasActiveFilters =
     activeCategory !== "all" ||
     activeStyle !== null ||
@@ -577,6 +583,7 @@ export default function WallpaperBrowser({
                             ? () => handleToggleGalleryFavorite(wallpaper)
                             : undefined
                         }
+                        sizes={gridSizes[group.device]}
                         priority={groupIndex === 0 && index < 4}
                         aspectRatio={wallpaper.aspectRatio}
                         devices={wallpaper.nativeDevices}

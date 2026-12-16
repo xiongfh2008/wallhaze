@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import WallpaperImage from "../WallpaperImage";
-import Skeleton from "./Skeleton";
+import { webpSrcSet } from "@/lib/images";
 import { HeartIcon } from "../icons";
 import { DownloadIconButton } from "../DownloadIconButton";
 import WallpaperDeviceBadge from "../media/WallpaperDeviceBadge";
@@ -41,13 +40,15 @@ interface ImageCardProps {
   ratioLabel?: string;
   width?: number;
   height?: number;
+  /** Rendered width at each gallery grid breakpoint. */
+  sizes: string;
   /** Above-the-fold images skip lazy loading (first cards only). */
   priority?: boolean;
 }
 
 /**
  * Reusable wallpaper card for gallery grids: fixed-aspect image (no layout
- * shift), skeleton backdrop until the bitmap decodes, gradient scrim, and
+ * shift), native image visibility before hydration, gradient scrim, and
  * sibling action controls (download / favorite) that never nest inside the
  * main link — so their clicks can never trigger navigation.
  */
@@ -73,17 +74,16 @@ export default function ImageCard({
   ratioLabel,
   width,
   height,
+  sizes,
   priority = false,
 }: ImageCardProps) {
   const tGallery = useTranslations("gallery");
-  // The gradient doubles as the loading backdrop; the skeleton adds the
-  // shimmer until onLoad fires (or the gradient takes over on failure).
-  const [loaded, setLoaded] = useState(false);
 
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-white/10 shadow-lg shadow-black/40 transition hover:border-violet-400/40 focus-within:ring-2 focus-within:ring-violet-400/60">
       <Link
         href={href}
+        prefetch={false}
         aria-label={viewLabel}
         className="block w-full outline-none"
       >
@@ -94,21 +94,17 @@ export default function ImageCard({
           style={aspectRatio ? { aspectRatio: String(aspectRatio) } : undefined}
         >
           {image ? (
-            <>
-              {!loaded && (
-                <Skeleton className={`absolute inset-0 rounded-none bg-gradient-to-br ${gradient}`} />
-              )}
-              <WallpaperImage
-                src={image}
-                alt={alt}
-                gradient={gradient}
-                eager={priority}
-                className={`h-full w-full object-cover transition duration-700 group-hover:scale-[1.06] ${
-                  loaded ? "opacity-100" : "opacity-0"
-                }`}
-                onLoaded={() => setLoaded(true)}
-              />
-            </>
+            <WallpaperImage
+              src={image}
+              srcSet={webpSrcSet(image, "preview")}
+              sizes={sizes}
+              width={width}
+              height={height}
+              alt={alt}
+              gradient={gradient}
+              eager={priority}
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]"
+            />
           ) : (
             <>
               <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface WallpaperImageProps {
   src?: string;
@@ -51,10 +51,23 @@ export default function WallpaperImage({
   // Whether the bitmap has been observed as decoded. Fires the consumer's
   // onLoaded even when the browser finished loading BEFORE React attached
   // the onLoad handler (SSR hydration after the image completed, HTTP-cache
-  // hits, bfcache restores) — otherwise the caller's opacity-0 placeholder
-  // would never be cleared and the card would stay a gradient forever.
+  // hits, bfcache restores). Visibility does not depend on this callback.
   const seenLoaded = useRef(false);
   const failed = src != null && failedSrc === src;
+
+  // A broken derivative should not hide valid artwork. Retry the original
+  // once, but never request it twice when it was itself the chosen candidate.
+  const [retrySrc, setRetrySrc] = useState<string | null>(null);
+  const candidates = retrySrc === src ? undefined : srcSet;
+  const handleFailure = useCallback((img: HTMLImageElement) => {
+    if (!src) return;
+    if (img.srcset && img.currentSrc && img.currentSrc !== img.src) {
+      setRetrySrc(src);
+      return;
+    }
+    setFailedSrc(src);
+    onError?.();
+  }, [src, onError]);
 
   // Settle check in an effect on every src change: an image that already
   // settled (complete=true — hydration race or cache hit) reports
@@ -70,12 +83,10 @@ export default function WallpaperImage({
         }
       } else {
         // complete with a zero naturalWidth = the load already failed.
-        setFailedSrc(src);
-        onError?.();
+        handleFailure(img);
       }
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: reads the settled <img> state to clear the opacity-0 placeholder; failure records the failed src (see failedSrc)
-  }, [src, onLoaded, onError]);
+  }, [src, onLoaded, handleFailure]);
 
   const attachRef = (img: HTMLImageElement | null) => {
     imgRef.current = img;
@@ -105,13 +116,10 @@ export default function WallpaperImage({
       loading={eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
+      srcSet={candidates}
+      sizes={candidates ? sizes : undefined}
       onLoad={onLoaded}
-      onError={() => {
-        if (src) setFailedSrc(src);
-        onError?.();
-      }}
+      onError={(event) => handleFailure(event.currentTarget)}
     />
   );
 }

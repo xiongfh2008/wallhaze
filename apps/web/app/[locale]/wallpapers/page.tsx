@@ -133,6 +133,7 @@ export default async function WallpapersPage({
                 <li key={wallpaper.id}>
                   <Link
                     href={`/wallpapers/${wallpaper.id}`}
+                    prefetch={false}
                     className="text-zinc-400 transition hover:text-white"
                   >
                     {title}

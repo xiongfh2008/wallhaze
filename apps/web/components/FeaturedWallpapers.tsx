@@ -17,6 +17,8 @@ interface WallpaperLinkCardProps {
   viewLabel: string;
   /** Shown when the artwork is withheld during rights review. */
   reviewLabel?: string;
+  /** The parent owns the grid and its viewport breakpoints. */
+  sizes: string;
   /** Above-the-fold images skip lazy loading. */
   priority?: boolean;
 }
@@ -34,11 +36,13 @@ export function WallpaperLinkCard({
   styleLabel,
   viewLabel,
   reviewLabel,
+  sizes,
   priority = false,
 }: WallpaperLinkCardProps) {
   return (
     <Link
       href={`/wallpapers/${wallpaper.id}`}
+      prefetch={false}
       aria-label={viewLabel}
       className="group relative block overflow-hidden rounded-2xl border border-white/10 shadow-lg shadow-black/40 outline-none transition hover:border-violet-400/40 focus-visible:ring-2 focus-visible:ring-violet-400/60"
     >
@@ -52,8 +56,10 @@ export function WallpaperLinkCard({
             alt={alt}
             gradient={wallpaper.gradient}
             eager={priority}
-            srcSet={webpSrcSet(wallpaper.image)}
-            sizes="(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1152px) 33vw, 360px"
+            width={wallpaper.width}
+            height={wallpaper.height}
+            srcSet={webpSrcSet(wallpaper.image, "preview")}
+            sizes={sizes}
             className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.06]"
           />
         ) : (
@@ -152,6 +158,7 @@ export default function FeaturedWallpapers() {
               <li key={wallpaper.id}>
                 <Link
                   href={`/wallpapers/${wallpaper.id}`}
+                  prefetch={false}
                   className="group relative block overflow-hidden rounded-2xl border border-white/10 shadow-lg shadow-black/40 outline-none transition hover:border-violet-400/40 focus-visible:ring-2 focus-visible:ring-violet-400/60"
                 >
                   <div
@@ -160,10 +167,12 @@ export default function FeaturedWallpapers() {
                   >
                     <WallpaperImage
                       src={wallpaper.image ?? undefined}
+                      width={wallpaper.width}
+                      height={wallpaper.height}
                       alt={tWallpapers(`${wallpaper.id}.alt`)}
                       gradient={wallpaper.gradient}
                       srcSet={
-                        wallpaper.image ? webpSrcSet(wallpaper.image) : undefined
+                        wallpaper.image ? webpSrcSet(wallpaper.image, "preview") : undefined
                       }
                       // 1 column on phones, 2 on tablet, 3 within the
                       // max-w-[1280px] container from lg up.
