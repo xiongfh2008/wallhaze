@@ -22,7 +22,7 @@ describe("historical stylesheet URLs", () => {
     writeFileSync(join(dir, "other.css"), "html{}");
     retainStyles(snapshots, dir);
     retainStyles(snapshots, dir);
-    expect(readdirSync(dir)).toEqual(expect.arrayContaining(["CXkoS2rd.css", "BKGICF1M.css", "COOSc1MY.css"]));
+    expect(readdirSync(dir)).toEqual(expect.arrayContaining(["CXkoS2rd.css", "BKGICF1M.css", "COOSc1MY.css", "D_9MiR9I.css"]));
     expect(readFileSync(join(dir, "other.css"), "utf8")).toBe("html{}");
   });
 

@@ -1,3 +1,4 @@
+import { Glyph, LiveFacts, LiveSetup } from "../LiveMedia";
 import LiveDownloadLink from "@/components/LiveDownloadLink";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -32,37 +33,49 @@ export default async function LiveWallpaperDetail({ params }: Props) {
   if (!hasLocale(routing.locales, locale) || !item) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("liveGallery");
-  const live = await getTranslations("liveStudio");
-  const d = await getTranslations("devices");
   const related = publicLiveWallpapers().filter(x => x.id !== slug).sort((a,b) => Number(liveGroup(b.id) === liveGroup(slug)) - Number(liveGroup(a.id) === liveGroup(slug))).slice(0,3);
   return <div className="relative flex-1 overflow-x-clip">
     <Header />
-    <main data-page="live-detail" className="mx-auto max-w-5xl px-6 pb-24 pt-28">
+    <main data-page="live-detail" className="mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(videoStructuredData(item,locale,{name:t("detailTitle",{name:t(slug)}),description:t("detailDescription",{name:t(slug),width:item.width,height:item.height})})).replace(/</g,"\\u003c")}} />
       <LiveGalleryTelemetry detailId={item.id} />
-      <Link href="/live-wallpapers" className="text-sm text-violet-300 hover:underline">{t("title")}</Link>
-      <h1 className="mt-4 text-3xl font-semibold md:text-5xl">{t("detailTitle",{name:t(slug)})}</h1>
-      <p className="mt-3 text-zinc-300">{t("detailDescription",{name:t(slug),width:item.width,height:item.height})}</p>
-      <div className="mt-6 overflow-hidden rounded-2xl border border-white/10" style={{aspectRatio:item.width + "/" + item.height}}>
-        <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds} label={t(slug)} publicGallery={{id:item.id,surface:"detail"}} />
+      <Link href="/live-wallpapers" prefetch={false} className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-violet-100">
+        <Glyph name="back" />{t("title")}
+      </Link>
+      <h1 className="mb-5 text-balance text-2xl font-semibold tracking-tight sm:text-4xl">{t("detailTitle", { name: t(slug) })}</h1>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:gap-8">
+        <div className="overflow-hidden rounded-2xl border border-white/10" style={{ aspectRatio: item.width + "/" + item.height }}>
+          <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds}
+            label={t(slug)} publicGallery={{ id: item.id, surface: "detail" }} />
+        </div>
+        <div className="space-y-4 lg:rounded-2xl lg:border lg:border-white/10 lg:bg-[#100e16] lg:p-5">
+          <LiveFacts item={item} locale={locale} />
+          <LiveDownloadLink id={item.id} video={item.video} surface="detail" />
+          <div className="flex flex-wrap items-start gap-3">
+            <SaveGalleryWallpaper id={item.id} media="video" />
+            <SharePage title={t(slug)} surface="detail" wallpaperId={item.id} mediaType="video" url={absoluteLocaleUrl(locale, `/live-wallpapers/${item.id}`)} />
+          </div>
+          <p className="border-t border-white/10 pt-4 text-sm leading-relaxed text-zinc-300">{t("detailDescription", { name: t(slug), width: item.width, height: item.height })}</p>
+          <div className="flex flex-col items-start text-sm">
+            <Link href="/live-wallpaper-guide" prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-zinc-300 hover:text-white"><Glyph name="guide" />{t("guideTitle")}</Link>
+            <Link href={`/studio?media=video&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-violet-300 hover:text-violet-100">
+              <Glyph name="spark" />{t("create")}
+            </Link>
+          </div>
+        </div>
       </div>
-      <p className="mt-3 text-sm text-zinc-400">{item.width} × {item.height} · {item.durationSeconds}s · {item.devices.map(device=>d(device)).join(" / ")} · MP4</p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <LiveDownloadLink id={item.id} video={item.video} surface="detail" />
-        <Link href="/live-wallpaper-guide" className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-5">{t("guideTitle")}</Link>
-        <Link href={`/studio?media=video&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center rounded-full border border-violet-400/30 px-5 text-violet-200">{t("create")}</Link>
-        <SaveGalleryWallpaper id={item.id} media="video" />
-        <SharePage title={t(slug)} surface="detail" wallpaperId={item.id} mediaType="video" url={absoluteLocaleUrl(locale, `/live-wallpapers/${item.id}`)} />
-      </div>
-      <p className="mt-5 text-sm text-zinc-400">{t("note")} {live("platformNote")}</p>
-      <section className="mt-10 border-t border-white/10 pt-6">
+      <section className="mt-10">
         <h2 className="text-xl font-semibold">{t("related")}</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-3">{related.map(x=><li key={x.id}><Link href={`/live-wallpapers/${x.id}`} className="block overflow-hidden rounded-xl border border-white/10">
-          {/* eslint-disable-next-line @next/next/no-img-element -- local audited video poster */}
-          <img src={x.poster} width={x.width} height={x.height} alt="" loading="lazy" className="aspect-video w-full object-cover" />
-          <span className="block p-3 text-sm">{t(x.id)}</span>
-        </Link></li>)}</ul>
+        <ul className="mt-4 grid gap-5 sm:grid-cols-3">{related.map(x =>
+          <li key={x.id}>
+            <Link href={`/live-wallpapers/${x.id}`} prefetch={false} className="group block hover:text-violet-200">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local audited video poster */}
+              <img src={x.poster} width={x.width} height={x.height} alt="" loading="lazy" className="w-full rounded-xl border border-white/10 group-hover:border-violet-300/60" />
+              <span className="mt-2 flex items-center gap-1.5 font-medium">{t(x.id)} <Glyph name="arrow" className="size-3.5 text-zinc-400" /></span>
+            </Link>
+          </li>)}</ul>
       </section>
+      <LiveSetup />
     </main>
     <Footer />
   </div>;

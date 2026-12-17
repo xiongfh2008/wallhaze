@@ -16,6 +16,15 @@
     "creations": "AI画像と動画"
   },
   "liveGallery": {
+    "summary": "パソコン用の無音ループ動画をプレビュー。登録不要、クレジットなしで MP4 をダウンロードできます。",
+    "all": "すべて",
+    "fantasyShort": "幻想",
+    "animeShort": "アニメ",
+    "futureShort": "SF",
+    "retry": "再試行",
+    "loading": "動画を読み込み中…",
+    "setupHint": "AI で生成した動画をそのままダウンロードできます。お使いの端末を選んで、MP4 を壁紙に設定する方法をご確認ください。",
+    "empty": "現在ダウンロードできるライブ壁紙はありません。",
     "browseAll": "全 {count} 件のライブ壁紙を見る",
     "categories": "カテゴリ",
     "fantasy": "ファンタジー・ゴシック",

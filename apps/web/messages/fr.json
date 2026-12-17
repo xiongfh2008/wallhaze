@@ -16,6 +16,15 @@
     "creations": "Images et vidéos IA"
   },
   "liveGallery": {
+    "summary": "Boucles MP4 sans son pour ordinateur. Téléchargement sans compte ni crédits.",
+    "all": "Tous",
+    "fantasyShort": "Fantaisie",
+    "animeShort": "Anime",
+    "futureShort": "SF",
+    "retry": "Réessayer",
+    "loading": "Chargement de la vidéo…",
+    "setupHint": "Ces vidéos créées par IA sont prêtes à télécharger. Choisissez votre appareil pour savoir comment utiliser le MP4 en fond d’écran.",
+    "empty": "Aucun fond d’écran animé n’est disponible pour le moment.",
     "browseAll": "Voir les {count} fonds animés",
     "categories": "Catégories",
     "fantasy": "Fantaisie et gothique",

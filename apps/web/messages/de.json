@@ -16,6 +16,15 @@
     "creations": "KI-Bilder und Videos"
   },
   "liveGallery": {
+    "summary": "Lautlose MP4-Loops für deinen Desktop. Kostenloser Download ohne Konto oder Credits.",
+    "all": "Alle",
+    "fantasyShort": "Fantasy",
+    "animeShort": "Anime",
+    "futureShort": "Sci-Fi",
+    "retry": "Erneut versuchen",
+    "loading": "Video wird geladen…",
+    "setupHint": "Du kannst die KI-generierten Videos direkt herunterladen. Wähle dein Gerät aus, um zu erfahren, wie du die MP4-Datei als Hintergrund einrichtest.",
+    "empty": "Zurzeit sind keine Live-Wallpaper verfügbar.",
     "browseAll": "Alle {count} Live-Wallpaper ansehen",
     "categories": "Kategorien",
     "fantasy": "Fantasy und Gothic",
