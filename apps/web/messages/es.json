@@ -16,6 +16,15 @@
     "creations": "Imágenes y vídeos de IA"
   },
   "liveGallery": {
+    "summary": "Vídeos MP4 en bucle y sin sonido para tu escritorio. Descárgalos sin cuenta ni créditos.",
+    "all": "Todos",
+    "fantasyShort": "Fantasía",
+    "animeShort": "Anime",
+    "futureShort": "Ciencia ficción",
+    "retry": "Reintentar",
+    "loading": "Cargando vídeo…",
+    "setupHint": "Estos vídeos creados con IA ya están listos para descargar. Elige tu dispositivo para ver cómo usar el MP4 como fondo de pantalla.",
+    "empty": "Por ahora no hay fondos animados disponibles.",
     "browseAll": "Ver los {count} fondos animados",
     "categories": "Categorías",
     "fantasy": "Fantasía y gótico",

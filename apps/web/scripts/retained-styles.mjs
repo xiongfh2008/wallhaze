@@ -5,6 +5,7 @@ import { join } from "node:path";
 // Explicit release snapshots, not a wildcard over the source tree. A hashed
 // URL is immutable. Never serve the newest stylesheet under an earlier name.
 const released = {
+  "D_9MiR9I.css": "b3f02d3ec622be622bf5d552ea1b4aba0d2da28ca01aac0c9b72d2c1affdbfd4",
   "CXkoS2rd.css": "d5b71a3de160ad99189f7af3adf3f31ae9f219e1fa5c79b19ce9007567b99b8e",
   "BKGICF1M.css": "d68ab07ede010f4f2848ef8c0237e41a656e20ee0b376994f1410e0e0a991442",
   "COOSc1MY.css": "0384e6d0bc6ac6b364912b0f360619cc430c2430e0ff0f9ac053ec68f8cfbd0f",

@@ -194,6 +194,11 @@ try {
   await page.locator("#ai-coming-soon-title").waitFor({ state: "visible" });
   console.log("PASS original download and Studio navigation");
   step = "live wallpaper gallery playback and MP4 download";
+  const mp4Requests = [];
+  const observeMp4 = request => {
+    if (new URL(request.url()).pathname.endsWith(".mp4")) mp4Requests.push(request.url());
+  };
+  page.on("request", observeMp4);
   await open("/live-wallpapers");
   assert.equal(await page.locator("main article").count(), 6);
   assert.equal(await page.locator("main video").count(), 6);
@@ -201,9 +206,29 @@ try {
   assert.equal(await video.evaluate(v => v.paused), true);
   const mp4Link = page.locator("main article").first().getByRole("link", { name: "Download MP4", exact: true });
   await mp4Link.waitFor();
+  page.off("request", observeMp4);
+  assert.deepEqual(mp4Requests, [], "The gallery must not preload MP4s");
+  assert.equal(await page.locator('main video[preload="none"][loop][playsinline]').count(), 6);
+  const grid = page.locator('main[data-page="live-gallery"]');
+  const group = key => grid.locator(`nav a[href="#${key}"]`);
+  const firstSave = grid.locator("article").first().locator("button[aria-pressed]");
+  await firstSave.click();
+  await grid.locator('article button[aria-pressed="true"]').waitFor();
+  await group("anime").click();
+  await grid.locator('nav a[href="#anime"][aria-current=true]').waitFor();
+  assert.equal(await grid.locator("article:visible").count(), 2);
+  assert.equal(await grid.locator('[data-live-group="anime"] article:visible').count(), 2);
+  await group("all").click();
+  await mp4Link.waitFor();
+  assert.equal(await firstSave.getAttribute("aria-pressed"), "true");
+  await firstSave.click();
+  await grid.locator('article button[aria-pressed="true"]').waitFor({ state: "detached" });
+  console.log("PASS poster-only gallery, categories and inline bookmark");
   const mp4 = await download(mp4Link);
   assert.ok(mp4.length > 100000);
   assert.equal(mp4.subarray(4, 8).toString("ascii"), "ftyp");
+  assert.equal(createHash("sha256").update(mp4).digest("hex"),
+    createHash("sha256").update(await readFile("public/videos/live-demos/haunted-manor.mp4")).digest("hex"));
   console.log("PASS original MP4 download");
   const card = page.locator("main article").first();
   const play = card.getByRole("button", {name:"Play video", exact:true});
@@ -217,6 +242,14 @@ try {
   assert.equal(started,true,"The real MP4 must play");
   await card.getByRole("button", {name:"Pause video",exact:true}).click();
   await page.waitForFunction(()=>document.querySelector("main video")?.paused === true);
+  await play.click();
+  await page.waitForFunction(() => document.querySelector("main video")?.paused === false);
+  await group("future").click();
+  await grid.locator('nav a[href="#future"][aria-current=true]').waitFor();
+  await page.waitForFunction(() => document.querySelector("main video")?.paused === true);
+  await group("all").click();
+  await mp4Link.waitFor();
+  assert.equal(await grid.locator("article:visible").count(), 6);
   await page.screenshot({ path: evidence + "/live-desktop.png", fullPage: true });
   console.log("PASS live wallpaper playback and real MP4");
   step = "live detail and setup guide";

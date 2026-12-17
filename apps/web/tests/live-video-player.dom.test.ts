@@ -34,7 +34,7 @@ import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 
-async function renderPlayer() {
+async function renderPlayer(isGallery = false) {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -45,6 +45,7 @@ async function renderPlayer() {
         poster: "/videos/live-demos/neon-rain.png",
         durationSeconds: 5,
         label: "Neon rain demo",
+        publicGallery: isGallery ? { id: "seoul-neon-rain", surface: "gallery" } : undefined,
       })
     );
   });
@@ -60,6 +61,33 @@ afterEach(async () => {
 });
 
 describe("LiveVideoPlayer", () => {
+  it("lets public visitors retry a failed preview and cancel a buffering play", async () => {
+    const load = vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const element = await renderPlayer(true);
+    const video = element.querySelector("video")!;
+    const control = element.querySelector("button")!;
+    expect(video.preload).toBe("none");
+    expect(play).not.toHaveBeenCalled();
+    await act(async () => { video.dispatchEvent(new Event("error")); });
+    expect(control.getAttribute("aria-label")).toBe("liveGallery.retry");
+    await act(async () => { control.click(); });
+    expect(load).toHaveBeenCalledOnce();
+    expect(play).toHaveBeenCalledOnce();
+    Object.defineProperty(video, "paused", { configurable: true, value: false });
+    await act(async () => {
+      for (const event of ["play", "loadstart", "waiting"]) video.dispatchEvent(new Event(event));
+    });
+    expect(control.getAttribute("aria-label")).toBe("Pause video");
+    expect(control.getAttribute("aria-busy")).toBe("true");
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    await act(async () => { control.click(); });
+    expect(pause).toHaveBeenCalledOnce();
+    await act(async () => { video.dispatchEvent(new Event("pause")); });
+    expect(control.getAttribute("aria-busy")).toBe("false");
+    expect(control.getAttribute("aria-label")).toBe("Play video");
+  });
+
   it("keeps a working demo after an interrupted play()", async () => {
     vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValue(
       new DOMException("interrupted", "AbortError")

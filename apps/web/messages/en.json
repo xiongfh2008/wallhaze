@@ -16,6 +16,15 @@
     "creations": "AI images and videos"
   },
   "liveGallery": {
+    "summary": "Preview silent MP4 loops for your desktop. Download without an account or credits.",
+    "all": "All",
+    "fantasyShort": "Fantasy",
+    "animeShort": "Anime",
+    "futureShort": "Sci-fi",
+    "retry": "Retry",
+    "loading": "Loading video…",
+    "setupHint": "These AI-generated videos are ready to download. To use an MP4 as wallpaper, choose your device for setup instructions.",
+    "empty": "No live wallpapers are available right now.",
     "browseAll": "Browse all {count} live wallpapers",
     "categories": "Categories",
     "fantasy": "Fantasy & gothic",

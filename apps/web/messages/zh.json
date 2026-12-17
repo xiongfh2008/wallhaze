@@ -16,6 +16,15 @@
     "creations": "AI 图片与视频"
   },
   "liveGallery": {
+    "summary": "预览电脑横屏壁纸，免费下载无声循环 MP4。无需注册，不消耗积分。",
+    "all": "全部",
+    "fantasyShort": "奇幻",
+    "animeShort": "动漫",
+    "futureShort": "科幻",
+    "retry": "重试",
+    "loading": "视频加载中…",
+    "setupHint": "这些 AI 生成的视频可直接下载。选择你的设备，查看如何将 MP4 设为动态壁纸。",
+    "empty": "暂无可下载的动态壁纸。",
     "browseAll": "浏览全部 {count} 张动态壁纸",
     "categories": "分类",
     "fantasy": "奇幻与哥特",
