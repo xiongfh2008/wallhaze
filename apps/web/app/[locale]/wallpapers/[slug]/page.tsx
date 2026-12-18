@@ -17,6 +17,7 @@ import {
   PUBLIC_ROBOTS,
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
+import FullscreenPreview from "@/components/FullscreenPreview";
 import Header from "@/components/Header";
 import { thumbnailUrl } from "@/lib/images";
 import SharePage from "@/components/SharePage";
@@ -26,6 +27,7 @@ import { CREATE_SIMILAR_VARIANTS, GENERIC_REFERENCE_VARIANT, publicGalleryRefere
 import { buildCreateSimilarHref } from "@/lib/studio/restore";
 import { ASPECT_RATIOS } from "@/lib/sizes";
 import { WallpaperLinkCard } from "@/components/FeaturedWallpapers";
+import GalleryReturn from "@/components/gallery/GalleryReturn";
 import WallpaperImage from "@/components/WallpaperImage";
 import WallpaperDeviceBadge from "@/components/media/WallpaperDeviceBadge";
 import WallpaperDevicePreview from "@/components/media/WallpaperDevicePreview";
@@ -253,10 +255,9 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
   return (
     <div className="relative flex-1 overflow-x-clip">
       <Header />
-      <main className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-28 md:pb-32 md:pt-36">
+      <main className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-20 sm:px-6 md:pb-32 md:pt-36">
         {/* Back to gallery — the first focusable page element */}
-        <Link
-          href="/wallpapers"
+        <GalleryReturn id={wallpaper.id}
           className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white"
         >
           <svg
@@ -272,33 +273,35 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
             <path d="M19 12H5m6-6-6 6 6 6" />
           </svg>
           {t("backToGallery")}
-        </Link>
+        </GalleryReturn>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+        <div className="mt-3 grid gap-3 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
           {/* The stage uses the file's real width/height, so a portrait
               artwork is genuinely portrait — no 3:4 box, bars or crop. */}
-          <div className="flex w-full justify-center lg:sticky lg:top-28 lg:self-start">
+          <div className="flex w-full justify-center lg:sticky lg:top-28 lg:self-start has-[[role=dialog]]:z-[100]">
             <div
               className={`relative w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50 ${
-                portrait ? "max-w-[min(30svh,26rem)] lg:max-w-[26rem]" : ""
+                portrait ? "max-w-[min(24svh,26rem)] lg:max-w-[26rem]" : ""
               }`}
               style={{ aspectRatio: `${wallpaper.width} / ${wallpaper.height}` }}
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${wallpaper.gradient} opacity-30`} />
               {wallpaper.image ? (
-                <WallpaperImage
-                  src={wallpaper.image}
-                  alt={description}
-                  gradient={wallpaper.gradient}
-                  // Real intrinsic dimensions from the file — lets browsers
-                  // reserve the exact layout box (CLS) and gives image
-                  // crawlers the display size alongside the ImageObject data.
-                  width={wallpaper.width}
-                  height={wallpaper.height}
-                  eager
-                  priority
-                  className="relative h-full w-full object-contain"
-                />
+                <FullscreenPreview>
+                  <WallpaperImage
+                    src={wallpaper.image}
+                    alt={description}
+                    gradient={wallpaper.gradient}
+                    // Real intrinsic dimensions from the file — lets browsers
+                    // reserve the exact layout box (CLS) and gives image
+                    // crawlers the display size alongside the ImageObject data.
+                    width={wallpaper.width}
+                    height={wallpaper.height}
+                    eager
+                    priority
+                    className="relative h-full w-full object-contain"
+                  />
+                </FullscreenPreview>
               ) : (
                 <div className="relative flex h-full w-full items-center justify-center p-8">
                   <p className="max-w-[18rem] text-center text-sm font-medium leading-relaxed text-amber-100/90">
@@ -313,12 +316,12 @@ export default async function WallpaperDetailPage({ params }: DetailPageProps) {
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-violet-300">
               {categoryLabel}
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:mt-3 sm:text-3xl md:text-4xl">
               {editorial?.title ?? title}
             </h1>
             {editorial && <p className="mt-2 text-lg text-zinc-400">{title}</p>}
             {wallpaper.canOfferDownload && wallpaper.image ? (
-              <div className="mt-5 space-y-3">
+              <div className="mt-3 space-y-3 sm:mt-5">
                 <WallpaperDownloadButton
                   key={wallpaper.id}
                   wallpaperId={wallpaper.id}

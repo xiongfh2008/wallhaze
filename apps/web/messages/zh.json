@@ -299,7 +299,7 @@
     "liveDemoTitle": "原创动态壁纸演示",
     "liveDemoBody": "六段 WallHaze 原创 AI 生成的动态壁纸——暗夜凶宅、樱花之夜、霓虹首尔、机甲觉醒、星际边界、魔龙之境——每段都是真实循环视频。",
     "liveDemoBadge": "动态演示",
-    "liveDemoNote": "使用授权照片，并在本地叠加镜头漂移与粒子/光效。非 AI 生成，也不能作为你的作品下载。",
+    "liveDemoNote": "这些是已经生成的 AI 视频，不会发起新生成。请使用设备支持的壁纸应用或系统功能；MP4 文件本身不会自动设置壁纸。",
     "liveDemoEmpty": "该设备暂无可用的动态演示。",
     "liveDemoSelectHint": "选择一个演示即可播放。为节省流量并尊重减少动态效果偏好，默认不自动播放。",
     "liveDemos": {
@@ -336,7 +336,7 @@
         "alt": "阳光穿透高树与晨雾"
       },
       "haunted-manor": {
-        "title": "暗夜凶宅",
+        "title": "幽灵庄园",
         "alt": "月光下的哥特洋馆，蓝色浓雾流动，窗户灯光轻闪"
       },
       "sakura-night-anime": {
@@ -344,7 +344,7 @@
         "alt": "原创动漫少女立于樱花树下，花瓣缓缓飘落，发丝轻摆"
       },
       "seoul-neon-rain": {
-        "title": "霓虹首尔",
+        "title": "首尔霓虹雨",
         "alt": "雨夜韩国小巷，蓝紫霓虹在湿漉路面上闪烁倒影"
       },
       "mecha-awakening": {
@@ -352,11 +352,11 @@
         "alt": "原创机甲伫立科技都市，能量核心脉冲，灯光循环，粒子漂浮"
       },
       "interstellar-frontier": {
-        "title": "星际边界",
+        "title": "星际边境",
         "alt": "轨道空间站悬于环行星之上，星光闪烁，粒子缓缓漂浮"
       },
       "dragon-realm": {
-        "title": "魔龙之境",
+        "title": "巨龙领域",
         "alt": "巨龙剪影盘旋古代城堡上空，紫色魔法天空，远处闪电"
       }
     },
@@ -366,9 +366,13 @@
     "liveDemoAll": "全部动态示例",
     "reviewOnly": "版权审核中",
     "liveDemoAiNote": "WallHaze 平台演示——原创 AI 生成动态壁纸，非用户实时生成结果 · 无声 · 循环播放 · 免费观看",
-    "liveDemoDesktopNote": "当前演示为桌面比例（16:9），可在任何设备上播放。",
+    "liveDemoDesktopNote": "预览电脑横屏壁纸，免费下载无声循环 MP4。无需注册，不消耗积分。",
     "liveDemoCta": "去 Studio 创作你的",
-    "resize": "调整尺寸与预览"
+    "resize": "调整尺寸与预览",
+    "filters": "筛选",
+    "showResults": "查看 {count} 张",
+    "noLiveDevice": "暂无适配{device}的动态壁纸，当前作品均为横屏。",
+    "viewLandscape": "查看 {count} 张横屏作品"
   },
   "detail": {
     "fileFacts": "原图信息",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "关闭",
     "confirm": "确认",
-    "cancel": "取消"
+    "cancel": "取消",
+    "fullscreen": "全屏预览",
+    "exitFullscreen": "退出预览"
   },
   "pagination": {
     "loadMore": "加载更多",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "动态壁纸已生成——可预览或下载 MP4。",
     "autoFitTitle": "自动适配当前设备",
     "demoPreviewLabel": "动态演示",
-    "demoPreviewHint": "授权照片动态演示，5 秒，并非 AI 生成结果。生成完成后，你的视频会显示在这里。",
+    "demoPreviewHint": "正在预览已有的 AI 生成作品。生成完成后，你的视频会显示在这里。",
     "demoSelect": "选择演示",
-    "demoNote": "演示效果：CC0 授权照片 + 本地动画，非 AI 生成，也不会保存为你的作品。",
+    "demoNote": "免费示例不会计入你的创作。示例尺寸和时长可能与你的输出设置不同。",
     "demoBadge": "演示",
     "autoFitSummary": "{device} · {ratio} · {seconds} 秒",
     "sourceMissingSummary": "选择一张图片来制作动态效果。",
     "sourceChosenSummary": "已选择源图片：{name}",
-    "recommendationReset": "推荐设置已恢复。"
+    "recommendationReset": "推荐设置已恢复。",
+    "manualTarget": "自定义设置",
+    "targetSummary": "输出目标 · {device} · {ratio} · {seconds} 秒"
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "分享",
     "copied": "链接已复制",
-    "manual": "复制此链接"
+    "manual": "复制此链接",
+    "results": "分享结果",
+    "tool": "分享工具",
+    "settings": "分享裁剪设置"
   },
   "resizer": {
     "title": "免费调整壁纸尺寸与锁屏预览",

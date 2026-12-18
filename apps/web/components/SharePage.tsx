@@ -4,11 +4,11 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { trackGalleryEvent, type GallerySurface } from "@/lib/gallery-events";
 
-type Props = { url: string; title: string; surface: GallerySurface; wallpaperId?: string; mediaType?: "image" | "video" };
+type Props = { label?: string; url: string; title: string; surface: GallerySurface; wallpaperId?: string; mediaType?: "image" | "video" };
 
-// The server supplies the localized canonical URL. Never share search terms,
-// campaign parameters, local filenames or arbitrary window.location values.
-export default function SharePage({ url, title, surface, wallpaperId, mediaType }: Props) {
+// Only share canonical URLs or explicitly formatted public filters and presets.
+// Never copy arbitrary location parameters, local filenames, or user media.
+export default function SharePage({ url, label, title, surface, wallpaperId, mediaType }: Props) {
   const t = useTranslations("sharing");
   const [status, setStatus] = useState<"copied" | "manual" | null>(null);
   async function share() {
@@ -38,7 +38,7 @@ export default function SharePage({ url, title, surface, wallpaperId, mediaType 
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-4">
           <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v10h16V10h-2" />
         </svg>
-        <span aria-live="polite">{status === "copied" ? t("copied") : t("share")}</span>
+        <span aria-live="polite">{status === "copied" ? t("copied") : (label ?? t("share"))}</span>
       </button>
       {status === "manual" && (
         <label className="mt-2 block text-xs text-zinc-300">{t("manual")}

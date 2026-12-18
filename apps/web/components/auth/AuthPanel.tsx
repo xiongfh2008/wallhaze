@@ -14,7 +14,7 @@ import {
   verifiedWelcomeOffer,
   type AuthSession,
 } from "@/lib/api/auth";
-import { localizePath, safeNextPath } from "@/lib/auth/return-to";
+import { authSwitchHref, localizePath, safeNextPath } from "@/lib/auth/return-to";
 import type { ApiFailure } from "@/lib/api/errors";
 
 function GoogleIcon({ className = "" }: { className?: string }) {
@@ -106,6 +106,11 @@ export function LoginPanel() {
 }
 
 /** Maps a transport failure to shipped copy — never leaks server internals. */
+export function SignupPanel() {
+  const next = safeNextPath(useSearchParams().get("next"));
+  return <AuthPanel mode="signup" returnTo={next} />;
+}
+
 function failureMessage(failure: ApiFailure, t: (key: string) => string): string {
   if (failure.kind === "unavailable") return t("errorUnavailable");
   if (failure.kind === "network") return t("errorNetwork");
@@ -159,14 +164,14 @@ export default function AuthPanel({ mode, returnTo = "/account" }: AuthPanelProp
       <p className="mt-6 text-center text-sm text-zinc-400">
         {isLogin ? (
           <Link
-            href="/signup"
+            href={authSwitchHref("signup", returnTo)}
             className="text-violet-300 underline-offset-4 transition hover:text-violet-200 hover:underline"
           >
             {t("toSignup")}
           </Link>
         ) : (
           <Link
-            href="/login"
+            href={authSwitchHref("login", returnTo)}
             className="text-violet-300 underline-offset-4 transition hover:text-violet-200 hover:underline"
           >
             {t("toLogin")}

@@ -145,6 +145,7 @@ export default function WallpaperDownloadButton({
   return (
     <div className={className}>
       <Button
+        className="min-h-11 max-w-full"
         variant={variant}
         onClick={handleDownload}
         disabled={!ready}

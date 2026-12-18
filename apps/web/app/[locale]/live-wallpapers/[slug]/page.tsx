@@ -1,3 +1,4 @@
+import GalleryReturn from "@/components/gallery/GalleryReturn";
 import { Glyph, LiveFacts, LiveSetup } from "../LiveMedia";
 import LiveDownloadLink from "@/components/LiveDownloadLink";
 import { notFound } from "next/navigation";
@@ -10,6 +11,7 @@ import { pageMetadata, SITE_URL, absoluteLocaleUrl } from "@/lib/seo";
 import SharePage from "@/components/SharePage";
 import SaveGalleryWallpaper from "@/components/SaveGalleryWallpaper";
 import { getPublicLiveWallpaper, liveGroup, publicLiveWallpapers } from "@/lib/public-live-wallpapers";
+import FullscreenPreview from "@/components/FullscreenPreview";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LiveGalleryTelemetry from "@/components/LiveGalleryTelemetry";
@@ -39,14 +41,16 @@ export default async function LiveWallpaperDetail({ params }: Props) {
     <main data-page="live-detail" className="mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(videoStructuredData(item,locale,{name:t("detailTitle",{name:t(slug)}),description:t("detailDescription",{name:t(slug),width:item.width,height:item.height})})).replace(/</g,"\\u003c")}} />
       <LiveGalleryTelemetry detailId={item.id} />
-      <Link href="/live-wallpapers" prefetch={false} className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-violet-100">
+      <GalleryReturn live id={item.id} className="mb-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-300 hover:text-violet-100">
         <Glyph name="back" />{t("title")}
-      </Link>
+      </GalleryReturn>
       <h1 className="mb-5 text-balance text-2xl font-semibold tracking-tight sm:text-4xl">{t("detailTitle", { name: t(slug) })}</h1>
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:gap-8">
         <div className="overflow-hidden rounded-2xl border border-white/10" style={{ aspectRatio: item.width + "/" + item.height }}>
-          <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds}
-            label={t(slug)} publicGallery={{ id: item.id, surface: "detail" }} />
+          <FullscreenPreview>
+            <LiveVideoPlayer src={item.video} poster={item.poster} durationSeconds={item.durationSeconds}
+              label={t(slug)} publicGallery={{ id: item.id, surface: "detail" }} />
+          </FullscreenPreview>
         </div>
         <div className="space-y-4 lg:rounded-2xl lg:border lg:border-white/10 lg:bg-[#100e16] lg:p-5">
           <LiveFacts item={item} locale={locale} />
@@ -58,7 +62,7 @@ export default async function LiveWallpaperDetail({ params }: Props) {
           <p className="border-t border-white/10 pt-4 text-sm leading-relaxed text-zinc-300">{t("detailDescription", { name: t(slug), width: item.width, height: item.height })}</p>
           <div className="flex flex-col items-start text-sm">
             <Link href="/live-wallpaper-guide" prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-zinc-300 hover:text-white"><Glyph name="guide" />{t("guideTitle")}</Link>
-            <Link href={`/studio?media=video&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-violet-300 hover:text-violet-100">
+            <Link href={`/studio?media=video&demo=${item.id}&style=${item.styleId}`} data-live-action="create" data-live-id={item.id} prefetch={false} className="inline-flex min-h-11 items-center gap-2 text-violet-300 hover:text-violet-100">
               <Glyph name="spark" />{t("create")}
             </Link>
           </div>

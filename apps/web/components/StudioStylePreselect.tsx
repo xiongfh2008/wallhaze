@@ -22,9 +22,15 @@ import {
  * the studio page (required for useSearchParams under cacheComponents).
  */
 export default function StudioStylePreselect() {
-  const searchParams = useSearchParams();
+  // Demo and tab edits must not replay the reference and replace edits.
+  const handoff = new URLSearchParams(useSearchParams().toString());
+  handoff.delete("demo");
+  handoff.delete("art");
+  if (!handoff.has("resume")) handoff.delete("media");
+  const key = handoff.toString();
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(key);
     // Unknown/illegal ids degrade to null — the studio simply starts
     // unstyled, it never crashes on a hand-edited URL.
     const resume = searchParams.get("resume") === "credits";
@@ -48,7 +54,7 @@ export default function StudioStylePreselect() {
       );
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [searchParams]);
+  }, [key]);
 
   return null;
 }

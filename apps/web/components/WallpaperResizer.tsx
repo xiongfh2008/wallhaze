@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { sourceRect, validOutput, MAX_EDGE, MAX_PIXELS } from "@/lib/wallpaper-crop";
 import { trackGalleryEvent } from "@/lib/gallery-events";
-import { WALLPAPER_PRESETS, resizeTarget } from "@/lib/wallpaper-presets";
+import { WALLPAPER_PRESETS, readCropSettings, cropQuery } from "@/lib/wallpaper-presets";
+import SharePage from "@/components/SharePage";
+import { replaceQuery } from "@/components/usePageQuery";
 import { timestampedBaseName } from "@/lib/download";
 
 type Source = { id: string; src: string };
@@ -23,7 +25,9 @@ function draw(canvas: HTMLCanvasElement, image: HTMLImageElement, crop: ReturnTy
   ctx.drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
 }
 
-export default function WallpaperResizer({ sources }: { sources: Source[] }) {
+export default function WallpaperResizer({ sources, baseUrl }: { sources: Source[]; baseUrl: string }) {
+  const share = useTranslations("sharing");
+  const publicQuery = useRef<string | null>(null);
   const t = useTranslations("resizer");
   const [bitmap, setBitmap] = useState<Bitmap | null>(null);
   const [local, setLocal] = useState<File | null>(null);
@@ -42,6 +46,19 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
   const crop = bitmap && valid ? sourceRect(bitmap, { width, height }, x, y, zoom / 100) : null;
   const ready = !!bitmap && !!crop && !loading && !busy && error !== "invalidFile";
 
+  const settings = cropQuery(local ? undefined : bitmap?.art, { width, height, x, y, zoom, clock });
+
+  useEffect(() => {
+    if (local) {
+      replaceQuery(new URLSearchParams());
+      return;
+    }
+    if (!settings || loading) return;
+    publicQuery.current = settings;
+    const timer = window.setTimeout(() => replaceQuery(new URLSearchParams(settings)), 180);
+    return () => window.clearTimeout(timer);
+  }, [local, settings, loading]);
+
   function resetPosition() {
     setX(50);
     setY(50);
@@ -50,7 +67,8 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
 
   useEffect(() => {
     // Only a registry ID can select a source. Never fetch a URL from the query.
-    const id = new URLSearchParams(window.location.search).get("art") ?? "b2-magic-forest-well";
+    const params = new URLSearchParams(publicQuery.current ?? window.location.search);
+    const id = params.get("art") ?? "b2-magic-forest-well";
     const source = sources.find((item) => item.id === id) ?? sources[0];
     const image = new Image();
     const objectUrl = local ? URL.createObjectURL(local) : null;
@@ -72,10 +90,12 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
       release();
       const scale = Math.min(1, MAX_EDGE / Math.max(w, h), Math.sqrt(MAX_PIXELS / (w * h)));
       setBitmap({ image, width: w, height: h, art: local ? undefined : source.id });
-      const target = resizeTarget(new URLSearchParams(window.location.search));
+      const target = !local && source.id === id ? readCropSettings(params) : null;
       setSize(target ? [String(target.width), String(target.height)] : [String(Math.floor(w * scale)), String(Math.floor(h * scale))]);
-      resetPosition();
-      setClock(target ? target.height > target.width : h > w);
+      setX(target?.x ?? 50);
+      setY(target?.y ?? 50);
+      setZoom(target?.zoom ?? 100);
+      setClock(target?.clock ?? (h > w));
       setLoading(false);
       setError(null);
     };
@@ -187,7 +207,7 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
             }}>{t("restore")}</button>}
         </div>
         <div className="flex flex-wrap gap-2">
-          {presets.map(({ width: w, height: h }) => <button type="button" key={`${w}x${h}`} className={pill}
+          {presets.map(({ width: w, height: h }) => <button type="button" key={`${w}x${h}`} className={pill} disabled={loading}
             aria-pressed={width === w && height === h}
             onClick={() => { setSize([String(w), String(h)]); setClock(h > w); setExported(false); }}>
             {w} × {h}
@@ -196,7 +216,7 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
         <div className="grid grid-cols-2 gap-3">
           {["width", "height"].map((label, i) => (
             <label key={label} className="text-sm text-zinc-300">{t(label)} (px)
-              <input type="number" min="64" max={MAX_EDGE} step="1" inputMode="numeric" className={input}
+              <input type="number" disabled={loading} min="64" max={MAX_EDGE} step="1" inputMode="numeric" className={input}
                 value={size[i]} onChange={(e) => setSize(size.map((v, j) => i === j ? e.target.value : v))} />
             </label>
           ))}
@@ -206,16 +226,16 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
           {controls.map(({ label, value, set, min, max, disabled }) => (
             <label key={label} className={`grid grid-cols-[7rem_minmax(0,1fr)_3rem] items-center gap-2 text-sm ${disabled ? "text-zinc-500" : "text-zinc-200"}`}>
               {t(label)}
-              <input type="range" value={value} min={min} max={max} disabled={disabled} aria-label={t(label)}
+              <input type="range" value={value} min={min} max={max} disabled={loading || disabled} aria-label={t(label)}
                 className="h-7 w-full accent-violet-400" onChange={(e) => set(Number(e.target.value))} />
               <span className="text-right text-xs tabular-nums">{value}%</span>
             </label>
           ))}
-          <button type="button" className="text-xs text-violet-300 hover:underline"
+          <button type="button" disabled={loading} className="text-xs text-violet-300 hover:underline"
             onClick={() => { resetPosition(); setExported(false); }}>{t("reset")}</button>
         </div>
         {portrait && <label className="flex items-center gap-2 text-sm text-zinc-300">
-          <input type="checkbox" className="size-4 accent-violet-400" checked={clock} onChange={(e) => setClock(e.target.checked)} />
+          <input type="checkbox" disabled={loading} className="size-4 accent-violet-400" checked={clock} onChange={(e) => setClock(e.target.checked)} />
           {t("clock")}
         </label>}
         <div className="space-y-3">
@@ -224,6 +244,10 @@ export default function WallpaperResizer({ sources }: { sources: Source[] }) {
           <button disabled={!ready} type="button" onClick={save} className="min-h-12 w-full rounded-full bg-violet-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50">
             {busy ? t("loading") : t("save")}{valid && !busy && ` · ${width} × ${height}`}
           </button>
+          {settings && ready && (
+            <SharePage key={settings} surface="resizer" title={t("title")} label={share("settings")}
+              url={baseUrl + "?" + settings} wallpaperId={bitmap?.art} />
+          )}
           <p role="status" className="text-sm text-teal-200">{exported ? t("started") : ""}</p>
         </div>
       </div>
