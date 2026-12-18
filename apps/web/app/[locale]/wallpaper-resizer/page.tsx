@@ -36,6 +36,8 @@ export default async function ResizerPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("resizer");
   const messages = await getMessages({ locale });
+  const tShare = await getTranslations("sharing");
+  const baseUrl = absoluteLocaleUrl(locale, path);
   const tGallery = await getTranslations("footer");
   const sources = PUBLIC_WALLPAPERS.flatMap((w) =>
     w.canPubliclyDisplay && w.canOfferDownload && w.image?.startsWith("/images/")
@@ -50,10 +52,10 @@ export default async function ResizerPage({ params }: Props) {
             <h1 className="text-3xl font-semibold tracking-tight text-balance md:text-4xl">{t("title")}</h1>
             <p className="mt-3 text-sm leading-6 text-zinc-300">{t("intro")}</p>
           </div>
-          <SharePage surface="resizer" title={t("title")} url={absoluteLocaleUrl(locale, path)} />
+          <SharePage surface="resizer" title={t("title")} label={tShare("tool")} url={baseUrl} />
         </div>
-        <NextIntlClientProvider locale={locale} messages={{ resizer: messages.resizer }}>
-          <WallpaperResizer sources={sources} />
+        <NextIntlClientProvider locale={locale} messages={{ resizer: messages.resizer, sharing: messages.sharing }}>
+          <WallpaperResizer sources={sources} baseUrl={baseUrl} />
         </NextIntlClientProvider>
         <section className="mt-10 max-w-3xl space-y-3 text-sm leading-6 text-zinc-400">
           <h2 className="text-lg font-semibold text-white">{t("guideTitle")}</h2>

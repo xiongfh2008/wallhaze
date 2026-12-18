@@ -299,7 +299,7 @@
     "liveDemoTitle": "Fondos dinámicos originales",
     "liveDemoBody": "Seis fondos dinámicos originales generados por IA — mansión, sakura, neón, mecha, espacio y fantasía — cada uno un vídeo real en bucle.",
     "liveDemoBadge": "Demostración",
-    "liveDemoNote": "Foto de origen licenciada con deriva de cámara y capas de partículas/luz locales. No es IA y no se puede descargar como tu creación.",
+    "liveDemoNote": "Son vídeos de IA ya creados; no se genera nada nuevo. Usa una aplicación o función del sistema compatible. El archivo MP4 no instala el fondo automáticamente.",
     "liveDemoEmpty": "No hay demos para este dispositivo.",
     "liveDemoSelectHint": "Elige una demo para reproducirla. La reproducción no es automática para respetar los datos y la preferencia de movimiento reducido.",
     "liveDemos": {
@@ -336,7 +336,7 @@
         "alt": "Rayos de sol atravesando árboles altos y niebla"
       },
       "haunted-manor": {
-        "title": "Mansión embrujada",
+        "title": "Mansión encantada",
         "alt": "Mansión gótica a la luz de la luna con niebla azul y una ventana parpadeante"
       },
       "sakura-night-anime": {
@@ -344,11 +344,11 @@
         "alt": "Chica anime original bajo las ramas en flor mientras caen pétalos"
       },
       "seoul-neon-rain": {
-        "title": "Neón de Seúl",
+        "title": "Lluvia de neón en Seúl",
         "alt": "Callejón coreano lluvioso con reflejos azul-violeta sobre el asfalto"
       },
       "mecha-awakening": {
-        "title": "Mecha despierto",
+        "title": "Despertar mecha",
         "alt": "Mecha original con núcleo de energía pulsante y luces en ciclo"
       },
       "interstellar-frontier": {
@@ -366,9 +366,13 @@
     "liveDemoAll": "Todos los estudios",
     "reviewOnly": "Revisión de derechos en curso",
     "liveDemoAiNote": "Demos de la plataforma WallHaze — fondos dinámicos originales generados por IA, no resultados generados por usuarios · silenciosos · en bucle · gratis",
-    "liveDemoDesktopNote": "Las demos actuales son formato escritorio (16:9); se reproducen en cualquier dispositivo.",
+    "liveDemoDesktopNote": "Vídeos MP4 en bucle y sin sonido para tu escritorio. Descárgalos sin cuenta ni créditos.",
     "liveDemoCta": "Crea el tuyo en el Studio",
-    "resize": "Ajustar y previsualizar"
+    "resize": "Ajustar y previsualizar",
+    "filters": "Filtros",
+    "showResults": "Ver {count} resultados",
+    "noLiveDevice": "Aún no hay fondos animados para {device}. Todos los vídeos actuales son horizontales.",
+    "viewLandscape": "Ver los {count} vídeos horizontales"
   },
   "detail": {
     "fileFacts": "Datos del archivo",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "Descartar",
     "confirm": "Confirmar",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "fullscreen": "Vista previa a pantalla completa",
+    "exitFullscreen": "Salir de la vista previa"
   },
   "pagination": {
     "loadMore": "Cargar más",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "Fondo animado listo: puedes previsualizarlo o descargar el MP4.",
     "autoFitTitle": "Ajustado a este dispositivo",
     "demoPreviewLabel": "Demo de movimiento",
-    "demoPreviewHint": "Demo de movimiento de 5 s con foto licenciada, no un resultado de IA. Tu vídeo generado aparecerá aquí al terminar.",
+    "demoPreviewHint": "Ejemplo creado con IA. Tu vídeo aparecerá aquí cuando esté listo.",
     "demoSelect": "Elegir demo",
-    "demoNote": "Solo demo: foto CC0 con animación local, no generada por IA y no guardada como tu creación.",
+    "demoNote": "La muestra gratuita no se guarda en tus creaciones. Su tamaño y duración pueden diferir de los ajustes de salida.",
     "demoBadge": "Demo",
     "autoFitSummary": "{device} · {ratio} · {seconds} s",
     "sourceMissingSummary": "Elige una imagen para animar.",
     "sourceChosenSummary": "Imagen de origen elegida: {name}",
-    "recommendationReset": "Se restauraron los ajustes recomendados."
+    "recommendationReset": "Se restauraron los ajustes recomendados.",
+    "manualTarget": "Ajustes personalizados",
+    "targetSummary": "Salida · {device} · {ratio} · {seconds} s"
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "Compartir",
     "copied": "Enlace copiado",
-    "manual": "Copiar este enlace"
+    "manual": "Copiar este enlace",
+    "results": "Compartir resultados",
+    "tool": "Compartir herramienta",
+    "settings": "Compartir recorte"
   },
   "resizer": {
     "title": "Ajustar fondos de pantalla y previsualizar el bloqueo",

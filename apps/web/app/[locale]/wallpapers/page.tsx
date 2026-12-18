@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { PUBLIC_WALLPAPERS } from "@/lib/wallpapers";
 import CollectionLinks from "@/components/CollectionLinks";
 import Footer from "@/components/Footer";
-import SharePage from "@/components/SharePage";
 import { shareImages } from "@/lib/share-metadata";
 import Header from "@/components/Header";
 import GalleryExperience from "@/components/gallery/GalleryExperience";
@@ -86,26 +85,25 @@ export default async function WallpapersPage({
   return (
     <div className="relative flex-1 overflow-x-clip">
       <Header />
-      <main className="relative mx-auto w-full max-w-6xl px-6 pb-24 pt-24 md:pb-32 md:pt-28">
-        <div className="mb-6 max-w-5xl">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-violet-300">
+      <main className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 pb-24 pt-20 md:pb-32 md:pt-28">
+        <div className="mb-3 sm:mb-6 max-w-5xl">
+          <p className="hidden sm:block text-xs font-medium uppercase tracking-[0.25em] text-violet-300">
             {tGallery("eyebrow")}
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
+          <h1 className="sm:mt-3 text-2xl sm:text-3xl font-semibold tracking-tight md:text-5xl">
             {tGallery("title")}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">
+          <p className="mt-2 text-sm leading-snug sm:leading-relaxed text-zinc-400 md:text-base">
             {tGallery("pageSubtitle")}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-4">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 sm:mt-4">
             <Link href="/wallpaper-resizer" prefetch={false} className="text-sm text-violet-300 hover:underline">
               {tGallery("resize")}
             </Link>
             <Link href="/live-wallpapers" prefetch={false} className="text-sm text-violet-300 hover:underline">{tLive("title")}</Link>
-            <SharePage surface="gallery" title={tGallery("title")} url={absoluteLocaleUrl(locale, PATH)} />
           </div>
         </div>
-        <GalleryExperience />
+        <GalleryExperience url={absoluteLocaleUrl(locale, PATH)} />
         <div className="mt-10 border-t border-white/10 pt-8">
           <CollectionLinks />
         </div>

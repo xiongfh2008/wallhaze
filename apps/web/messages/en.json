@@ -299,7 +299,7 @@
     "liveDemoTitle": "Original live wallpapers in motion",
     "liveDemoBody": "Six original AI-generated live wallpapers — haunted manor, sakura night, neon rain, mecha, deep space and dark fantasy — each a real looping video.",
     "liveDemoBadge": "Live demo",
-    "liveDemoNote": "Licensed source photo with local camera drift and particle/light overlays. Not AI-generated, and not downloadable as your creation.",
+    "liveDemoNote": "These are existing AI-generated videos, not new generations. Use a compatible wallpaper application or operating system feature; the MP4 itself does not install a wallpaper.",
     "liveDemoEmpty": "No motion demo matches this device.",
     "liveDemoSelectHint": "Select a demo to play it. Playback starts paused to respect data and motion preferences.",
     "liveDemos": {
@@ -366,9 +366,13 @@
     "liveDemoAll": "All motion studies",
     "reviewOnly": "Rights review in progress",
     "liveDemoAiNote": "WallHaze platform demos — original AI-generated live wallpapers, not user-generated results · silent · looping · free to watch",
-    "liveDemoDesktopNote": "The current demos are desktop-format (16:9); they play on any device.",
+    "liveDemoDesktopNote": "Preview silent MP4 loops for your desktop. Download without an account or credits.",
     "liveDemoCta": "Create yours in the Studio",
-    "resize": "Resize & preview"
+    "resize": "Resize & preview",
+    "filters": "Filters",
+    "showResults": "Show {count} results",
+    "noLiveDevice": "No live wallpapers for {device} yet. All current videos are landscape.",
+    "viewLandscape": "View all {count} landscape videos"
   },
   "detail": {
     "fileFacts": "File facts",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "Dismiss",
     "confirm": "Confirm",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "fullscreen": "Full-screen preview",
+    "exitFullscreen": "Exit preview"
   },
   "pagination": {
     "loadMore": "Load more",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "Live wallpaper ready — preview it or download the MP4.",
     "autoFitTitle": "Fitted to this device",
     "demoPreviewLabel": "Motion demo",
-    "demoPreviewHint": "A licensed-photo motion demo, 5 seconds, not an AI result. Your generated video will appear here.",
+    "demoPreviewHint": "Preview of an existing AI-generated loop. Your video will appear here when ready.",
     "demoSelect": "Choose a demo",
-    "demoNote": "Demo only: a licensed CC0 photo with local animation, not AI-generated, and not saved as your creation.",
+    "demoNote": "This free sample is separate from your creations. Its size and duration may differ from your output settings.",
     "demoBadge": "Demo",
     "autoFitSummary": "{device} · {ratio} · {seconds}s",
     "sourceMissingSummary": "Choose a source image to animate.",
     "sourceChosenSummary": "Source image ready: {name}",
-    "recommendationReset": "Recommended settings restored."
+    "recommendationReset": "Recommended settings restored.",
+    "manualTarget": "Custom settings",
+    "targetSummary": "Output · {device} · {ratio} · {seconds}s"
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "Share",
     "copied": "Link copied",
-    "manual": "Copy this link"
+    "manual": "Copy this link",
+    "results": "Share results",
+    "tool": "Share tool",
+    "settings": "Share crop settings"
   },
   "resizer": {
     "title": "Free Wallpaper Resizer & Lock Screen Preview",

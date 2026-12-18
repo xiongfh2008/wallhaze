@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useHydrated } from "@/components/useHydrated";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +12,11 @@ export default function SaveGalleryWallpaper({ id, media = "image", compactLabel
   const favorites = useSyncExternalStore(subscribeFavorites,getFavoritesSnapshot,getServerFavoritesSnapshot);
   const ready = useHydrated();
   const [notice,setNotice] = useState<"added"|"removed"|"limit-reached"|"unavailable"|null>(null);
+  useEffect(() => {
+    if (!notice) return;
+    const timeout = window.setTimeout(() => setNotice(null), 3000);
+    return () => window.clearTimeout(timeout);
+  }, [notice]);
   const input = media === "video" ? liveFavoriteInput(id) : galleryFavoriteInput(id);
   if (!input) return null;
   const saved = favorites.some(item => item.key === input.key);
@@ -19,6 +24,7 @@ export default function SaveGalleryWallpaper({ id, media = "image", compactLabel
   const compact = !!compactLabel;
   if (compact && !ready) return null;
   const warning = notice === "limit-reached" || notice === "unavailable";
+  const relevant = warning || (saved ? notice === "added" : notice === "removed");
   return <div className={compact ? "absolute right-2 top-2 flex max-w-[80%] flex-col items-end gap-1" : "space-y-1"}>
     <button type="button" disabled={!ready} aria-pressed={saved} onClick={() => setNotice(toggleFavorite(input))}
       aria-label={compact ? action + " · " + compactLabel : undefined} title={compact ? action : undefined}
@@ -28,7 +34,7 @@ export default function SaveGalleryWallpaper({ id, media = "image", compactLabel
       <svg aria-hidden="true" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" className={compact ? "size-5" : "size-4"}><path d="M6 4h12v17l-6-4-6 4z"/></svg>
       {!compact && action}
     </button>
-    {notice && <p role="status" className={compact ? (warning ? "rounded-lg bg-black/90 px-3 py-2 text-xs text-white" : "sr-only") : "text-xs text-zinc-300"}>{t(notice === "limit-reached" ? "limit" : notice)}</p>}
+    {notice && relevant && <p role="status" className={compact ? (warning ? "rounded-lg bg-black/90 px-3 py-2 text-xs text-white" : "sr-only") : "text-xs text-zinc-300"}>{t(notice === "limit-reached" ? "limit" : notice)}</p>}
     {!compact && saved && <Link href="/my-creations#saved-wallpapers" prefetch={false} className="block text-xs text-violet-300 hover:underline">{t("view")}</Link>}
   </div>;
 }

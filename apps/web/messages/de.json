@@ -299,7 +299,7 @@
     "liveDemoTitle": "Originale Live-Wallpaper-Demos",
     "liveDemoBody": "Sechs originale KI-generierte Live-Wallpaper — Herrenhaus, Sakura, Neon, Mecha, Weltraum und Fantasy — jedes ein echtes Loop-Video.",
     "liveDemoBadge": "Live-Demo",
-    "liveDemoNote": "Lizenziertes Quellfoto mit lokalem Kameradrift und Partikel-/Lichteffekten. Keine KI und nicht als eigene Kreation herunterladbar.",
+    "liveDemoNote": "Diese KI-Videos wurden bereits erstellt; es wird nichts neu generiert. Nutze eine kompatible Wallpaper-App oder Systemfunktion. Die MP4-Datei richtet das Wallpaper nicht automatisch ein.",
     "liveDemoEmpty": "Keine Demo für dieses Gerät.",
     "liveDemoSelectHint": "Wähle eine Demo zum Abspielen. Die Wiedergabe startet nicht automatisch, um Datenverbrauch und die Einstellung für reduzierte Bewegung zu respektieren.",
     "liveDemos": {
@@ -336,7 +336,7 @@
         "alt": "Sonnenstrahlen durch hohe Bäume und Morgennebel"
       },
       "haunted-manor": {
-        "title": "Verfluchtes Herrenhaus",
+        "title": "Spukvilla",
         "alt": "Gothic-Herrenhaus im Mondlicht, blaues Nebeltreiben, flackerndes Fenster"
       },
       "sakura-night-anime": {
@@ -344,7 +344,7 @@
         "alt": "Original-Anime-Mädchen unter blühenden Zweigen, fallende Blüten, wehendes Haar"
       },
       "seoul-neon-rain": {
-        "title": "Neon-Regen",
+        "title": "Neonregen in Seoul",
         "alt": "Regnerische koreanische Gasse, blau-violettes Neon auf nassem Asphalt"
       },
       "mecha-awakening": {
@@ -366,9 +366,13 @@
     "liveDemoAll": "Alle Bewegungsstudien",
     "reviewOnly": "Rechteprüfung läuft",
     "liveDemoAiNote": "WallHaze-Plattformdemos — originale KI-generierte Live-Wallpaper, keine nutzergenerierten Ergebnisse · stumm · loopend · kostenlos",
-    "liveDemoDesktopNote": "Aktuelle Demos im Desktop-Format (16:9); sie laufen auf jedem Gerät.",
+    "liveDemoDesktopNote": "Lautlose MP4-Loops für deinen Desktop. Kostenloser Download ohne Konto oder Credits.",
     "liveDemoCta": "Im Studio erstellen",
-    "resize": "Größe und Vorschau"
+    "resize": "Größe und Vorschau",
+    "filters": "Filter",
+    "showResults": "{count} Ergebnisse anzeigen",
+    "noLiveDevice": "Noch keine Live-Hintergründe für {device}. Alle aktuellen Videos sind im Querformat.",
+    "viewLandscape": "Alle {count} Videos im Querformat ansehen"
   },
   "detail": {
     "fileFacts": "Dateiinformationen",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "Schließen",
     "confirm": "Bestätigen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "fullscreen": "Vollbildvorschau",
+    "exitFullscreen": "Vorschau schließen"
   },
   "pagination": {
     "loadMore": "Mehr laden",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "Live-Wallpaper fertig — jetzt ansehen oder MP4 herunterladen.",
     "autoFitTitle": "An dieses Gerät angepasst",
     "demoPreviewLabel": "Bewegungs-Demo",
-    "demoPreviewHint": "Bewegungs-Demo aus einem lizenzierten Foto, 5 Sekunden, kein KI-Ergebnis. Dein generiertes Video erscheint hier, sobald es fertig ist.",
+    "demoPreviewHint": "Beispiel eines vorhandenen KI-Videos. Dein fertiges Video erscheint hier.",
     "demoSelect": "Demo wählen",
-    "demoNote": "Nur Demo: CC0-Foto mit lokaler Animation, keine KI und nicht als eigene Kreation gespeichert.",
+    "demoNote": "Das kostenlose Beispiel wird nicht in deinen Kreationen gespeichert. Größe und Dauer können von deinen Ausgabeeinstellungen abweichen.",
     "demoBadge": "Demo",
     "autoFitSummary": "{device} · {ratio} · {seconds} s",
     "sourceMissingSummary": "Wähle ein Bild zum Animieren.",
     "sourceChosenSummary": "Gewähltes Quellbild: {name}",
-    "recommendationReset": "Empfohlene Einstellungen wiederhergestellt."
+    "recommendationReset": "Empfohlene Einstellungen wiederhergestellt.",
+    "manualTarget": "Eigene Einstellungen",
+    "targetSummary": "Ausgabe · {device} · {ratio} · {seconds} Sek."
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "Teilen",
     "copied": "Link kopiert",
-    "manual": "Diesen Link kopieren"
+    "manual": "Diesen Link kopieren",
+    "results": "Ergebnisse teilen",
+    "tool": "Tool teilen",
+    "settings": "Bildausschnitt teilen"
   },
   "resizer": {
     "title": "Hintergrundbild anpassen und Sperrbildschirm testen",

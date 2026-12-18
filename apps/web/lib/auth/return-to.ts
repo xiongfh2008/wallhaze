@@ -17,11 +17,14 @@ export function safeNextPath(
   if (raw.length > 512) return fallback;
   if (!raw.startsWith("/") || raw.startsWith("//")) return fallback;
   if (/[\u0000-\u001f\u007f]/.test(raw)) return fallback;
-  if (raw === "/login" || raw.startsWith("/login?") || raw.startsWith("/login/")) {
-    return fallback;
-  }
-  if (raw === "/signup" || raw.startsWith("/signup?")) return fallback;
+  if (raw.includes("\\") || /^\/(?:[a-z]{2}\/)?(?:login|signup)(?:[/?#]|$)/i.test(raw)) return fallback;
   return raw;
+}
+
+/** Preserve the intended destination when switching between sign-in and sign-up. */
+export function authSwitchHref(mode: "login" | "signup", next: string) {
+  const path = safeNextPath(next);
+  return "/" + mode + (path === FALLBACK ? "" : "?next=" + encodeURIComponent(path));
 }
 
 /** Builds a login URL carrying the page to return to after authentication. */

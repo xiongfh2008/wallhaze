@@ -44,10 +44,11 @@ import GenerationConfirmDialog, {
 } from "@/components/studio/GenerationConfirmDialog";
 import LiveVideoPlayer from "@/components/studio/LiveVideoPlayer";
 import { publicGalleryReference } from "@/lib/wallpapers";
-import { LIVE_DEMOS } from "@/lib/live-demos";
-import { formatAspectRatio, recommendVideoRatio } from "@/lib/media";
+import { publicLiveWallpapers } from "@/lib/public-live-wallpapers";
+import { replaceQuery } from "@/components/usePageQuery";
 import { detectDeviceProfile, readScreenInfo } from "@/lib/studio/device";
 
+const LIVE_DEMOS = publicLiveWallpapers();
 const DEVICES: readonly HistoryDevice[] = ["phone", "tablet", "desktop"];
 const DEVICE_WIDTH: Record<HistoryDevice, string> = {
   phone: "w-full max-w-[280px]",
@@ -82,7 +83,7 @@ function defaultRatioFor(
           ? "9:16"
           : "16:9"
         : DEVICE_PRESET_RATIO.phone;
-  return supported.includes(preferred) ? preferred : (supported[0] ?? "9:16");
+  return !supported.length || supported.includes(preferred) ? preferred : supported[0];
 }
 
 function readAsDataUrl(file: File): Promise<string> {
@@ -103,12 +104,12 @@ function readAsDataUrl(file: File): Promise<string> {
  * device model and async job API. Video jobs use the provider capability
  * matrix returned by the backend and never call a provider synchronously.
  */
-export default function LiveWallpaperStudio() {
+export default function LiveWallpaperStudio({ requestedDemo, active }: { requestedDemo: string | null; active: boolean }) {
   const t = useTranslations("liveStudio");
   const tGen = useTranslations("generator");
   const tDevices = useTranslations("devices");
   const tStyles = useTranslations("styleLabels");
-  const tGallery = useTranslations("gallery");
+  const tGallery = useTranslations("liveGallery");
 
   const [styleId, setStyleId] = useState<WallStyle["id"] | null>(
     STUDIO_DEFAULT_STYLE_ID
@@ -120,8 +121,6 @@ export default function LiveWallpaperStudio() {
   const [ratio, setRatio] = useState<AspectRatioId>("9:16");
   const [deviceMode, setDeviceMode] = useState<"auto" | "manual">("auto");
   const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [demoId, setDemoId] = useState(LIVE_DEMOS[0]?.id ?? "");
-  const [demoTouched, setDemoTouched] = useState(false);
   const [duration, setDuration] = useState<VideoDurationSeconds>(5);
   const [refImage, setRefImage] = useState<{
     name: string;
@@ -158,7 +157,6 @@ export default function LiveWallpaperStudio() {
   const [pendingPrice, setPendingPrice] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const publicLoad = useRef<AbortController | null>(null);
-  const publicHandoff = useRef(false);
 
   const selectedStyle = styleId ? findStyle(styleId) : undefined;
   const selectedSource = sourceCreations.find(
@@ -184,19 +182,19 @@ export default function LiveWallpaperStudio() {
   const supportedDurations = modePricing?.durations ?? [];
   const effectiveRatio = supportedRatios.includes(ratio)
     ? ratio
-    : (supportedRatios[0] ?? "9:16");
+    : defaultRatioFor(device, supportedRatios);
   const effectiveDuration = supportedDurations.includes(duration)
     ? duration
     : (supportedDurations[supportedDurations.length - 1] ?? 5);
   const supportedRatioKey = supportedRatios.join(",");
-  // Until the visitor picks a demo, follow the current device so the preview
-  // never opens on a desktop clip for a phone (or vice versa).
-  const selectedDemo =
-    (demoTouched ? LIVE_DEMOS.find((demo) => demo.id === demoId) : undefined) ??
-    LIVE_DEMOS.find((demo) => demo.devices.includes(device)) ??
-    LIVE_DEMOS[0] ??
-    null;
+  const selectedDemo = LIVE_DEMOS.find(demo => demo.id === requestedDemo)
+    ?? LIVE_DEMOS.find(demo => demo.devices.includes(device)) ?? LIVE_DEMOS[0];
+
   const price = modePricing?.creditsByDuration[effectiveDuration] ?? null;
+  const previewRoot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!active) previewRoot.current?.querySelector("video")?.pause();
+  }, [active]);
   const busy = status === "generating" || submitting;
   const hasSource = Boolean(sourceCreationId || refImage);
   const promptValid =
@@ -277,7 +275,6 @@ export default function LiveWallpaperStudio() {
     if (!art?.image) return;
     const controller = new AbortController();
     publicLoad.current = controller;
-    publicHandoff.current = true;
     setSourceMode("image");
     setStyleId(art.styleId);
     const target = art.nativeDevices[0] ?? "phone";
@@ -313,7 +310,6 @@ export default function LiveWallpaperStudio() {
       const saved = readVideoCreditsDraft(window.sessionStorage, true);
       if (!saved) return;
       publicLoad.current?.abort();
-      publicHandoff.current = true;
       setPrompt(saved.prompt);
       setMotionPrompt(saved.motionPrompt);
       setStyleId(saved.styleId ? findStyle(saved.styleId)?.id ?? null : null);
@@ -361,12 +357,8 @@ export default function LiveWallpaperStudio() {
     const info = readScreenInfo();
     const profile = info ? detectDeviceProfile(info) : null;
     if (!profile) return;
-    const recommendation = recommendVideoRatio(
-      profile,
-      supportedRatioKey.split(",") as AspectRatioId[],
-    );
-    setDevice(recommendation.device);
-    setRatio(recommendation.ratio);
+    setDevice(profile.device);
+    setRatio(defaultRatioFor(profile.device, supportedRatioKey.split(",") as AspectRatioId[]));
   }, [deviceMode, supportedRatioKey]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -406,7 +398,6 @@ export default function LiveWallpaperStudio() {
   useEffect(() => {
     const onMode = (event: Event) => {
       if ((event as CustomEvent<string>).detail !== "video") return;
-      if (publicHandoff.current) { publicHandoff.current = false; return; }
       const draft = readStudioDraft();
       if (!draft) return;
       if (draft.styleId && findStyle(draft.styleId)) {
@@ -579,10 +570,9 @@ export default function LiveWallpaperStudio() {
     setDeviceMode("auto");
     const info = readScreenInfo();
     const profile = info ? detectDeviceProfile(info) : null;
-    if (profile && supportedRatios.length > 0) {
-      const recommendation = recommendVideoRatio(profile, supportedRatios);
-      setDevice(recommendation.device);
-      setRatio(recommendation.ratio);
+    if (profile) {
+      setDevice(profile.device);
+      setRatio(defaultRatioFor(profile.device, supportedRatios));
     } else {
       setDevice("phone");
       setRatio(defaultRatioFor("phone", supportedRatios));
@@ -747,7 +737,7 @@ export default function LiveWallpaperStudio() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-zinc-100">
-                    {t("autoFitTitle")}
+                    {deviceMode === "auto" ? t("autoFitTitle") : t("manualTarget")}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                     {t("autoFitSummary", {
@@ -1159,6 +1149,7 @@ export default function LiveWallpaperStudio() {
 
           <div className="flex w-full min-w-0 flex-col items-center lg:sticky lg:top-28">
             <div
+              ref={previewRoot}
               className={`relative rounded-[1.75rem] border border-white/15 bg-black p-1.5 shadow-2xl shadow-violet-950/40 ${DEVICE_WIDTH[device]} ${
                 result ? RATIO_ASPECT[resultMeta?.ratio ?? effectiveRatio] : ""
               }`}
@@ -1188,18 +1179,14 @@ export default function LiveWallpaperStudio() {
                       src={selectedDemo.video}
                       poster={selectedDemo.poster}
                       durationSeconds={selectedDemo.durationSeconds}
-                      label={tGallery(`liveDemos.${selectedDemo.id}.alt`)}
+                      label={tGallery(selectedDemo.id)}
                       fallbackGradient={styleGradient}
                     />
                     <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-amber-300/30 bg-black/70 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide text-amber-200 backdrop-blur">
                       {t("demoBadge")}
                     </span>
                     <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/65 px-2 py-0.5 text-[10px] text-white/75 backdrop-blur">
-                      {formatAspectRatio(
-                        selectedDemo.width,
-                        selectedDemo.height,
-                      )}{" "}
-                      · {selectedDemo.durationSeconds}s
+                      {selectedDemo.width} × {selectedDemo.height}
                     </span>
                   </div>
                 ) : (
@@ -1255,7 +1242,7 @@ export default function LiveWallpaperStudio() {
                     seconds: resultMeta?.durationSeconds ?? effectiveDuration,
                     ratio: resultMeta?.ratio ?? effectiveRatio,
                   })
-                : t("autoFitSummary", {
+                : t("targetSummary", {
                     device: tDevices(device),
                     ratio: effectiveRatio,
                     seconds: effectiveDuration,
@@ -1274,14 +1261,15 @@ export default function LiveWallpaperStudio() {
                   id="live-demo-select"
                   value={selectedDemo.id}
                   onChange={(event) => {
-                    setDemoId(event.target.value);
-                    setDemoTouched(true);
+                    const params = new URLSearchParams(window.location.search);
+                    params.set("demo", event.target.value);
+                    replaceQuery(params);
                   }}
                   className="min-h-9 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-zinc-200 outline-none focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20"
                 >
                   {LIVE_DEMOS.map((demo) => (
                     <option key={demo.id} value={demo.id}>
-                      {tGallery(`liveDemos.${demo.id}.title`)}
+                      {tGallery(demo.id)}
                     </option>
                   ))}
                 </select>
@@ -1290,6 +1278,12 @@ export default function LiveWallpaperStudio() {
             {!result ? (
               <p className="mt-2 max-w-[30rem] text-center text-xs leading-relaxed text-zinc-500">
                 {t("demoNote")}
+                {selectedDemo && (
+                  <Link href={`/live-wallpapers/${selectedDemo.id}`} prefetch={false}
+                    className="mt-2 block text-sm text-violet-300 underline">
+                    {t("downloadMp4")} · {tGallery(selectedDemo.id)}
+                  </Link>
+                )}
               </p>
             ) : null}
 

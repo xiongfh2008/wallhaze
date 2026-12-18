@@ -299,7 +299,7 @@
     "liveDemoTitle": "オリジナルライブ壁紙デモ",
     "liveDemoBody": "WallHaze オリジナルの AI 生成ライブ壁紙6作品 — 洋館、桜、ネオン、メカ、宇宙、ドラゴン。すべて実際にループする動画です。",
     "liveDemoBadge": "ライブデモ",
-    "liveDemoNote": "ライセンス写真にローカルなカメラ移動と粒子／光の演出を加えたものです。AI生成ではなく、あなたの作品としてダウンロードもできません。",
+    "liveDemoNote": "既存の AI 生成動画です。新たに生成することはありません。対応する壁紙アプリや OS の機能を利用してください。MP4 だけでは壁紙に設定されません。",
     "liveDemoEmpty": "このデバイス向けのデモはありません。",
     "liveDemoSelectHint": "デモを選ぶと再生されます。通信量と動きの抑制設定に配慮し、自動再生はしません。",
     "liveDemos": {
@@ -336,7 +336,7 @@
         "alt": "高い木々と朝霧を貫く光の筋"
       },
       "haunted-manor": {
-        "title": "洋館の夜",
+        "title": "幽霊屋敷",
         "alt": "月光のゴシック洋館、青い霧が流れ、窓の灯が瞬く"
       },
       "sakura-night-anime": {
@@ -344,19 +344,19 @@
         "alt": "桜の樹の下のオリジナル少女、花びらが舞い髪が揺れる"
       },
       "seoul-neon-rain": {
-        "title": "ネオンの雨",
+        "title": "ソウルのネオン雨",
         "alt": "雨の韓国路地、藍紫ネオンが濡れた路面に揺れる"
       },
       "mecha-awakening": {
-        "title": "メカ覚醒",
+        "title": "メカの覚醒",
         "alt": "オリジナルメカ、エネルギーコアが脈動し光が循環"
       },
       "interstellar-frontier": {
-        "title": "星の果て",
+        "title": "星間のフロンティア",
         "alt": "環状惑星と宇宙ステーション、瞬く星と漂う粒子"
       },
       "dragon-realm": {
-        "title": "魔竜の境",
+        "title": "ドラゴンの領域",
         "alt": "古代城塞に舞うドラゴン、紫の魔法空と遠雷"
       }
     },
@@ -366,9 +366,13 @@
     "liveDemoAll": "すべてのモーション",
     "reviewOnly": "権利確認中",
     "liveDemoAiNote": "WallHaze プラットフォームデモ — オリジナルのAI生成ライブ壁紙（利用者のリアルタイム生成結果ではありません）· 無音 · ループ · 視聴無料",
-    "liveDemoDesktopNote": "現在のデモはデスクトップ比率（16:9）。どの端末でも再生できます。",
+    "liveDemoDesktopNote": "パソコン用の無音ループ動画をプレビュー。登録不要、クレジットなしで MP4 をダウンロードできます。",
     "liveDemoCta": "Studio でつくる",
-    "resize": "サイズ調整とプレビュー"
+    "resize": "サイズ調整とプレビュー",
+    "filters": "絞り込み",
+    "showResults": "{count} 件を表示",
+    "noLiveDevice": "{device}向けの動画壁紙はまだありません。現在の動画はすべて横向きです。",
+    "viewLandscape": "横向きの動画全 {count} 件を表示"
   },
   "detail": {
     "fileFacts": "画像情報",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "閉じる",
     "confirm": "確認",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "fullscreen": "全画面プレビュー",
+    "exitFullscreen": "プレビューを閉じる"
   },
   "pagination": {
     "loadMore": "もっと見る",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "ライブ壁紙ができました。プレビューまたはMP4のダウンロードができます。",
     "autoFitTitle": "このデバイスに自動調整",
     "demoPreviewLabel": "モーションデモ",
-    "demoPreviewHint": "ライセンス写真の5秒モーションデモで、AI生成結果ではありません。生成後、ここにあなたの動画が表示されます。",
+    "demoPreviewHint": "既存の AI 生成動画のプレビューです。完成した動画はここに表示されます。",
     "demoSelect": "デモを選択",
-    "demoNote": "デモのみ：CC0写真にローカルアニメーションを加えたもので、AI生成ではなく、作品として保存されません。",
+    "demoNote": "無料サンプルはあなたの作品には保存されません。サイズや長さが出力設定と異なる場合があります。",
     "demoBadge": "デモ",
     "autoFitSummary": "{device} · {ratio} · {seconds} 秒",
     "sourceMissingSummary": "動かす画像を選択してください。",
     "sourceChosenSummary": "選択中の元画像：{name}",
-    "recommendationReset": "推奨設定に戻しました。"
+    "recommendationReset": "推奨設定に戻しました。",
+    "manualTarget": "カスタム設定",
+    "targetSummary": "出力 · {device} · {ratio} · {seconds} 秒"
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "共有",
     "copied": "リンクをコピーしました",
-    "manual": "リンクをコピー"
+    "manual": "リンクをコピー",
+    "results": "結果を共有",
+    "tool": "ツールを共有",
+    "settings": "切り抜き設定を共有"
   },
   "resizer": {
     "title": "無料の壁紙サイズ調整とロック画面プレビュー",

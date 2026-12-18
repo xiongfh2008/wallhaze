@@ -52,3 +52,33 @@ export const GRADIENT_PALETTES = [
   { id: "dark", first: "#000000", second: "#29223D", angle: 135 },
 ] as const;
 export const SOLID_PALETTE = ["#000000", "#FFFFFF", "#181818", "#283A60", "#A989C5", "#E8BCCD", "#B8D5C1", "#E8D5A9"] as const;
+
+type CropSettings = Size & { x: number; y: number; zoom: number; clock: boolean };
+
+export function readCropSettings(params: URLSearchParams): CropSettings | null {
+  const target = resizeTarget(params);
+  if (!target) return null;
+  function bounded(key: string, min: number, max: number, fallback: number) {
+    const raw = params.get(key);
+    const n = Number(raw);
+    return raw && /^\d{1,3}$/.test(raw) && n >= min && n <= max ? n : fallback;
+  }
+  return {
+    ...target,
+    x: bounded("x", 0, 100, 50), y: bounded("y", 0, 100, 50),
+    zoom: bounded("zoom", 100, 300, 100),
+    clock: target.height > target.width && params.get("clock") !== "0",
+  };
+}
+
+// art comes exclusively from the public registry. A local file has no id.
+export function cropQuery(art: string | undefined, settings: CropSettings) {
+  if (!art || !/^[a-z0-9-]+$/.test(art) || !validOutput(settings)) return "";
+  const { width, height, x, y, zoom, clock } = settings;
+  const params = new URLSearchParams({ art, w: String(width), h: String(height) });
+  if (zoom !== 100) params.set("zoom", String(zoom));
+  if (x !== 50) params.set("x", String(x));
+  if (y !== 50) params.set("y", String(y));
+  if (height > width && !clock) params.set("clock", "0");
+  return params.toString();
+}

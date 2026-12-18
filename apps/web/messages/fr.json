@@ -299,7 +299,7 @@
     "liveDemoTitle": "Fonds animés originaux",
     "liveDemoBody": "Six fonds animés originaux générés par IA — manoir, sakura, néon, mecha, espace et fantasy — chacun une vraie vidéo en boucle.",
     "liveDemoBadge": "Démo animée",
-    "liveDemoNote": "Photo source sous licence avec dérive de caméra et effets de particules/lumière locaux. Pas d’IA, et non téléchargeable comme ta création.",
+    "liveDemoNote": "Ces vidéos IA existent déjà : aucune nouvelle génération. Utilisez une application ou fonction système compatible. Le fichier MP4 n’installe pas le fond automatiquement.",
     "liveDemoEmpty": "Aucune démo pour cet appareil.",
     "liveDemoSelectHint": "Choisis une démo pour la lire. La lecture ne démarre pas automatiquement, pour respecter les données et la préférence de mouvement réduit.",
     "liveDemos": {
@@ -344,11 +344,11 @@
         "alt": "Fille anime originale sous les branches fleuries, pétales et cheveux au vent"
       },
       "seoul-neon-rain": {
-        "title": "Pluie sur Séoul",
+        "title": "Pluie néon à Séoul",
         "alt": "Ruelle coréenne sous la pluie, néons bleu-violet miroitant sur l'asphalte"
       },
       "mecha-awakening": {
-        "title": "Éveil du mecha",
+        "title": "Réveil du mecha",
         "alt": "Mecha original avec noyau d'énergie pulsant et lumières cyclées"
       },
       "interstellar-frontier": {
@@ -366,9 +366,13 @@
     "liveDemoAll": "Toutes les études",
     "reviewOnly": "Examen des droits en cours",
     "liveDemoAiNote": "Démos de la plateforme WallHaze — fonds animés originaux générés par IA, pas des résultats générés par les utilisateurs · silencieux · en boucle · gratuits",
-    "liveDemoDesktopNote": "Les démos actuelles sont au format bureau (16:9) ; elles se lisent sur tout appareil.",
+    "liveDemoDesktopNote": "Boucles MP4 sans son pour ordinateur. Téléchargement sans compte ni crédits.",
     "liveDemoCta": "Créez le vôtre dans le Studio",
-    "resize": "Recadrer et prévisualiser"
+    "resize": "Recadrer et prévisualiser",
+    "filters": "Filtres",
+    "showResults": "Afficher les {count} résultats",
+    "noLiveDevice": "Aucun fond animé pour {device} pour le moment. Toutes les vidéos disponibles sont au format paysage.",
+    "viewLandscape": "Voir les {count} vidéos au format paysage"
   },
   "detail": {
     "fileFacts": "Informations du fichier",
@@ -720,7 +724,9 @@
   "ui": {
     "dismiss": "Fermer",
     "confirm": "Confirmer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "fullscreen": "Aperçu en plein écran",
+    "exitFullscreen": "Fermer l’aperçu"
   },
   "pagination": {
     "loadMore": "Charger plus",
@@ -2340,14 +2346,16 @@
     "statusSuccess": "Fond animé prêt — prévisualisez-le ou téléchargez le MP4.",
     "autoFitTitle": "Adapté à cet appareil",
     "demoPreviewLabel": "Démo animée",
-    "demoPreviewHint": "Démo animée de 5 s à partir d’une photo sous licence, pas un résultat d’IA. Ta vidéo générée apparaîtra ici une fois terminée.",
+    "demoPreviewHint": "Exemple de vidéo générée par IA. Votre vidéo apparaîtra ici une fois prête.",
     "demoSelect": "Choisir une démo",
-    "demoNote": "Démo uniquement : photo CC0 avec animation locale, pas d’IA et non enregistrée comme ta création.",
+    "demoNote": "Cet exemple gratuit ne figure pas dans vos créations. Sa taille et sa durée peuvent différer des réglages de sortie.",
     "demoBadge": "Démo",
     "autoFitSummary": "{device} · {ratio} · {seconds} s",
     "sourceMissingSummary": "Choisis une image à animer.",
     "sourceChosenSummary": "Image source choisie : {name}",
-    "recommendationReset": "Réglages recommandés restaurés."
+    "recommendationReset": "Réglages recommandés restaurés.",
+    "manualTarget": "Réglages personnalisés",
+    "targetSummary": "Sortie · {device} · {ratio} · {seconds} s"
   },
   "collections": {
     "space": {
@@ -2446,7 +2454,10 @@
   "sharing": {
     "share": "Partager",
     "copied": "Lien copié",
-    "manual": "Copier ce lien"
+    "manual": "Copier ce lien",
+    "results": "Partager les résultats",
+    "tool": "Partager l’outil",
+    "settings": "Partager le cadrage"
   },
   "resizer": {
     "title": "Redimensionner un fond d’écran gratuitement",

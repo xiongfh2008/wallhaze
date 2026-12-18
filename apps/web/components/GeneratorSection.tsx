@@ -713,6 +713,17 @@ export default function GeneratorSection({
     const onRestore = (event: Event) => {
       const request = (event as CustomEvent<StudioRestoreRequest>).detail;
       if (!request) return;
+      if (request.device || request.ratio || request.presetId) {
+        // A restore is scoped to this visit. Never let a prior custom width
+        // silently override the explicit reference, or erase saved preferences.
+        setCustomSize(null);
+        setCustomWidth("");
+        setCustomHeight("");
+        setCustomError(null);
+        setCustomOpen(false);
+        setAutoSelection(null);
+        setSizeMode("manual");
+      }
       if (request.resumeCredits || request.resumeCreation) {
         setPrompt(request.prompt ?? "");
         setStyleId(request.styleId);
@@ -764,9 +775,11 @@ export default function GeneratorSection({
         setStyleId(request.styleId);
       }
       if (request.device) setDevice(request.device);
-      if (request.ratio) {
-        setRatio(request.ratio);
-        setPresetId(null);
+      const targetRatio = request.ratio ?? (request.device ? DEVICE_PRESET_RATIO[request.device] : null);
+      if (targetRatio) {
+        setRatio(targetRatio);
+        setPresetId(request.createSimilar && request.device
+          ? getDefaultSizePresetForRatio(request.device, targetRatio)?.id ?? null : null);
       }
       if (request.presetId) {
         const preset = findSizePreset(request.presetId);

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
 import { useTranslations } from "next-intl";
 import GeneratorSection from "@/components/GeneratorSection";
 import LiveWallpaperStudio from "@/components/studio/LiveWallpaperStudio";
+import { QueryObserver, replaceQuery, usePageQuery } from "@/components/usePageQuery";
 import { STUDIO_MODE_EVENT } from "@/lib/studio/draft";
 import { STUDIO_RESTORE_EVENT } from "@/lib/studio/restore";
 import { takeCreationTicket, resolveCreationRestore, VIDEO_CREATION_RESTORE_EVENT } from "@/lib/studio/creation-restore";
@@ -18,21 +19,36 @@ type StudioMode = "image" | "video";
  */
 export default function StudioExperience() {
   const t = useTranslations("liveStudio");
-  const [mode, setMode] = useState<StudioMode>("image");
+  const query = usePageQuery();
+  const params = new URLSearchParams(query ?? "");
+  const mode: StudioMode = params.get("media") === "video" ? "video" : "image";
+  const videoOpened = useRef(mode === "video");
+  useEffect(() => {
+    if (mode === "video") videoOpened.current = true;
+  }, [mode]);
+  const lastDemo = useRef<string | null>(null);
   const tc = useTranslations("creations");
   const [restoreState, setRestoreState] = useState<"idle" | "loading" | "ready" | "failed">("idle");
 
-  // My Creations' "create again" links open the live mode with a hint; the
-  // form itself is still the single source of truth for editable values.
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("media");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- URL is external navigation state
-    if (requested === "video") setMode("video");
-  }, []);
-
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent(STUDIO_MODE_EVENT, { detail: mode }));
-  }, [mode]);
+  function changeMode(next: StudioMode) {
+    if (next === mode) return;
+    const target = new URLSearchParams(window.location.search);
+    target.delete("resume");
+    if (next === "image") {
+      lastDemo.current = target.get("demo");
+      for (const key of ["media", "demo", "art"]) target.delete(key);
+    } else {
+      target.set("media", "video");
+      if (lastDemo.current) target.set("demo", lastDemo.current);
+      // Seed the first explicit switch only. A video deep link and a video
+      // already being edited must not inherit the hidden image form's draft.
+      if (!videoOpened.current) {
+        window.dispatchEvent(new CustomEvent(STUDIO_MODE_EVENT, { detail: next }));
+        videoOpened.current = true;
+      }
+    }
+    replaceQuery(target);
+  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -63,6 +79,7 @@ export default function StudioExperience() {
 
   return (
     <>
+      <Suspense fallback={null}><QueryObserver /></Suspense>
       <div className="mx-auto mb-6 w-full max-w-[1320px] px-6">
         <div
           role="group"
@@ -77,7 +94,7 @@ export default function StudioExperience() {
                 type="button"
                 aria-pressed={active}
                 disabled={restoreState === "loading"}
-                onClick={() => setMode(id)}
+                onClick={() => changeMode(id)}
                 className={`min-h-11 rounded-xl px-4 py-2 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
                   active
                     ? "bg-gradient-to-r from-violet-600/80 to-fuchsia-600/70 text-white shadow-lg shadow-violet-950/30"
@@ -108,7 +125,7 @@ export default function StudioExperience() {
         <GeneratorSection variant="studio" />
       </div>
       <div hidden={mode !== "video" || restoreState === "loading"}>
-        <LiveWallpaperStudio />
+        <LiveWallpaperStudio requestedDemo={params.get("demo")} active={mode === "video"} />
       </div>
     </>
   );

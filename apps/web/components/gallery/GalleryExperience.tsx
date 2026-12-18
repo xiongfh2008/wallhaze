@@ -1,8 +1,10 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { galleryFilters } from "@/lib/gallery-filters";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { galleryParams, PAGE_SIZE, readGalleryView, withGalleryQuery, type GalleryView } from "@/lib/gallery-view";
+import { QueryObserver, replaceQuery, usePageQuery } from "@/components/usePageQuery";
+import { rememberGalleryCard, useGalleryPosition } from "./GalleryReturn";
+import SharePage from "@/components/SharePage";
 import { useTranslations } from "next-intl";
 import WallpaperBrowser from "@/components/WallpaperBrowser";
 import LiveDemoGallery from "@/components/gallery/LiveDemoGallery";
@@ -12,43 +14,18 @@ import {
 } from "@/lib/media";
 import { detectDeviceProfile, readScreenInfo } from "@/lib/studio/device";
 
-type GalleryMode = "all" | "static" | "live";
-
-/**
- * Gallery shell. Media type and device are one compact top toolbar shared by
- * the motion-demo section and the static grid — no duplicated device controls
- * inside each section. User-generated videos are never published here.
- */
-function GalleryEntry({ onChange }: { onChange: (value: string) => void }) {
-  const params = useSearchParams();
-  const filters = new URLSearchParams();
-  for (const name of ["device", "style", "q"]) {
-    const value = params.get(name)?.slice(0, 80);
-    if (value) filters.set(name, value);
-  }
-  const search = filters.toString();
-  useEffect(() => onChange(search), [onChange, search]);
-  return null;
-}
-
-// Only the URL reader needs a Suspense boundary. Keep the gallery in server HTML.
-export default function GalleryExperience() {
-  const [search, setSearch] = useState("");
-  return (
-    <>
-      <Suspense fallback={null}>
-        <GalleryEntry onChange={setSearch} />
-      </Suspense>
-      <GalleryContent key={search} initial={galleryFilters(new URLSearchParams(search))} />
-    </>
-  );
-}
-
-function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters> }) {
+export default function GalleryExperience({ url }: { url: string }) {
   const t = useTranslations("gallery");
+  const share = useTranslations("sharing");
   const tDevices = useTranslations("devices");
-  const [mode, setMode] = useState<GalleryMode>(initial.style || initial.query ? "static" : "all");
-  const [deviceFilter, setDeviceFilter] = useState<"all" | DeviceCategory>(initial.device);
+  const search = usePageQuery();
+  const view = useMemo(() => readGalleryView(search ?? ""), [search]);
+  const { mode, device: deviceFilter } = view;
+  useGalleryPosition(search);
+  function change(patch: Partial<GalleryView>) {
+    const next = { ...view, visibleCount: PAGE_SIZE, ...patch };
+    replaceQuery(galleryParams(next, window.location.search));
+  }
   const [preferredDevice, setPreferredDevice] = useState<DeviceCategory | null>(null);
 
   useEffect(() => {
@@ -58,16 +35,18 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
     setPreferredDevice(profile?.device ?? null);
   }, []);
 
+  const shareUrl = withGalleryQuery(url, view);
   const showLive = mode === "all" || mode === "live";
   const showStatic = mode === "all" || mode === "static";
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/25 p-3">
+    <div data-gallery onClickCapture={rememberGalleryCard}>
+      <Suspense fallback={null}><QueryObserver /></Suspense>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/25 p-2 sm:p-3">
         <div
           role="group"
           aria-label={t("mediaTabsAria")}
-          className="inline-flex max-w-full flex-nowrap items-center gap-1"
+          className="inline-flex max-w-full flex-wrap items-center gap-1"
         >
           {(["all", "static", "live"] as const).map((id) => {
             const active = mode === id;
@@ -82,7 +61,7 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
                 key={id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setMode(id)}
+                onClick={() => change({ mode: id })}
                 className={`min-h-10 rounded-xl px-2.5 py-1.5 text-xs sm:px-3.5 sm:text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
                   active
                     ? "bg-gradient-to-r from-violet-600/80 to-fuchsia-600/70 text-white shadow-lg shadow-violet-950/30"
@@ -96,7 +75,7 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
         </div>
 
         <div className="flex flex-wrap items-center gap-2 md:justify-end">
-          <span className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+          <span className="hidden sm:inline text-[11px] font-medium uppercase tracking-wide text-zinc-500">
             {t("deviceFilterLabel")}
           </span>
           <div
@@ -107,8 +86,8 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
             <button
               type="button"
               aria-pressed={deviceFilter === "all"}
-              onClick={() => setDeviceFilter("all")}
-              className={`min-h-9 rounded-full border px-3 py-1.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
+              onClick={() => change({ device: "all" })}
+              className={`min-h-10 rounded-full border px-2 sm:px-3 py-1.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
                 deviceFilter === "all"
                   ? "border-violet-400/70 bg-violet-500/20 text-white"
                   : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/25 hover:text-zinc-100"
@@ -121,8 +100,8 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
                 key={id}
                 type="button"
                 aria-pressed={deviceFilter === id}
-                onClick={() => setDeviceFilter(id)}
-                className={`min-h-9 rounded-full border px-3 py-1.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
+                onClick={() => change({ device: id })}
+                className={`min-h-10 rounded-full border px-2 sm:px-3 py-1.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ${
                   deviceFilter === id
                     ? "border-violet-400/70 bg-violet-500/20 text-white"
                     : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/25 hover:text-zinc-100"
@@ -133,23 +112,20 @@ function GalleryContent({ initial }: { initial: ReturnType<typeof galleryFilters
             ))}
           </div>
           {preferredDevice ? (
-            <span className="hidden text-[11px] text-zinc-500 xl:inline">
+            <span className="hidden text-[11px] text-zinc-500 2xl:inline">
               {t("deviceAutoHint", { device: tDevices(preferredDevice) })}
             </span>
           ) : null}
         </div>
+        <SharePage key={search} surface="gallery" title={t("title")}
+          label={shareUrl !== url ? share("results") : undefined}
+          url={shareUrl} />
       </div>
-
       <div hidden={!showStatic}>
-        <WallpaperBrowser
-          deviceFilter={deviceFilter}
-          initialStyle={initial.style}
-          initialQuery={initial.query}
-          onDeviceReset={() => setDeviceFilter("all")}
-        />
+        <WallpaperBrowser view={view} change={change} />
       </div>
       {showLive ? (
-        <LiveDemoGallery key={deviceFilter} deviceFilter={deviceFilter} />
+        <LiveDemoGallery deviceFilter={deviceFilter} onShowAll={() => change({ device: "all" })} />
       ) : null}
     </div>
   );
