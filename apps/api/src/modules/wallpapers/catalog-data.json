@@ -1,0 +1,2526 @@
+{
+  "version": "f225b5ff448ae32a",
+  "updatedAt": "2026-12-15T14:25:05.432Z",
+  "wallpapers": [
+    {
+      "id": "sakura-nights",
+      "title": "Sakura Nights",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sakura-nights.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sakura-nights-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 281112,
+      "sha256": "7511a92478da8c4979d8b5449b3c084d738bd0d69a6eee941258809f874e45fb",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.716Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 0
+    },
+    {
+      "id": "neon-rain",
+      "title": "Neon Rain",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/neon-rain.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/neon-rain-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 274527,
+      "sha256": "1a6cf09dd9622dcc6b2bde8cf6f0ca275e40452b60b0c273ae4ff36519b3e0d2",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.418Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "phone"
+      ],
+      "popularity": 1
+    },
+    {
+      "id": "floating-isles",
+      "title": "Floating Isles",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/floating-isles.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/floating-isles-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 179049,
+      "sha256": "0d4200720e928dceb7933f851ae7d7dca1c5b7f2d59d0d2381e75d49a14f8861",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.761Z",
+      "category": "fantasy",
+      "tags": [
+        "fantasy",
+        "phone"
+      ],
+      "popularity": 2
+    },
+    {
+      "id": "twilight-peaks",
+      "title": "Twilight Peaks",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/twilight-peaks.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/twilight-peaks-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 69422,
+      "sha256": "b268aad0b951219f44566e26bf4b0ab560e0b4f5a0fac9431d2dc9f1604f7701",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.839Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "phone"
+      ],
+      "popularity": 3
+    },
+    {
+      "id": "violet-orb",
+      "title": "Violet Orb",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/violet-orb.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/violet-orb-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 23289,
+      "sha256": "5cf3e124dbe3eadc3c5c81ed075cdef6334fa2be836f6b34c1209ed7aacc9474",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.892Z",
+      "category": "minimalist",
+      "tags": [
+        "minimalist",
+        "phone"
+      ],
+      "popularity": 4
+    },
+    {
+      "id": "mirror-desert",
+      "title": "Mirror Desert",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/mirror-desert.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/mirror-desert-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 99806,
+      "sha256": "701b378941dc96e424676c9e0d4ec21a165c6263b37050c78c71d5697f0e22a1",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.183Z",
+      "category": "surreal",
+      "tags": [
+        "surreal",
+        "phone"
+      ],
+      "popularity": 5
+    },
+    {
+      "id": "nebula-city",
+      "title": "Nebula City",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/nebula-city.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/nebula-city-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/nebula-city-1280.webp",
+      "width": 1376,
+      "height": 768,
+      "sizeBytes": 196272,
+      "sha256": "952548df5dd81eda013a63bfe734af4ff1da9ff700d3745b21f21fbd9c268372",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.290Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 6
+    },
+    {
+      "id": "astral-drift",
+      "title": "Astral Drift",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/astral-drift.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/astral-drift-640.webp",
+      "width": 768,
+      "height": 1376,
+      "sizeBytes": 275263,
+      "sha256": "0daba209f72af672e4f89eb937571dbac335445aaf71b9e34fb2be3cf472ab3a",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.315Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "phone"
+      ],
+      "popularity": 7
+    },
+    {
+      "id": "liquid-ribbons",
+      "title": "Liquid Ribbons",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/liquid-ribbons.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/liquid-ribbons.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 43066,
+      "sha256": "c0cec4fef72d42262fc0678af64af25efe245848d99dfbd4f7b5162bbf44fed4",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.104Z",
+      "category": "abstract",
+      "tags": [
+        "abstract",
+        "phone"
+      ],
+      "popularity": 8
+    },
+    {
+      "id": "storm-ridge",
+      "title": "Storm Ridge",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/storm-ridge.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/storm-ridge.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 39720,
+      "sha256": "36597773726efae1eac89d20e677ebcdf6a2902a9294e9be6a900043bdea1918",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.767Z",
+      "category": "dark",
+      "tags": [
+        "dark",
+        "phone"
+      ],
+      "popularity": 9
+    },
+    {
+      "id": "chrome-orbit",
+      "title": "Chrome Orbit",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/chrome-orbit.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/chrome-orbit.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 45508,
+      "sha256": "7a6b24535200d60c175629ea503b54691cd0ad846c514383b737ecc8e9d4b0ff",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.522Z",
+      "category": "3d-art",
+      "tags": [
+        "3d-art",
+        "phone"
+      ],
+      "popularity": 10
+    },
+    {
+      "id": "haze-room",
+      "title": "Haze Room",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/haze-room.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/haze-room.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 51989,
+      "sha256": "ca4bb7956c4554181de2ab2ec1c85f298c61466f1aee3bddcff7d1d44bbcc171",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.928Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 11
+    },
+    {
+      "id": "ring-station",
+      "title": "Ring Station",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/ring-station.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/ring-station.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 108320,
+      "sha256": "2bcfc23f11cfeb3b74f058804e094df2a8a3a9022cb9090f27411caf382c7bb3",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.570Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "phone"
+      ],
+      "popularity": 12
+    },
+    {
+      "id": "dawn-lake",
+      "title": "Dawn Lake",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/dawn-lake.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/dawn-lake.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 66043,
+      "sha256": "dd3f73325c6fc38afad1db218fe77cd7a40536c548b81ab6a71f09ce5a00d6fe",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.651Z",
+      "category": "photography",
+      "tags": [
+        "photography",
+        "phone"
+      ],
+      "popularity": 13
+    },
+    {
+      "id": "graphite-valley",
+      "title": "Graphite Valley",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/graphite-valley.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/graphite-valley.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 195765,
+      "sha256": "cccbeca2dfa81f414edccd68301849d86122aff8f06857d26c27b84e39102523",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.874Z",
+      "category": "pencil-sketch",
+      "tags": [
+        "pencil-sketch",
+        "phone"
+      ],
+      "popularity": 14
+    },
+    {
+      "id": "charcoal-sea",
+      "title": "Charcoal Sea",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/charcoal-sea.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/charcoal-sea.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 162857,
+      "sha256": "206a4a54d09ac98fc23d63dc148edf5105dc9cbc5136e34e44970f788650f958",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.479Z",
+      "category": "charcoal-drawing",
+      "tags": [
+        "charcoal-drawing",
+        "phone"
+      ],
+      "popularity": 15
+    },
+    {
+      "id": "crane-pine",
+      "title": "Crane & Pine",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/crane-pine.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/crane-pine.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 100311,
+      "sha256": "e674e9437145c93b24c33a234aff58119bbd84e9fe68bd2f08d5d1b49e3ace0d",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.598Z",
+      "category": "ink-drawing",
+      "tags": [
+        "ink-drawing",
+        "phone"
+      ],
+      "popularity": 16
+    },
+    {
+      "id": "bloom-wash",
+      "title": "Bloom Wash",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/bloom-wash.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/bloom-wash.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 116779,
+      "sha256": "d0a43435491276aa5518f5d95d1353646ed9aece3d03b1eed2937b2d1ff6128c",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:18.387Z",
+      "category": "watercolor",
+      "tags": [
+        "watercolor",
+        "phone"
+      ],
+      "popularity": 17
+    },
+    {
+      "id": "impasto-night",
+      "title": "Impasto Night",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/impasto-night.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/impasto-night.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 238611,
+      "sha256": "6a1f59edacb3cda7df04d0d661fa455365a6828371face43524a5765eb8ea0f9",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.053Z",
+      "category": "oil-painting",
+      "tags": [
+        "oil-painting",
+        "phone"
+      ],
+      "popularity": 18
+    },
+    {
+      "id": "pixel-skyline",
+      "title": "Pixel Skyline",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/pixel-skyline.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/pixel-skyline.jpg",
+      "width": 576,
+      "height": 1024,
+      "sizeBytes": 124442,
+      "sha256": "ddbcc69d74996a0827af5a29f542069e850ccc31e2c60f06247bdbe9e4e116d6",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-14T01:47:19.495Z",
+      "category": "pixel-art",
+      "tags": [
+        "pixel-art",
+        "phone"
+      ],
+      "popularity": 19
+    },
+    {
+      "id": "sakura-dream",
+      "title": "Sakura Dream",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sakura-dream.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sakura-dream-640.webp",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 752141,
+      "sha256": "0a4f188192e3a2c5c124e8a4618f67ddec98b95b13c63c02116e899fbf90d451",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:14.921Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "tablet"
+      ],
+      "popularity": 20
+    },
+    {
+      "id": "galaxy-tide",
+      "title": "Galaxy Tide",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/starry-galaxy.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/starry-galaxy.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 585126,
+      "sha256": "80c3566e2e53946e6a19799fe01f7e94c962ff0a5ef524dab076f760a3c1bc86",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:16.070Z",
+      "category": "starry-galaxy",
+      "tags": [
+        "starry-galaxy",
+        "tablet"
+      ],
+      "popularity": 21
+    },
+    {
+      "id": "stillwater-dawn",
+      "title": "Stillwater Dawn",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/mountain-lake.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/mountain-lake.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 212107,
+      "sha256": "c1f38e6c734e2268d729011023404be9dcea145041a7fe8554cb0eec6231bfa5",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:17.259Z",
+      "category": "mountain-lake",
+      "tags": [
+        "mountain-lake",
+        "tablet"
+      ],
+      "popularity": 22
+    },
+    {
+      "id": "abyssal-bloom",
+      "title": "Abyssal Bloom",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/deep-ocean.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/deep-ocean.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 265019,
+      "sha256": "3cd73e6c37f82e045ff588f003252e4436e9c77233cb15ea994e30abd0e872a3",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:19.409Z",
+      "category": "deep-ocean",
+      "tags": [
+        "deep-ocean",
+        "tablet"
+      ],
+      "popularity": 23
+    },
+    {
+      "id": "aurora-veil",
+      "title": "Aurora Veil",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/aurora-nights.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/aurora-nights.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 326741,
+      "sha256": "8c90eea6208daaf139083fb64a0c784500aa3381dc662a098e904a6031727759",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:21.594Z",
+      "category": "aurora-nights",
+      "tags": [
+        "aurora-nights",
+        "tablet"
+      ],
+      "popularity": 24
+    },
+    {
+      "id": "quiet-geometry",
+      "title": "Quiet Geometry",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/architecture-minimal.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/architecture-minimal.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 206955,
+      "sha256": "7b6fe76e33b05a7847878ec391730947f3c33626164ae64956bb7860655b71cb",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:23.791Z",
+      "category": "architecture-minimal",
+      "tags": [
+        "architecture-minimal",
+        "tablet"
+      ],
+      "popularity": 25
+    },
+    {
+      "id": "dewline",
+      "title": "Dewline",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/macro-nature.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/macro-nature.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 337944,
+      "sha256": "796d65689916df7ee35727c087ecd95ce4dc6d1c8410fad0a0563f307e168c36",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:25.978Z",
+      "category": "macro-nature",
+      "tags": [
+        "macro-nature",
+        "tablet"
+      ],
+      "popularity": 26
+    },
+    {
+      "id": "poppy-field",
+      "title": "Poppy Field",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/poppy-field.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/poppy-field-640.webp",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 699932,
+      "sha256": "f1a7f404e4361df3b3b88dafe5e61e2280c57a071b100e984a0d584ebac24dad",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:29.254Z",
+      "category": "photography",
+      "tags": [
+        "photography",
+        "tablet"
+      ],
+      "popularity": 27
+    },
+    {
+      "id": "soft-horizon",
+      "title": "Soft Horizon",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/styles/soft-gradient.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/styles/soft-gradient.jpg",
+      "width": 1080,
+      "height": 1440,
+      "sizeBytes": 47410,
+      "sha256": "8b23c2efb6c7460a601ccc4ddb58dfd0595f33729b9219463956f320a691eeb0",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:08:40.607Z",
+      "category": "soft-gradient",
+      "tags": [
+        "soft-gradient",
+        "tablet"
+      ],
+      "popularity": 28
+    },
+    {
+      "id": "nebula-drift",
+      "title": "Nebula Drift",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/nebula-drift.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/nebula-drift-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/nebula-drift-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 786209,
+      "sha256": "722a7b62bf25fcb3fde36e722ffd75a25bdaedf33143f51b39c2b9b72e42701c",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:16.133Z",
+      "category": "starry-galaxy",
+      "tags": [
+        "starry-galaxy",
+        "desktop"
+      ],
+      "popularity": 29
+    },
+    {
+      "id": "stillwater-night",
+      "title": "Stillwater Night",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/stillwater-night.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/stillwater-night-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/stillwater-night-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 166272,
+      "sha256": "f8560978ffbc2222ec3b6f9a5dbb5cbd6ddd12a6e9c93af9dbbf502c34826cab",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:18.341Z",
+      "category": "mountain-lake",
+      "tags": [
+        "mountain-lake",
+        "desktop"
+      ],
+      "popularity": 30
+    },
+    {
+      "id": "hong-kong-rain",
+      "title": "Neon District",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/hong-kong-rain.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/hong-kong-rain-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/hong-kong-rain-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 579739,
+      "sha256": "2cf79a85c6f68b33ebacd0c7af6e48fecbdf97d6d357302866c8c2f4bce0f135",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:30.394Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "desktop"
+      ],
+      "popularity": 31
+    },
+    {
+      "id": "forest-rays",
+      "title": "Forest Cathedral",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/forest-rays.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/forest-rays-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/forest-rays-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 407747,
+      "sha256": "8590f35bdc07051e46527946e780d1fc144c18be71bd35213efab15dcdb6d383",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:27.045Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "desktop"
+      ],
+      "popularity": 32
+    },
+    {
+      "id": "quiet-bridge",
+      "title": "Quiet Bridge",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/quiet-bridge.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/quiet-bridge-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/quiet-bridge-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 941927,
+      "sha256": "fc73295fc41e8a901fb42340d93bf693ec7f0019a20deca62c2cd13e289b0371",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:24.903Z",
+      "category": "architecture-minimal",
+      "tags": [
+        "architecture-minimal",
+        "desktop"
+      ],
+      "popularity": 33
+    },
+    {
+      "id": "jellyfish-deep",
+      "title": "Jellyfish Deep",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/jellyfish-deep.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/jellyfish-deep-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/jellyfish-deep-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 313412,
+      "sha256": "8741441cc83199d7f3754bc16c722f8735a6dbae98b38400e3a2447d3b78ad16",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:20.525Z",
+      "category": "deep-ocean",
+      "tags": [
+        "deep-ocean",
+        "desktop"
+      ],
+      "popularity": 34
+    },
+    {
+      "id": "sunset-platform",
+      "title": "Sunset Platform",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sunset-platform.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sunset-platform-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/sunset-platform-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 212044,
+      "sha256": "38ffb106a78fa3c3fd53d10a225cd57c4f5c0f8d7e5511f11c0ed71ec128331b",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:28.143Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "desktop"
+      ],
+      "popularity": 35
+    },
+    {
+      "id": "aurora-veil-wide",
+      "title": "Aurora Veil Wide",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/aurora-veil.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/aurora-veil-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/aurora-veil-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 657305,
+      "sha256": "944c1e37e18b1e88e871261fc37db98901201e1a0138c7c2cfd47e165587ae6a",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:44:22.686Z",
+      "category": "aurora-nights",
+      "tags": [
+        "aurora-nights",
+        "desktop"
+      ],
+      "popularity": 36
+    },
+    {
+      "id": "light-ribbons-wide",
+      "title": "Light Ribbons",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/light-ribbons-wide.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/light-ribbons-wide-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/light-ribbons-wide-1280.webp",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 71524,
+      "sha256": "b1b94c7975318510516cfe734297647206e8eeef6248d90b5b7e3b5ebf142fdd",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-24T05:08:40.570Z",
+      "category": "abstract-light",
+      "tags": [
+        "abstract-light",
+        "desktop"
+      ],
+      "popularity": 37
+    },
+    {
+      "id": "mecha-girl-neon-city",
+      "title": "Mecha Girl: Neon Skyline",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/mecha-girl-neon-city.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/mecha-girl-neon-city-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/mecha-girl-neon-city-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 353721,
+      "sha256": "765879388da7d94843bcd85a03ad60bb155b7fe27e8b4e2ed5836615184e6c95",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:30.595Z",
+      "category": "mecha",
+      "tags": [
+        "mecha",
+        "desktop"
+      ],
+      "popularity": 38
+    },
+    {
+      "id": "tokyo-neon-rain-night",
+      "title": "Tokyo Rain: Neon Night",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/tokyo-neon-rain-night.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/tokyo-neon-rain-night-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/tokyo-neon-rain-night-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 352821,
+      "sha256": "75bce8d6555dca8ef890bc0f0e2a51c5cbef72659f4ecc04b3be18ffbca075fa",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:30.754Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "desktop"
+      ],
+      "popularity": 39
+    },
+    {
+      "id": "starship-ring-planet",
+      "title": "Voyage Past the Ring",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/starship-ring-planet.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/starship-ring-planet-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/starship-ring-planet-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 271022,
+      "sha256": "c8ea48d4d3100c6b9db6e610e055dcf57053183dba2189589bca059293fc4211",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:30.888Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 40
+    },
+    {
+      "id": "gothic-castle-moonlight",
+      "title": "Moonlit Citadel",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/gothic-castle-moonlight.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/gothic-castle-moonlight-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/gothic-castle-moonlight-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 132151,
+      "sha256": "20d130b2d0ea330c1fb586ca4de08f7fab235733a26f9485c3a054a91dacce43",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:30.978Z",
+      "category": "gothic-horror",
+      "tags": [
+        "gothic-horror",
+        "desktop"
+      ],
+      "popularity": 41
+    },
+    {
+      "id": "sakura-tram-station",
+      "title": "Petals at the Last Stop",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sakura-tram-station.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sakura-tram-station-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 353737,
+      "sha256": "250dfd13e9037b423d3edc5b3cb744e4f25899747bb42837c7fa37da468a7496",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.164Z",
+      "category": "cozy-anime",
+      "tags": [
+        "cozy-anime",
+        "phone"
+      ],
+      "popularity": 42
+    },
+    {
+      "id": "highway-sunset-classic-car",
+      "title": "Golden Hour Run",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/highway-sunset-classic-car.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/highway-sunset-classic-car-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/highway-sunset-classic-car-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 135148,
+      "sha256": "8a5c64f2d114c8312a92f942b1269b542a848c6882532462bcb5f8c493e84ca3",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.256Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "desktop"
+      ],
+      "popularity": 43
+    },
+    {
+      "id": "dreamcore-floating-room",
+      "title": "Room Above the Clouds",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/dreamcore-floating-room.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/dreamcore-floating-room-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/dreamcore-floating-room-1280.webp",
+      "width": 1536,
+      "height": 1152,
+      "sizeBytes": 224489,
+      "sha256": "74824e11cb99a08f9ba35226f1f9d4a76f57d832aa7734474106280d876b158c",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.384Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 44
+    },
+    {
+      "id": "synthwave-car-sunset",
+      "title": "Grid Sunset",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/synthwave-car-sunset.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/synthwave-car-sunset-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 356746,
+      "sha256": "74430e1ec51fff464d4650e5a4597b6f11cb9f6527f1697ab237f6fb36e3b075",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.539Z",
+      "category": "vaporwave",
+      "tags": [
+        "vaporwave",
+        "phone"
+      ],
+      "popularity": 45
+    },
+    {
+      "id": "dragon-sky-citadel",
+      "title": "Ember Dragon's Flight",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/dragon-sky-citadel.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/dragon-sky-citadel-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/dragon-sky-citadel-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 191785,
+      "sha256": "36367dd67a2b9b07c63a219ae301229c4fe7513db8272fb756c974f7429a0d2b",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.639Z",
+      "category": "dark-fantasy",
+      "tags": [
+        "dark-fantasy",
+        "desktop"
+      ],
+      "popularity": 46
+    },
+    {
+      "id": "pixel-rainy-city",
+      "title": "8-Bit Downpour",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/pixel-rainy-city.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/pixel-rainy-city-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/pixel-rainy-city-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 363081,
+      "sha256": "f9af604b8c87c5c673d09aa1147841acf4ef4c5881447367670c8a9b5fa7c0cb",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.805Z",
+      "category": "pixel-art",
+      "tags": [
+        "pixel-art",
+        "desktop"
+      ],
+      "popularity": 47
+    },
+    {
+      "id": "abandoned-manor-dread",
+      "title": "The Silent Manor",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/abandoned-manor-dread.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/abandoned-manor-dread-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/abandoned-manor-dread-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 226471,
+      "sha256": "364b9f9d538e9253f8d7b8c67363254e081d424b7792c4d746700fd233375d7e",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:31.928Z",
+      "category": "supernatural-horror",
+      "tags": [
+        "supernatural-horror",
+        "desktop"
+      ],
+      "popularity": 48
+    },
+    {
+      "id": "hypercar-scifi-city",
+      "title": "Lightline Runner",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/hypercar-scifi-city.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/hypercar-scifi-city-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/hypercar-scifi-city-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 307311,
+      "sha256": "1a7ea2ea2861370cc68f840fcfc0eb83ccb7db169a38c3d25f2a2c3660483f32",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.069Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 49
+    },
+    {
+      "id": "mystic-girl-night-sky",
+      "title": "Stargazer",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/mystic-girl-night-sky.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/mystic-girl-night-sky-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 225078,
+      "sha256": "903d7a29c92caa723e11fe380df52f0ff681eba6bff78aab44121f90b8ae8cd7",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.193Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 50
+    },
+    {
+      "id": "black-hole-voyage",
+      "title": "Event Horizon",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/black-hole-voyage.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/black-hole-voyage-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/black-hole-voyage-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 199207,
+      "sha256": "3d7b8088ddd1e8996878699aba3d1ad1430e6d865ef5d092079df8ac8adcc0ad",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.302Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 51
+    },
+    {
+      "id": "neon-motorcycle-night",
+      "title": "Wet Apex",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/neon-motorcycle-night.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/neon-motorcycle-night-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/neon-motorcycle-night-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 340023,
+      "sha256": "80582587e3b991dd2fd4d48bfaec1cc8329752b95eed0a19deba4f26125f6f6a",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.465Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "desktop"
+      ],
+      "popularity": 52
+    },
+    {
+      "id": "skydeck-future-city",
+      "title": "Blue Hour Deck",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/skydeck-future-city.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/skydeck-future-city-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/skydeck-future-city-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 310095,
+      "sha256": "d325132716a9339c001597285ba0f547712264866283c48d5d6667022ecef987",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.608Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "desktop"
+      ],
+      "popularity": 53
+    },
+    {
+      "id": "samurai-shrine-rain",
+      "title": "Torii in the Rain",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/samurai-shrine-rain.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/samurai-shrine-rain-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 450382,
+      "sha256": "974dfcbe40a9ac20ac5cf3734aecf1a389271bc8963f219f5337c89a645e0f49",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.808Z",
+      "category": "ukiyo-e-anime",
+      "tags": [
+        "ukiyo-e-anime",
+        "phone"
+      ],
+      "popularity": 54
+    },
+    {
+      "id": "starlit-glowing-ocean",
+      "title": "Between Two Skies",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/starlit-glowing-ocean.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/starlit-glowing-ocean-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 257963,
+      "sha256": "cc281515cd3dcbbb7bfe3b7730d03f93a9602b7ed63d0b96c1acb8ffeb2db195",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:32.938Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 55
+    },
+    {
+      "id": "clay-toon-cozy-world",
+      "title": "Little Floating Village",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/clay-toon-cozy-world.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/clay-toon-cozy-world-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/clay-toon-cozy-world-1280.webp",
+      "width": 1536,
+      "height": 1152,
+      "sizeBytes": 121957,
+      "sha256": "ac2d480df419f30394c3c419c13c1549038e6203ab2fbb14b5bb5eb70bed01f5",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.023Z",
+      "category": "clay-3d",
+      "tags": [
+        "clay-3d",
+        "desktop"
+      ],
+      "popularity": 56
+    },
+    {
+      "id": "amoled-violet-halo",
+      "title": "Pure Glow",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/amoled-violet-halo.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/amoled-violet-halo-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/amoled-violet-halo-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 22684,
+      "sha256": "77286907e1762458a7bd945d10c56c6983a244bd0e41c368a98493ee10239a90",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.087Z",
+      "category": "dark",
+      "tags": [
+        "dark",
+        "desktop"
+      ],
+      "popularity": 57
+    },
+    {
+      "id": "deep-sea-glow-cosmos",
+      "title": "Abyssal Constellation",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/deep-sea-glow-cosmos.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/deep-sea-glow-cosmos-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/deep-sea-glow-cosmos-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 260298,
+      "sha256": "8e7f0b23172c58b094fbdc3d31f3ec8d123026387a7d6d0243ce2e2933af6c92",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.222Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 58
+    },
+    {
+      "id": "anime-bedroom-cityscape",
+      "title": "Lo-Fi Night In",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/anime-bedroom-cityscape.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/anime-bedroom-cityscape-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 223699,
+      "sha256": "6e520b3d32508d7910ceb459212fd97d967e39503f36af231012197b7d096b4a",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.323Z",
+      "category": "cozy-anime",
+      "tags": [
+        "cozy-anime",
+        "phone"
+      ],
+      "popularity": 59
+    },
+    {
+      "id": "retro-motel-alien-sky",
+      "title": "Vacancy Beyond",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/retro-motel-alien-sky.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/retro-motel-alien-sky-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/retro-motel-alien-sky-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 412226,
+      "sha256": "94b99c9e3b955050a85294349902d25d4200c5f882b7f7f0959b3243e46e3b6b",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.506Z",
+      "category": "vaporwave",
+      "tags": [
+        "vaporwave",
+        "desktop"
+      ],
+      "popularity": 60
+    },
+    {
+      "id": "ukiyo-anime-fusion",
+      "title": "The Great Modern Wave",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/ukiyo-anime-fusion.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/ukiyo-anime-fusion-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/ukiyo-anime-fusion-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 330251,
+      "sha256": "6b2059a6302830a99443f80658aeadf0ea92a1d62a40b58344d246c0b0d07b12",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T03:49:33.664Z",
+      "category": "ukiyo-e-anime",
+      "tags": [
+        "ukiyo-e-anime",
+        "desktop"
+      ],
+      "popularity": 61
+    },
+    {
+      "id": "b2-mecha-battleline",
+      "title": "Mecha Battleline",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-mecha-battleline.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-mecha-battleline-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-mecha-battleline-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 335893,
+      "sha256": "b722762c7c49e2b644576a4ec8c99fadddc212835f1132db66c9dc68e257fd41",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.245Z",
+      "category": "mecha",
+      "tags": [
+        "mecha",
+        "desktop"
+      ],
+      "popularity": 62
+    },
+    {
+      "id": "b2-cyber-nightmarket",
+      "title": "Night Market Canal",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-cyber-nightmarket.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-cyber-nightmarket-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-cyber-nightmarket-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 335767,
+      "sha256": "9c5f71ef029ff4b85e7ce65f2a4429396c75b63f5784bd79bab0dea9ffed492b",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.399Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "desktop"
+      ],
+      "popularity": 63
+    },
+    {
+      "id": "b2-interstellar-gate",
+      "title": "The Jump Gate",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-interstellar-gate.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-interstellar-gate-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-interstellar-gate-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 395705,
+      "sha256": "cb9531b24f29c94f0e09ea8f2ed83d30a7766975df7877f19cf3fa34df9c98b1",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.574Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 64
+    },
+    {
+      "id": "b2-dark-citadel-throne",
+      "title": "Throne of Embers",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-dark-citadel-throne.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-dark-citadel-throne-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-dark-citadel-throne-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 147505,
+      "sha256": "110856f91c1a819c8136deb8ac500a5db04fa68dbee2c07578dc5bdd5ff42633",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.661Z",
+      "category": "dark-fantasy",
+      "tags": [
+        "dark-fantasy",
+        "desktop"
+      ],
+      "popularity": 65
+    },
+    {
+      "id": "b2-jp-aesthetic-alley",
+      "title": "Lantern Lane",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-jp-aesthetic-alley.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-jp-aesthetic-alley-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-jp-aesthetic-alley-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 303477,
+      "sha256": "23fe9abcc09e1bda9fa1b86e4ff1306975e3ee7b0371c5c3d77afb7902c4e2dd",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.796Z",
+      "category": "ukiyo-e-anime",
+      "tags": [
+        "ukiyo-e-anime",
+        "desktop"
+      ],
+      "popularity": 66
+    },
+    {
+      "id": "b2-vaporwave-mall",
+      "title": "Flooded Arcade",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-vaporwave-mall.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-vaporwave-mall-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-vaporwave-mall-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 437618,
+      "sha256": "24d473f0145c836531932d5b866d53bfd7ee718f783300ee0bda9711924523fa",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:57.971Z",
+      "category": "vaporwave",
+      "tags": [
+        "vaporwave",
+        "desktop"
+      ],
+      "popularity": 67
+    },
+    {
+      "id": "b2-dreamcore-playground",
+      "title": "Playground in the Sky",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-playground.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-playground-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-playground-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 103909,
+      "sha256": "c31845517cf89364a7887e5ba20083d87caa55a9e6302fafa3850a13cc3987f9",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.071Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 68
+    },
+    {
+      "id": "b2-gothic-cathedral",
+      "title": "Midnight Cathedral",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-gothic-cathedral.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-gothic-cathedral-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-gothic-cathedral-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 135159,
+      "sha256": "59b41d087fbd248e9de3f1ddd188347f22118f79654ed7237b3b2fd7f207c5a6",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.161Z",
+      "category": "gothic-horror",
+      "tags": [
+        "gothic-horror",
+        "desktop"
+      ],
+      "popularity": 69
+    },
+    {
+      "id": "b2-roadmovie-dusk",
+      "title": "Dusk Convertible",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-roadmovie-dusk.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-roadmovie-dusk-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-roadmovie-dusk-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 201321,
+      "sha256": "bdd926fb1712bae241b0cf84edd20387721c1a6b3d7ef32d1ca949a822b49c14",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.272Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "desktop"
+      ],
+      "popularity": 70
+    },
+    {
+      "id": "b2-samurai-standoff",
+      "title": "Storm Ronin",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-samurai-standoff.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-samurai-standoff-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-samurai-standoff-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 232527,
+      "sha256": "690f99cff4f2e8d580400f82451cc2c55d941c2c185de594a036573bf7a350d0",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.394Z",
+      "category": "ukiyo-e-anime",
+      "tags": [
+        "ukiyo-e-anime",
+        "desktop"
+      ],
+      "popularity": 71
+    },
+    {
+      "id": "b2-pixel-arcade-world",
+      "title": "Pixel Skylands",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-pixel-arcade-world.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-pixel-arcade-world-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-pixel-arcade-world-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 249057,
+      "sha256": "e0502ded492ebccbb22c10374c768c49ce7f2f39452f37c8602a1a2c94abcbe7",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.522Z",
+      "category": "pixel-art",
+      "tags": [
+        "pixel-art",
+        "desktop"
+      ],
+      "popularity": 72
+    },
+    {
+      "id": "b2-race-future-circuit",
+      "title": "Antigrav Circuit",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-race-future-circuit.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-race-future-circuit-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-race-future-circuit-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 271290,
+      "sha256": "25767d90ded3ded1cfa516253d506d526bfdbc350e04f378af3f59a48e221f19",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.647Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 73
+    },
+    {
+      "id": "b2-galaxy-river-mountain",
+      "title": "Star River",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-galaxy-river-mountain.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-galaxy-river-mountain-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-galaxy-river-mountain-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 288741,
+      "sha256": "0929367a2694905d137bbec5fcb12ea2c2777688b1b52e24931f0e788b400ab0",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.794Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "desktop"
+      ],
+      "popularity": 74
+    },
+    {
+      "id": "b2-magic-forest-spirits",
+      "title": "Spore Spirits",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-spirits.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-spirits-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-spirits-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 242726,
+      "sha256": "07cc1800a4002050330431423564f38354235dae666cf55989292e35215a4ba7",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.931Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 75
+    },
+    {
+      "id": "b2-amoled-obsidian-wave",
+      "title": "Obsidian Wave",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-amoled-obsidian-wave.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-amoled-obsidian-wave-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-amoled-obsidian-wave-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 39704,
+      "sha256": "9a40fab195a8dbde495ff4129d28879f7d79fd2d268cfd8f23266a3e164f740d",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:58.992Z",
+      "category": "dark",
+      "tags": [
+        "dark",
+        "desktop"
+      ],
+      "popularity": 76
+    },
+    {
+      "id": "b2-anime-festival-night",
+      "title": "Festival Lights",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-anime-festival-night.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-anime-festival-night-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-anime-festival-night-1280.webp",
+      "width": 1536,
+      "height": 864,
+      "sizeBytes": 431350,
+      "sha256": "3d9c6d8fc586a9735dcccfd996dbffa00b098abf42c8d6e442fb7189937544bf",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.191Z",
+      "category": "cozy-anime",
+      "tags": [
+        "cozy-anime",
+        "desktop"
+      ],
+      "popularity": 77
+    },
+    {
+      "id": "b2-mech-pilot-gaze",
+      "title": "Pilot and Titan",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-mech-pilot-gaze.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-mech-pilot-gaze-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 266548,
+      "sha256": "bd23773f1463db9bf28e7b279d0ad346a0d2877f634b6ed445ce7bf7ddc6dba1",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.319Z",
+      "category": "mecha",
+      "tags": [
+        "mecha",
+        "phone"
+      ],
+      "popularity": 78
+    },
+    {
+      "id": "b2-cyber-alley-cat",
+      "title": "Neon Alley Cat",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-cyber-alley-cat.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-cyber-alley-cat-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 319266,
+      "sha256": "8316fad7c82ba64c556f679e3c68125381421af5fd1f270264d6a4a7c1966a9e",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.462Z",
+      "category": "cyberpunk",
+      "tags": [
+        "cyberpunk",
+        "phone"
+      ],
+      "popularity": 79
+    },
+    {
+      "id": "b2-lofi-rain-window",
+      "title": "Rainy Day Lo-Fi",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-lofi-rain-window.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-lofi-rain-window-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 307541,
+      "sha256": "1eab5a39c95a357ae21115781dca64dd01ed7fa5332b7c5ff44070dcc274dc88",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.603Z",
+      "category": "cozy-anime",
+      "tags": [
+        "cozy-anime",
+        "phone"
+      ],
+      "popularity": 80
+    },
+    {
+      "id": "b2-galaxy-cliff-temple",
+      "title": "Cliffside Temple",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-galaxy-cliff-temple.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-galaxy-cliff-temple-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 347604,
+      "sha256": "555c6be83ce440630a302ca31cfd67d24c6953f3a3d5548d9f2d852b6f57f6c2",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.770Z",
+      "category": "sci-fi",
+      "tags": [
+        "sci-fi",
+        "phone"
+      ],
+      "popularity": 81
+    },
+    {
+      "id": "b2-magic-forest-well",
+      "title": "The Glowing Well",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-well.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-well-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 250074,
+      "sha256": "e759ea1e55ec110ddbf8527038e47f01d95ee5e8b05310d65e2faa6af0b0744d",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:29:59.903Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 82
+    },
+    {
+      "id": "b2-vaporwave-bust",
+      "title": "Neon Visor",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-vaporwave-bust.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-vaporwave-bust-640.webp",
+      "width": 864,
+      "height": 1536,
+      "sizeBytes": 210553,
+      "sha256": "709008c8e616c5662aebfc774bbadc1652b30084e8de068a9ba453be95ce9aa7",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:30:00.020Z",
+      "category": "vaporwave",
+      "tags": [
+        "vaporwave",
+        "phone"
+      ],
+      "popularity": 83
+    },
+    {
+      "id": "b2-dreamcore-doorfield",
+      "title": "Field of Doors",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-doorfield.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-doorfield-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-dreamcore-doorfield-1280.webp",
+      "width": 1536,
+      "height": 1152,
+      "sizeBytes": 246121,
+      "sha256": "ef0d3a3cb86eae8e19af435fb2d80a50457fdd0c137d804b96569273cfdedc95",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:30:00.152Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 84
+    },
+    {
+      "id": "b2-magic-forest-clearing",
+      "title": "Mushroom Circle",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-clearing.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-clearing-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/b2-magic-forest-clearing-1280.webp",
+      "width": 1536,
+      "height": 1152,
+      "sizeBytes": 301364,
+      "sha256": "447c5aff6865de6ce32b626b715e77b97344c2a1ed0fdfcac7f25aa5e7c58e91",
+      "fileType": "jpg",
+      "publishedAt": "2026-10-31T04:30:00.307Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "desktop"
+      ],
+      "popularity": 85
+    },
+    {
+      "id": "color-burst-puppy",
+      "title": "Color Burst Puppy",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/color-burst-puppy.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/color-burst-puppy-640.webp",
+      "width": 928,
+      "height": 1232,
+      "sizeBytes": 162653,
+      "sha256": "d557ead8c812ccd0102cb9a6d03543c8b3d70ab610aa1553c7539e4a4f19dcae",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-13T17:56:28.611Z",
+      "category": "oil-painting",
+      "tags": [
+        "oil-painting",
+        "tablet"
+      ],
+      "popularity": 86
+    },
+    {
+      "id": "sunshine-puppy-portrait",
+      "title": "Sunshine Puppy Portrait",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sunshine-puppy-portrait.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sunshine-puppy-portrait-640.webp",
+      "width": 928,
+      "height": 1232,
+      "sizeBytes": 183862,
+      "sha256": "e4d480f93661fbca869f1eb47d0becce8ba205a50ba120b331a36b28dd1f2a23",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-13T17:56:28.689Z",
+      "category": "oil-painting",
+      "tags": [
+        "oil-painting",
+        "tablet"
+      ],
+      "popularity": 87
+    },
+    {
+      "id": "sunny-headphones-smile",
+      "title": "Sunny Headphones Smile",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sunny-headphones-smile.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sunny-headphones-smile-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/sunny-headphones-smile-1280.webp",
+      "width": 1440,
+      "height": 2560,
+      "sizeBytes": 951995,
+      "sha256": "2f25f5e6a52de5ac3c131d3b926c64151d48a29778110411f05e060a3f3cc5b1",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-15T02:47:37.773Z",
+      "category": "shoujo",
+      "tags": [
+        "shoujo",
+        "phone"
+      ],
+      "popularity": 88
+    },
+    {
+      "id": "seaside-daydream-boy",
+      "title": "Seaside Daydream Boy",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/seaside-daydream-boy.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/seaside-daydream-boy-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/seaside-daydream-boy-1280.webp",
+      "width": 3708,
+      "height": 2086,
+      "sizeBytes": 1379655,
+      "sha256": "8f9043b7c58751d27ea9090c250a3a24014a68856948c0ca4a80e5c9f463f73f",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-15T04:09:55.757Z",
+      "category": "cozy-anime",
+      "tags": [
+        "cozy-anime",
+        "desktop"
+      ],
+      "popularity": 89
+    },
+    {
+      "id": "adventure-goggles-cat",
+      "title": "Adventure Goggles Cat",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/adventure-goggles-cat.jpg",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/adventure-goggles-cat-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/adventure-goggles-cat-1280.webp",
+      "width": 2048,
+      "height": 2732,
+      "sizeBytes": 922735,
+      "sha256": "a4c3c60e2d89e6b990adc91ed8c7d9f4c7f719300d121764ffaf0ae87dcf4bcd",
+      "fileType": "jpg",
+      "publishedAt": "2026-11-15T02:47:38.760Z",
+      "category": "manga",
+      "tags": [
+        "manga",
+        "tablet"
+      ],
+      "popularity": 90
+    },
+    {
+      "id": "spinning-into-sunshine",
+      "title": "Spinning Into Sunshine",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/spinning-into-sunshine.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/spinning-into-sunshine-640.webp",
+      "width": 1086,
+      "height": 1448,
+      "sizeBytes": 2449654,
+      "sha256": "30674626b03a158ac39d3513bc04a0a784a44cc66f04db0876ef2df9128ba332",
+      "fileType": "png",
+      "publishedAt": "2026-11-15T08:47:50.258Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "tablet"
+      ],
+      "popularity": 91
+    },
+    {
+      "id": "room-for-a-happy-dance",
+      "title": "Room for a Happy Dance",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/room-for-a-happy-dance.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/room-for-a-happy-dance-640.webp",
+      "previewUrl": "https://wallhaze.com/images/wallpapers/room-for-a-happy-dance-1280.webp",
+      "width": 1672,
+      "height": 941,
+      "sizeBytes": 2260727,
+      "sha256": "48878daf7faefb89a4d2977792bec75cf3b2d8fb33d1e1fb482912630ef84846",
+      "fileType": "png",
+      "publishedAt": "2026-11-15T08:47:50.260Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "desktop"
+      ],
+      "popularity": 92
+    },
+    {
+      "id": "one-bright-step",
+      "title": "One Bright Step",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/one-bright-step.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/one-bright-step-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2544360,
+      "sha256": "28d7f464db939f97a43d91529f3a26641ceee8e8b294d7874412d34c3d694155",
+      "fileType": "png",
+      "publishedAt": "2026-11-15T08:47:50.263Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 93
+    },
+    {
+      "id": "alpine-lake-sunrise-h759cb58638",
+      "title": "Alpine Lake at Sunrise",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/alpine-lake-sunrise-h759cb58638.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/alpine-lake-sunrise-h759cb58638-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2416294,
+      "sha256": "759cb58638ad9f40d37bf03cdc6cdf98089f40f3ce865688665b0496232b0674",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:04.814Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "phone"
+      ],
+      "popularity": 94
+    },
+    {
+      "id": "amber-coupe-salt-flats-h477bd60d0f",
+      "title": "Amber on the Salt Flats",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/amber-coupe-salt-flats-h477bd60d0f.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/amber-coupe-salt-flats-h477bd60d0f-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2560233,
+      "sha256": "477bd60d0fdca679267c943f51e8c934fc7b84fc66f47e8d85dcaffc18996f35",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:04.868Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 95
+    },
+    {
+      "id": "amber-ridge-caravan-h46b8f3d8e0",
+      "title": "Three Camels on an Amber Ridge",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/amber-ridge-caravan-h46b8f3d8e0.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/amber-ridge-caravan-h46b8f3d8e0-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2177746,
+      "sha256": "46b8f3d8e042ca33513f52987c093979d205562b35f5c6d4fa6d79489a7ed9a7",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:04.911Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "phone"
+      ],
+      "popularity": 96
+    },
+    {
+      "id": "christmas-velvet-bow-h20142c57de",
+      "title": "Red Velvet Bow and Brass Bell",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/christmas-velvet-bow-h20142c57de.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/christmas-velvet-bow-h20142c57de-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2899298,
+      "sha256": "20142c57de99fa262e66ab6dab2ff5f79d8592338647d3ba695da4dbe715fb30",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:04.974Z",
+      "category": "minimalist",
+      "tags": [
+        "minimalist",
+        "phone"
+      ],
+      "popularity": 97
+    },
+    {
+      "id": "cloud-whale-wildflower-field-h2ff926ec7d",
+      "title": "A Whale Made of Clouds",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/cloud-whale-wildflower-field-h2ff926ec7d.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/cloud-whale-wildflower-field-h2ff926ec7d-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2439198,
+      "sha256": "2ff926ec7d4a244294fae933ff3273f2f3ffc89983cf7ceea40440b5d7d4ecb3",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.023Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 98
+    },
+    {
+      "id": "crimson-coupe-coastal-pass-ha2d16f8d95",
+      "title": "Crimson Coupe on a Misty Coast",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/crimson-coupe-coastal-pass-ha2d16f8d95.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/crimson-coupe-coastal-pass-ha2d16f8d95-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2497668,
+      "sha256": "a2d16f8d950026394ce32ceaa29a71d24b9ab3013b2b3a89020936d8a4c389fb",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.047Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 99
+    },
+    {
+      "id": "emerald-fastback-light-hf504e03c1e",
+      "title": "Emerald Fastback in a Shaft of Light",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/emerald-fastback-light-hf504e03c1e.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/emerald-fastback-light-hf504e03c1e-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2005251,
+      "sha256": "f504e03c1e7e66bb56e4b90887de416e10bdd7aa44279aaec3e9c4001ea87d90",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.066Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 100
+    },
+    {
+      "id": "fox-christmas-snow-globe-hef5714072e",
+      "title": "A Fox Asleep in a Snow Globe",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/fox-christmas-snow-globe-hef5714072e.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/fox-christmas-snow-globe-hef5714072e-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2263933,
+      "sha256": "ef5714072ec3a7434bc4e1ef0161c9cadb7aa8b6e7b80dc086510e8494ba6927",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.090Z",
+      "category": "3d-art",
+      "tags": [
+        "3d-art",
+        "phone"
+      ],
+      "popularity": 101
+    },
+    {
+      "id": "ginger-cat-koi-garden-hb5cdeeae5d",
+      "title": "Ginger Cat by the Koi Pond",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/ginger-cat-koi-garden-hb5cdeeae5d.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/ginger-cat-koi-garden-hb5cdeeae5d-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2616728,
+      "sha256": "b5cdeeae5d3fad4ab12eeaf381d706ea339cdb38fa2adb1956301ea152103b32",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.112Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 102
+    },
+    {
+      "id": "glacier-blue-rally-h1741db6505",
+      "title": "Ice Blue Rally Car in a Snow Drift",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/glacier-blue-rally-h1741db6505.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/glacier-blue-rally-h1741db6505-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2396681,
+      "sha256": "1741db65057f96cbc86ddf2e2fc4db6118efad87f4a38ad20215c79d02c550f7",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.136Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 103
+    },
+    {
+      "id": "greenhouse-flower-keeper-h8779edbf90",
+      "title": "The Little Greenhouse Gardener",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/greenhouse-flower-keeper-h8779edbf90.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/greenhouse-flower-keeper-h8779edbf90-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 3053354,
+      "sha256": "8779edbf905bd866eeb2d0c0e616c9763cbb17dd82476400979e0288def2137e",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.162Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 104
+    },
+    {
+      "id": "jellyfish-midnight-corridor-h0eae9db78c",
+      "title": "A Jellyfish in the Midnight Hall",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/jellyfish-midnight-corridor-h0eae9db78c.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/jellyfish-midnight-corridor-h0eae9db78c-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 1978851,
+      "sha256": "0eae9db78c61f6b9c0901c95d3d0582f5ecc0bc7e83c86561a83f27268ebb135",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.184Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 105
+    },
+    {
+      "id": "lantern-lane-christmas-tree-h8b4f7feae8",
+      "title": "A Christmas Tree in the Snowy Village",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/lantern-lane-christmas-tree-h8b4f7feae8.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/lantern-lane-christmas-tree-h8b4f7feae8-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2835843,
+      "sha256": "8b4f7feae898da18b4463f726da849554e1575e8c4834ed44c8c568bcf622262",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.209Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 106
+    },
+    {
+      "id": "maple-bridge-traveler-hbe5d37e05c",
+      "title": "A Parasol on the Maple Bridge",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/maple-bridge-traveler-hbe5d37e05c.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/maple-bridge-traveler-hbe5d37e05c-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 3021150,
+      "sha256": "be5d37e05cb79d573d77e229d10dde15ba175e50a0e8467cf58a61d6e9656fc6",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.245Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 107
+    },
+    {
+      "id": "misty-forest-waterfall-hd06d016d71",
+      "title": "First Light at the Falls",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/misty-forest-waterfall-hd06d016d71.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/misty-forest-waterfall-hd06d016d71-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2693485,
+      "sha256": "d06d016d71fc026ee83f06a8e91f2d1cbdc5ad29426b70bf960136bc1bf2637d",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.266Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "phone"
+      ],
+      "popularity": 108
+    },
+    {
+      "id": "paper-snowman-cardinal-h8e6543b57a",
+      "title": "The Snowman and the Red Cardinal",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/paper-snowman-cardinal-h8e6543b57a.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/paper-snowman-cardinal-h8e6543b57a-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2638182,
+      "sha256": "8e6543b57af3dd9b16aeeb19d6bd99d88d87d465e93f49b974db47eef6d497d3",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.291Z",
+      "category": "3d-art",
+      "tags": [
+        "3d-art",
+        "phone"
+      ],
+      "popularity": 109
+    },
+    {
+      "id": "pastel-stairs-cloud-h7123439929",
+      "title": "One Cloud Up",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/pastel-stairs-cloud-h7123439929.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/pastel-stairs-cloud-h7123439929-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2464183,
+      "sha256": "7123439929a949b82f5c138e0a85e9317cf0bc9dfc27ffd0e6b282b7730c5308",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.314Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 110
+    },
+    {
+      "id": "sakura-neon-rain-sports-car-hd2e775d370",
+      "title": "Sakura Neon Rain Sports Car",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sakura-neon-rain-sports-car-hd2e775d370.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sakura-neon-rain-sports-car-hd2e775d370-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2951643,
+      "sha256": "d2e775d370d77a86bb378d41311d113c2dd341f3a5705fe0d0f4061f33125980",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.339Z",
+      "category": "cinematic",
+      "tags": [
+        "cinematic",
+        "phone"
+      ],
+      "popularity": 111
+    },
+    {
+      "id": "sea-train-sunset-hc61a365094",
+      "title": "Last Train by the Sea",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sea-train-sunset-hc61a365094.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sea-train-sunset-hc61a365094-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2678253,
+      "sha256": "c61a365094340fddf71159e6982a06b6ea0cf11c19dd201d3d845db6197ffa83",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.365Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 112
+    },
+    {
+      "id": "sea-turtle-light-shafts-hf719045b83",
+      "title": "Sea Turtle in Sunlit Blue Water",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sea-turtle-light-shafts-hf719045b83.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sea-turtle-light-shafts-hf719045b83-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2228229,
+      "sha256": "f719045b83ceb74dea8d525b5129597d75e37374a6e60bbbaf9d7597b87805ba",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.389Z",
+      "category": "nature",
+      "tags": [
+        "nature",
+        "phone"
+      ],
+      "popularity": 113
+    },
+    {
+      "id": "shooting-star-observatory-heaca8cc45a",
+      "title": "A Shooting Star Above the Observatory",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/shooting-star-observatory-heaca8cc45a.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/shooting-star-observatory-heaca8cc45a-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2109404,
+      "sha256": "eaca8cc45a68cff1cdba5c7c6efd98cf4097977922ed60193996ab06afc4aced",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.409Z",
+      "category": "anime",
+      "tags": [
+        "anime",
+        "phone"
+      ],
+      "popularity": 114
+    },
+    {
+      "id": "sunlit-arches-pool-h18a8f542b4",
+      "title": "Sunlit Pool Beneath Golden Arches",
+      "kind": "image",
+      "downloadUrl": "https://wallhaze.com/images/wallpapers/sunlit-arches-pool-h18a8f542b4.png",
+      "thumbnailUrl": "https://wallhaze.com/images/wallpapers/sunlit-arches-pool-h18a8f542b4-640.webp",
+      "width": 941,
+      "height": 1672,
+      "sizeBytes": 2220220,
+      "sha256": "18a8f542b4866daa225f338345919f7dd90ddf35151171231cd32885e530d249",
+      "fileType": "png",
+      "publishedAt": "2026-12-15T14:25:05.433Z",
+      "category": "dreamcore",
+      "tags": [
+        "dreamcore",
+        "phone"
+      ],
+      "popularity": 115
+    },
+    {
+      "id": "aurora-veil-live",
+      "title": "Aurora Veil",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/aurora-veil.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/aurora-veil.jpg",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 2171419,
+      "sha256": "e19860b2f2ddc1f6a49c8da8a9d9219372b8fa45ef2b8f9fd78e599b056b36f8",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:47.495Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 116
+    },
+    {
+      "id": "dragon-realm",
+      "title": "Dragon Realm",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/dragon-realm.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/dragon-realm.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 860375,
+      "sha256": "d46b5dfec6a894bc72ce37c3d867b6b63e69128d1a74a277b6ad42f9684e84f6",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.062Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 117
+    },
+    {
+      "id": "flower-field",
+      "title": "Flower Field",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/flower-field.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/flower-field.jpg",
+      "width": 720,
+      "height": 1280,
+      "sizeBytes": 2158824,
+      "sha256": "1a7ddecee247621574e20b6821bea7421f9e3964c7cd198353b412c528b8a4e9",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:43:03.087Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 118
+    },
+    {
+      "id": "forest-light",
+      "title": "Forest Light",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/forest-light.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/forest-light.jpg",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 2167085,
+      "sha256": "66fb67b429d34e2d80bdf6ae2658cd60cd41b0f8a5b0da38e1a1ac6c775818ae",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:57.888Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 119
+    },
+    {
+      "id": "haunted-manor",
+      "title": "Haunted Manor",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/haunted-manor.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/haunted-manor.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 959268,
+      "sha256": "888c2007676728592459cb4a52bd10a72fbb6d16036058c01ae76940a2da46ac",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.072Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 120
+    },
+    {
+      "id": "interstellar-frontier",
+      "title": "Interstellar Frontier",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/interstellar-frontier.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/interstellar-frontier.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 1251097,
+      "sha256": "3c005d69866b4c7524118c7a44a63df3f2f81b30d40c5ca102e70eac33e974d3",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.077Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 121
+    },
+    {
+      "id": "jellyfish-glow",
+      "title": "Jellyfish Glow",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/jellyfish-glow.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/jellyfish-glow.jpg",
+      "width": 1024,
+      "height": 1024,
+      "sizeBytes": 2162177,
+      "sha256": "bf8a376f42cbb692940658a53f5fa127f7227dcc14f286605c1d8e9c8e8340c8",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:42.289Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 122
+    },
+    {
+      "id": "mecha-awakening",
+      "title": "Mecha Awakening",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/mecha-awakening.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/mecha-awakening.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 2043934,
+      "sha256": "ecf3801d58c735ae21a5a5b933c31dddc04775caf540a017f97fd04503173105",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.096Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 123
+    },
+    {
+      "id": "neon-rain-live",
+      "title": "Neon Rain",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/neon-rain.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/neon-rain.jpg",
+      "width": 720,
+      "height": 1280,
+      "sizeBytes": 2169791,
+      "sha256": "2dbfbdd70a2abfe3036adf4687ab2241dff5dfda03040ff1c5343f896e8b8470",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:31.891Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 124
+    },
+    {
+      "id": "night-sakura",
+      "title": "Night Sakura",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/night-sakura.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/night-sakura.jpg",
+      "width": 720,
+      "height": 1280,
+      "sizeBytes": 2178315,
+      "sha256": "31e905ff6010b4f93e9393b0576bc3073562ae61539108d80b1943aefbe69ed5",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:26.694Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 125
+    },
+    {
+      "id": "sakura-night-anime",
+      "title": "Sakura Night",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/sakura-night-anime.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/sakura-night-anime.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 1058424,
+      "sha256": "c153a454cb4b30a7bf232cdfde79ce72c2c0c6108202168a8af3b2ac43f5250a",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.108Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 126
+    },
+    {
+      "id": "seoul-neon-rain",
+      "title": "Seoul Neon Rain",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/seoul-neon-rain.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/seoul-neon-rain.jpg",
+      "width": 1280,
+      "height": 704,
+      "sizeBytes": 1679577,
+      "sha256": "012b1fe65395f8ce8483d7af0cbff25e48c70885345936c4afb74ae8b8e905c3",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-31T05:17:53.111Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 127
+    },
+    {
+      "id": "star-drift",
+      "title": "Star Drift",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/star-drift.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/star-drift.jpg",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 2160634,
+      "sha256": "e5f1eaee9a0cc1b347ef67c68910ced8e936cad21976b227941d9e8f66142646",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:37.087Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 128
+    },
+    {
+      "id": "sunset-station",
+      "title": "Sunset Station",
+      "kind": "video",
+      "downloadUrl": "https://wallhaze.com/videos/live-demos/sunset-station.mp4",
+      "thumbnailUrl": "https://wallhaze.com/videos/live-demos/sunset-station.jpg",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 2174507,
+      "sha256": "e9f508d1f4b827f4e1d8deecbbf5cd657122edcd4031118b166a22dc15ae3733",
+      "fileType": "mp4",
+      "publishedAt": "2026-10-24T05:42:52.702Z",
+      "category": "live-demo",
+      "tags": [
+        "live",
+        "dynamic"
+      ],
+      "popularity": 129
+    }
+  ]
+}
