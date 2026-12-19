@@ -30,6 +30,7 @@ import {
   type OAuthStatePayload,
 } from "./oauth.js";
 import { validateGenerateBody } from "../modules/generation/generation.validators.js";
+import { WALLPAPER_STYLES } from "../catalog/styles.js";
 import { validateVideoBody } from "../modules/generation/video.validators.js";
 import {
   videoJobPricing,
@@ -279,7 +280,15 @@ function browserWriteGuard(originAllowlist: ReadonlySet<string>) {
     if (typeof origin === "string" && origin.length > 0 && !originAllowlist.has(origin)) {
       throw new AppError("FORBIDDEN", "Request origin is not allowed");
     }
-    if (request.headers["x-wallhaze-client"] !== "web") {
+    // "desktop" is the WallHaze Desktop client's attestation. It authenticates
+    // nothing by itself — like "web", it is a layered defense: the actual
+    // authorization is the bearer session token the desktop client sends, and
+    // a browser page cannot set a custom header cross-origin without CORS
+    // preflight passing, so the cookie CSRF story is unchanged.
+    if (
+      request.headers["x-wallhaze-client"] !== "web" &&
+      request.headers["x-wallhaze-client"] !== "desktop"
+    ) {
       throw new AppError("FORBIDDEN", "Missing client attestation header");
     }
   };
@@ -928,6 +937,25 @@ export async function businessRoutes(
     videoPublic: options.studioPublic && options.videoPublic,
     video: videoPricing(
       options.videoAvailable ? options.generationMode : "disabled"
+    ),
+  }));
+
+  // ---------- Generation style catalog (public, desktop + web) ----------
+  //
+  // Client-facing style selection data ONLY: ids, labels and grouping. The
+  // prompt templates, negative prompts and preview image origins stay
+  // server-side — a client never composes prompts, it only selects a style
+  // id and the server composes/pices everything else. Disabled styles are
+  // omitted so clients cannot offer a style the API would reject.
+  app.get("/v1/generation/styles", async () => ({
+    styles: WALLPAPER_STYLES.filter((style) => style.enabled !== false).map(
+      (style) => ({
+        id: style.id,
+        label: style.label,
+        category: style.category ?? null,
+        // Omitted means both (matches the API validation default).
+        supportedMediaTypes: style.supportedMediaTypes ?? ["image", "video"],
+      })
     ),
   }));
 
