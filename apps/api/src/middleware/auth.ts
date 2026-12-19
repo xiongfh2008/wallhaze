@@ -39,6 +39,14 @@ export function readCookie(
 }
 
 export function readSessionToken(request: FastifyRequest): string | null {
+  // Desktop clients authenticate with the same opaque session token sent as
+  // an Authorization bearer (they have no cookie jar); browsers only ever use
+  // the HttpOnly cookie, so no browser code path changes.
+  const header = request.headers.authorization;
+  if (typeof header === "string") {
+    const match = /^Bearer\s+(.+)$/i.exec(header.trim());
+    if (match) return match[1].trim();
+  }
   return readCookie(request, SESSION_COOKIE);
 }
 

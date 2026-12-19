@@ -115,7 +115,7 @@ function validateCredentials(rawEmail: unknown, rawPassword: unknown): {
   return { email: normalizeEmail(rawEmail), password: rawPassword };
 }
 
-async function issueSession(
+export async function issueSession(
   db: Database,
   userId: string
 ): Promise<{ token: string; expiresAt: string }> {

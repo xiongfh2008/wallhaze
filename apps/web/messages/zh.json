@@ -193,7 +193,9 @@
     "breadcrumbHome": "首页",
     "breadcrumbWallpapers": "壁纸",
     "breadcrumbCommunity": "社区",
-    "detailTitleSuffix": "免费壁纸"
+    "detailTitleSuffix": "免费壁纸",
+    "desktopAuthorizeTitle": "授权 WallHaze Desktop",
+    "desktopAuthorizeDescription": "将 WallHaze Desktop 安全连接到你的 WallHaze 账户。"
   },
   "nav": {
     "liveWallpapers": "动态壁纸",
@@ -2497,5 +2499,22 @@
     "limit": "收藏已满，请先移除一项。",
     "unavailable": "浏览器存储不可用，请重试。",
     "withdrawn": "壁纸已不可用"
+  },
+  "desktop": {
+    "eyebrow": "桌面应用",
+    "title": "授权 WallHaze Desktop",
+    "subtitle": "将 WallHaze 桌面客户端连接到你的账户，收藏与额度将保持同步。",
+    "checking": "正在检查登录状态…",
+    "badRequestTitle": "授权请求无效",
+    "badRequestBody": "此页面必须由 WallHaze Desktop 应用携带有效的安全参数打开。请关闭本窗口，回到桌面应用重新开始登录。",
+    "signInTitle": "请先登录",
+    "signInBody": "登录你的 WallHaze 账户后，返回桌面应用完成连接。",
+    "signInAction": "去登录",
+    "consentTitle": "授权此设备？",
+    "consentBody": "WallHaze Desktop 正在请求访问你的账户：个人资料、Credits 余额和壁纸收藏。应用只会获得一次性的授权，你随时可以通过退出登录收回授权。",
+    "consentAction": "授权 WallHaze Desktop",
+    "approvedTitle": "即将完成",
+    "approvedBody": "请返回 WallHaze Desktop 应用，它会自动完成连接。本页面可以关闭。",
+    "failedTitle": "授权失败——请从桌面应用重新发起。"
   }
 }

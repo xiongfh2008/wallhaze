@@ -193,7 +193,9 @@
     "breadcrumbHome": "ホーム",
     "breadcrumbWallpapers": "壁紙",
     "breadcrumbCommunity": "コミュニティ",
-    "detailTitleSuffix": "無料壁紙"
+    "detailTitleSuffix": "無料壁紙",
+    "desktopAuthorizeTitle": "Authorize WallHaze Desktop",
+    "desktopAuthorizeDescription": "Connect the WallHaze Desktop app to your account so favorites and credits stay in sync."
   },
   "nav": {
     "liveWallpapers": "ライブ壁紙",
@@ -2497,5 +2499,22 @@
     "limit": "保存件数の上限です。先に1件削除してください。",
     "unavailable": "ブラウザーのストレージを利用できません。再試行してください。",
     "withdrawn": "この壁紙は利用できなくなりました"
+  },
+  "desktop": {
+    "eyebrow": "Desktop app",
+    "title": "Authorize WallHaze Desktop",
+    "subtitle": "Connect the WallHaze Desktop app to your account so favorites and credits stay in sync.",
+    "checking": "Checking your session…",
+    "badRequestTitle": "Invalid authorization request",
+    "badRequestBody": "This page must be opened by the WallHaze Desktop app with a valid security challenge. Close this window and start sign-in again from the app.",
+    "signInTitle": "Sign in to continue",
+    "signInBody": "Sign in to your WallHaze account, then return to the desktop app to finish connecting.",
+    "signInAction": "Sign in",
+    "consentTitle": "Authorize this device?",
+    "consentBody": "WallHaze Desktop is requesting access to your account: your profile, credit balance, and wallpaper favorites. The app receives a single-use, one-time authorization — you can revoke it by signing out of your account sessions.",
+    "consentAction": "Authorize WallHaze Desktop",
+    "approvedTitle": "Almost done",
+    "approvedBody": "Return to the WallHaze Desktop app — it will finish connecting automatically. This window can be closed.",
+    "failedTitle": "Authorization failed — please try again from the desktop app."
   }
 }

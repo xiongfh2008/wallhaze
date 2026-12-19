@@ -19,6 +19,7 @@ const MIGRATIONS: ReadonlyArray<{ version: number; file: string }> = [
   { version: 9, file: '009_waffo_manual_review.sql' },
   { version: 10, file: '010_welcome_credits.sql' },
   { version: 11, file: '011_welcome_credit_balances.sql' },
+  { version: 12, file: '012_desktop_auth.sql' },
 ];
 
 const siblingUrl = (file: string) => new URL(`../../migrations/${file}`, import.meta.url);

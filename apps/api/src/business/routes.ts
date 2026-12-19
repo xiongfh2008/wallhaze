@@ -1,4 +1,9 @@
 import { publicWelcomeOffer, type WelcomeCreditPolicy } from "./welcome-credits.js";
+import {
+  createDesktopAuthCode,
+  exchangeDesktopAuthCode,
+  validateChallenge,
+} from "./desktop-auth.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   createHash,
@@ -616,6 +621,53 @@ export async function businessRoutes(
     // The web adapter contract: null data means "no active session".
     if (!session) return null;
     return { user: publicUser(session.user), expiresAt: session.expiresAt };
+  });
+
+  // ---------- Desktop authorization (Authorization Code + PKCE) ----------
+  //
+  // The WallHaze Desktop client never handles browser passwords or session
+  // cookies: it opens the system browser at /desktop/authorize with a PKCE
+  // challenge, the signed-in user approves, and the site hands back a
+  // single-use code through the wallhaze-desktop://login protocol redirect.
+  // The client exchanges {code, verifier} for its own session token here.
+  // See business/desktop-auth.ts and migrations/012_desktop_auth.sql.
+
+  app.post(
+    "/v1/auth/desktop/authorize",
+    { preHandler: writeGuard },
+    async (request) => {
+      const user = (request as AuthenticatedRequest).user;
+      const body = (request.body ?? {}) as { challenge?: unknown };
+      const challenge = validateChallenge(body.challenge);
+      const result = await createDesktopAuthCode(options.db, user.id, challenge);
+      return {
+        code: result.code,
+        expiresIn: result.expiresIn,
+        redirectUri: "wallhaze-desktop://login",
+      };
+    }
+  );
+
+  app.post("/v1/auth/desktop/token", async (request) => {
+    const body = (request.body ?? {}) as {
+      code?: unknown;
+      verifier?: unknown;
+    };
+    const issued = await exchangeDesktopAuthCode(
+      options.db,
+      body.code,
+      body.verifier
+    );
+    const session = await auth.session(issued.token);
+    if (!session) {
+      // Issue + immediate resolve cannot fail in practice; fail closed.
+      throw new AppError("UNAUTHENTICATED", "Authorization code is invalid or expired");
+    }
+    return {
+      token: issued.token,
+      user: publicUser(session.user),
+      expiresAt: session.expiresAt,
+    };
   });
 
   // ---------- Google OAuth (Authorization Code + PKCE) ----------
