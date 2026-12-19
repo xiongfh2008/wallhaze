@@ -4,6 +4,7 @@ import {
   exchangeDesktopAuthCode,
   validateChallenge,
 } from "./desktop-auth.js";
+import * as favorites from "./favorites.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import {
   createHash,
@@ -634,7 +635,10 @@ export async function businessRoutes(
 
   app.post(
     "/v1/auth/desktop/authorize",
-    { preHandler: writeGuard },
+    // authGuard resolves the cookie session into request.user (the consent
+    // route previously read request.user without it — every real consent
+    // request would 500); writeGuard keeps the browser CSRF layer.
+    { preHandler: [authGuard(auth), writeGuard] },
     async (request) => {
       const user = (request as AuthenticatedRequest).user;
       const body = (request.body ?? {}) as { challenge?: unknown };
@@ -668,6 +672,34 @@ export async function businessRoutes(
       user: publicUser(session.user),
       expiresAt: session.expiresAt,
     };
+  });
+
+  // ---------- Shared wallpaper favorites (web + desktop sync) ----------
+  //
+  // Bearer session tokens are ambient-credential-free, so these routes do not
+  // need the browser CSRF layer: only cookie flows can be forged cross-site.
+  // The business module bounds ids, kinds, batch sizes and per-user totals;
+  // deletion is a tombstone so un-favorites reach every device.
+
+  app.get("/v1/wallpapers/favorites", requireUser, async (request) => {
+    const query = (request.query ?? {}) as { since?: unknown };
+    return favorites.listFavorites(db, (request as AuthenticatedRequest).user.id, favorites.parseSinceQuery(query.since));
+  });
+
+  app.post("/v1/wallpapers/favorites", requireUser, async (request) => {
+    const body = (request.body ?? {}) as { id?: unknown; kind?: unknown };
+    return favorites.addFavorite(db, (request as AuthenticatedRequest).user.id, body.id, body.kind);
+  });
+
+  app.delete("/v1/wallpapers/favorites/:id", requireUser, async (request) => {
+    const params = (request.params ?? {}) as { id?: unknown };
+    await favorites.removeFavorite(db, (request as AuthenticatedRequest).user.id, params.id);
+    return { ok: true };
+  });
+
+  app.post("/v1/wallpapers/favorites/sync", requireUser, async (request) => {
+    const body = (request.body ?? {}) as { items?: unknown; since?: unknown };
+    return favorites.syncFavorites(db, (request as AuthenticatedRequest).user.id, body.items, body.since);
   });
 
   // ---------- Google OAuth (Authorization Code + PKCE) ----------
