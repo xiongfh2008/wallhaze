@@ -1,6 +1,6 @@
 /**
  * Generates the public wallpaper catalog feed for the desktop client:
- *   apps/api/src/modules/wallpapers/catalog-data.json
+ *   apps/api/assets/wallpapers/catalog-data.json
  *
  * The feed is served by GET /v1/wallpapers/catalog
  * (apps/api/src/modules/wallpapers/wallpapers.routes.ts). Run from apps/web:
@@ -51,7 +51,7 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = resolve(SCRIPT_DIR, "../..");
 const OUTPUT_PATH = resolve(
   SCRIPT_DIR,
-  "../../../api/src/modules/wallpapers/catalog-data.json"
+  "../../../api/assets/wallpapers/catalog-data.json"
 );
 const SITE_ORIGIN = "https://wallhaze.com";
 const WALLPAPER_IMAGE_DIR = "/images/wallpapers";

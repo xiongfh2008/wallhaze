@@ -349,3 +349,38 @@ describe("GET /v1/wallpapers/catalog/version", () => {
     await app.close();
   });
 });
+
+describe("committed catalog data file", () => {
+  it("WCAT-09: the real assets/wallpapers/catalog-data.json parses and matches the published counts", async () => {
+    // Mirrors the production load path: the committed file must be present
+    // and valid, or the deployed API would 500 on every catalog request.
+    const realPath = join(
+      process.cwd(),
+      "assets",
+      "wallpapers",
+      "catalog-data.json"
+    );
+    const app = (await buildTestApp({})).app;
+    process.env.WALLPAPER_CATALOG_PATH = realPath;
+    try {
+      const res = await app.inject({
+        method: "GET",
+        url: "/v1/wallpapers/catalog?kind=video",
+      });
+      expect(res.statusCode).toBe(200);
+      const body = res.json();
+      expect(body.total).toBe(14);
+      const full = await app.inject({ method: "GET", url: "/v1/wallpapers/catalog" });
+      expect(full.statusCode).toBe(200);
+      const fullBody = full.json();
+      expect(fullBody.total).toBe(130);
+      expect(
+        fullBody.wallpapers.filter((w: { kind: string }) => w.kind === "image").length
+      ).toBe(116);
+      expect(fullBody.version).toMatch(/^[0-9a-f]{16}$/);
+    } finally {
+      process.env.WALLPAPER_CATALOG_PATH = join(fixtureDir!, "catalog-data.json");
+      await app.close();
+    }
+  });
+});
