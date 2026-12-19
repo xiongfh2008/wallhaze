@@ -15,6 +15,7 @@ import {
   type FalProvider,
 } from "./modules/generation/fal.provider.js";
 import { imageProxyRoutes } from "./modules/images/images.routes.js";
+import { wallpaperCatalogRoutes } from "./modules/wallpapers/wallpapers.routes.js";
 import { buildOriginAllowlist } from "./security/request-guard.js";
 import type { Database } from "./db/database.js";
 import { migrate } from "./db/migrate.js";
@@ -367,6 +368,8 @@ export async function buildApp(
   await app.register(imageProxyRoutes, {
     fetchImpl: options.upstreamFetch ?? fetch,
   });
+  // Public desktop-catalog feed — static committed JSON, no database.
+  await app.register(wallpaperCatalogRoutes, {});
 
   if (options.database) {
     await migrate(options.database);
